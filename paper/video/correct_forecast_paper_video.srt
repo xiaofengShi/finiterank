@@ -1,99 +1,99 @@
 1
-00:00:00,500 --> 00:00:03,122
+00:00:00,500 --> 00:00:03,565
 Imagine an earthquake forecast that is exactly right.
 
 2
-00:00:03,272 --> 00:00:06,870
+00:00:03,715 --> 00:00:07,700
 A test at the five percent level should reject it five percent of the time.
 
 3
-00:00:07,020 --> 00:00:11,194
+00:00:07,850 --> 00:00:12,729
 Yet the standard test rejected one correct forecast twenty-two percent of the time.
 
 4
-00:00:11,644 --> 00:00:18,698
+00:00:13,179 --> 00:00:20,485
 Modern forecasts simulate thousands of catalogs, and pyCSEP, the reference tool, asks if the real catalog looks like one of them.
 
 5
-00:00:18,848 --> 00:00:22,191
+00:00:20,635 --> 00:00:24,773
 A broken check discredits sound forecasts and falsely reassures.
 
 6
-00:00:22,641 --> 00:00:27,632
+00:00:25,223 --> 00:00:31,297
 Across budgets and forecast shapes, its rejection rate runs from zero to sixty-nine percent.
 
 7
-00:00:27,732 --> 00:00:29,619
+00:00:31,397 --> 00:00:36,186
 None of that reflects forecast quality.
 
 8
-00:00:30,069 --> 00:00:33,905
+00:00:36,636 --> 00:00:40,646
 We wrote down exactly what the code computes, and found three mechanisms.
 
 9
-00:00:34,055 --> 00:00:41,013
-First, reuse: simulated catalogs are scored against a density fitted on themselves, so they look better than a fresh observation.
+00:00:40,796 --> 00:00:47,106
+First, reuse: simulated catalogs are scored on a density fitted to themselves, so they look too good.
 
 10
-00:00:41,113 --> 00:00:47,329
-Second, removal: observed events in unvisited cells are silently deleted. Delete them all, and there is no result.
+00:00:47,206 --> 00:00:53,665
+Second, removal: observed events in unvisited cells are silently deleted, sometimes leaving no result.
 
 11
-00:00:47,429 --> 00:00:51,895
+00:00:53,765 --> 00:00:58,390
 Third, ties: at daily rates, an inclusive tie rule decides the outcome.
 
 12
-00:00:52,095 --> 00:00:57,661
+00:00:58,590 --> 00:01:05,168
 One limit law with these three terms and no fitted constant predicts all thirty-two null rates within 1.1 points.
 
 13
-00:00:58,111 --> 00:01:01,784
+00:01:05,618 --> 00:01:10,253
 The repair: treat the observation exactly like a simulated catalog.
 
 14
-00:01:01,884 --> 00:01:08,257
-A split fits on one half and ranks on the other. A symmetric rank holds out every catalog in turn, the observation included.
+00:01:10,353 --> 00:01:17,197
+A split fits on one half and ranks on the other. A symmetric rank holds out every catalog in turn.
 
 15
-00:01:08,357 --> 00:01:13,624
+00:01:17,297 --> 00:01:22,343
 Both smooth instead of deleting, randomize ties, and are exactly valid when the forecast is correct.
 
 16
-00:01:14,074 --> 00:01:19,599
+00:01:22,793 --> 00:01:28,518
 Across ninety-two thousand frozen panels, both stayed between 4.7 and 5.2 percent.
 
 17
-00:01:19,799 --> 00:01:27,295
-Over 1,420 pre-registered ETAS days in two regions, they stayed near five percent overall, while the native test was often undefined.
+00:01:28,718 --> 00:01:37,347
+Over 1,420 ETAS days in two regions, they stayed near five percent overall, while the native test was often undefined.
 
 18
-00:01:27,495 --> 00:01:32,753
+00:01:37,547 --> 00:01:43,196
 Against displaced forecasts, they rejected 1.4 to 2.6 times as many tests.
 
 19
-00:01:32,953 --> 00:01:37,221
+00:01:43,396 --> 00:01:49,164
 On real days, most symmetric rejections came when the native test gave no result.
 
 20
-00:01:37,421 --> 00:01:42,561
+00:01:49,364 --> 00:01:56,205
 At the benchmark's own scale, ETAS passes near nominal only because removal offsets reuse.
 
 21
-00:01:43,011 --> 00:01:49,959
-The limits: the guarantee requires a correct forecast, over-diffuse forecasts escaped every test we ran, and daily rates limit power.
+00:01:56,655 --> 00:02:04,834
+The limits: the guarantee needs a correct forecast, over-diffuse forecasts escaped every test we ran, and daily rates limit power.
 
 22
-00:01:50,059 --> 00:01:53,040
+00:02:04,934 --> 00:02:08,591
 Our claims concern the test, not any forecasting model.
 
 23
-00:01:53,490 --> 00:02:00,008
-So: never score references in sample, smooth instead of deleting, randomize ties, and report invalid results.
+00:02:09,041 --> 00:02:16,750
+So: never score references in sample, smooth instead of deleting, randomize ties, report invalid results.
 
 24
-00:02:00,158 --> 00:02:04,110
+00:02:16,900 --> 00:02:21,379
 The same failure and repair carry over to a generative model of handwritten digits.
 
 25
-00:02:04,260 --> 00:02:07,509
+00:02:21,529 --> 00:02:25,293
 A correct forecast should pass its own test, and now it can.

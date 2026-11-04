@@ -4,10 +4,11 @@ Calibrated spatial consistency tests for earthquake forecasts: a drop-in rank re
 the pyCSEP catalog S-test.
 
 **[Paper (PDF)](paper/r18_preprint_20261104_v1/manuscript.pdf)** ·
-**[2-minute video](paper/video/correct_forecast_paper_video.mp4)** ·
+**[Video (English)](paper/video/correct_forecast_paper_video.mp4)** ·
+**[视频（中文）](paper/video/correct_forecast_paper_video_zh.mp4)** ·
 **[Reproduce the results](docs/reproducing.md)**
 
-[![Watch the 2-minute video summary](paper/video/poster.jpg)](paper/video/correct_forecast_paper_video.mp4)
+[![Watch the video summary](paper/video/poster.jpg)](paper/video/correct_forecast_paper_video.mp4)
 
 *A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing Finite-Simulation
 Spatial Consistency Tests for Earthquake Forecasts.* Xiaofeng Shi and Hua Zhou, Beijing
