@@ -105,9 +105,11 @@ the frozen anonymous manuscript, which stays as the byte identity the claim regi
 Every quantitative claim in `paper/r18_consolidated_20261030_v1/claims.csv` names its
 evidence and protocol files;
 `paper/r18_consolidated_20261030_v1/evidence_manifest.json` records the SHA-256 of each.
-Result files under `results/runs/` are not shipped in this repository — they are part of
-the evidence archive (**DOI: to be added when the archive is published**). Download the
-archive, extract it over the repository root, then check byte identity:
+Result files under `results/runs/` are not shipped in this repository — they are in the
+evidence archive, version 1.0.0, at
+[10.5281/zenodo.23943525](https://doi.org/10.5281/zenodo.23943525); the concept DOI
+[10.5281/zenodo.23943524](https://doi.org/10.5281/zenodo.23943524) covers later versions.
+Download the archive, extract it over the repository root, then check byte identity:
 
 ```bash
 python scripts/build_evidence_manifest.py --verify   # 43/43 after extracting the archive

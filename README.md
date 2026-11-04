@@ -100,7 +100,8 @@ manifest, the seed record and the adapter name them, and some are pinned by hash
 
 [docs/reproducing.md](docs/reproducing.md) maps every reported table and figure to its
 scripts and config. It also covers pyCSEP 0.6.3, the real-forecast dependencies and how
-to verify the evidence archive.
+to verify the evidence archive, which is published at
+[10.5281/zenodo.23943525](https://doi.org/10.5281/zenodo.23943525).
 
 ## Citation
 
