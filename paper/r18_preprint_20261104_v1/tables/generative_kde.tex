@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{A sample-based typicality check of a generative model outside seismology: a Gaussian mixture fitted to PCA projections of handwritten digits, scored by a Parzen-window (Gaussian KDE) log density with Scott's bandwidth. Rejection rate (\%) at $\alpha=0.05$, 2{,}000 panels per cell, $K$ samples per bank. Top: observation drawn from the mixture itself (correct model); all 16 Bonferroni intervals of the repairs contain 5\%. Bottom: observation is a held-out real digit.}
+\label{tab:kde}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$d=2$} & \multicolumn{2}{c}{$d=5$} & \multicolumn{2}{c}{$d=10$} & \multicolumn{2}{c}{$d=20$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Arm & 128 & 1{,}024 & 128 & 1{,}024 & 128 & 1{,}024 & 128 & 1{,}024 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Correct model}} \\
+Reuse $A$ & 7.2 & 6.1 & 30.6 & 11.9 & 83.6 & 43.3 & 99.9 & 94.9 \\
+Reuse $A\cup B$ & 6.1 & 6.0 & 16.2 & 8.6 & 60.3 & 28.0 & 99.4 & 88.9 \\
+Split & 5.0 & 5.3 & 4.9 & 5.5 & 4.0 & 5.7 & 4.3 & 5.3 \\
+Symmetric & 5.0 & 5.6 & 5.3 & 5.7 & 4.9 & 5.1 & 5.0 & 5.5 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Real held-out digit}} \\
+Reuse $A$ & 8.0 & 4.7 & 28.1 & 10.9 & 84.4 & 43.4 & 100.0 & 93.0 \\
+Reuse $A\cup B$ & 6.0 & 4.0 & 15.4 & 8.8 & 60.1 & 28.8 & 98.9 & 87.3 \\
+Split & 5.1 & 3.9 & 5.2 & 5.3 & 4.2 & 5.0 & 3.1 & 5.3 \\
+Symmetric & 4.9 & 3.5 & 5.2 & 5.3 & 3.8 & 5.1 & 3.5 & 5.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

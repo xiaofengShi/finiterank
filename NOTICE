@@ -1,0 +1,32 @@
+# Notices
+
+## This release
+- Code: MIT License (see `LICENSE`).
+- The manuscript, tables and figures: CC BY 4.0 (see `LICENSE-paper`).
+
+## Bundled third-party data
+- `data/italy/ingv_catalog_20261031.csv` and its receipt: earthquake parameters from the
+  INGV Italian Seismological Instrumental and Parametric Database (ISIDe), Istituto
+  Nazionale di Geofisica e Vulcanologia, served through
+  `https://webservices.ingv.it/fdsnws/event/1` and distributed by INGV under Creative
+  Commons Attribution 4.0 International. Citation: ISIDe Working Group. (2007). Italian
+  Seismological Instrumental and Parametric Database (ISIDe). Istituto Nazionale di
+  Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/ISIDE
+- The ComCat catalog used as observations for the California experiments is a product of
+  the U.S. Geological Survey (ANSS Comprehensive Catalog of Earthquake Events and
+  Products), in the U.S. Public Domain. Credit: U.S. Geological Survey, Department of the
+  Interior/USGS.
+
+## Referenced upstream projects (obtain them yourself; not redistributed here)
+- EarthquakeNPP — https://github.com/ss15859/EarthquakeNPP — MIT License, Copyright (c)
+  2024 Sam Stockman. Supplies the ETAS parameters and the ComCat catalog used by the
+  real-forecast runs.
+- etas — https://github.com/lmizrahi/etas — MIT License, Copyright (c) 2024 ETH Zurich,
+  Leila Mizrahi. The published ETAS package pinned by the real-forecast runners.
+- SMASH — https://github.com/ss15859/SMASH at commit 2922ad9 (original implementation:
+  https://github.com/zichongli5/SMASH; Li et al., ICML 2024). Neither upstream repository
+  carries a license file, so the SMASH code, checkpoint and preprocessed data are not
+  redistributed here. The SMASH forecast catalogs produced by our runs are our own output
+  and are part of the evidence archive.
+- pyCSEP — https://github.com/SCECcode/pycsep — version 0.6.3, supplied by the user and
+  not vendored here; see the upstream repository for its license.

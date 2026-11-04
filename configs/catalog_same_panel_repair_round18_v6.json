@@ -1,0 +1,121 @@
+{
+  "protocol_id": "catalog_same_panel_repair_r18_v6_20261030",
+  "design_status": "frozen before engineering and formal execution; post-R18 exploratory comparison, not a re-run of the R18 primary gates",
+  "purpose": "Compare the native pyCSEP 0.6.3 spatial test with matched mechanism controls and two repairs on the same generated panels at equal total simulation budget",
+  "pycsep_version": "0.6.3",
+  "region": "california_relm_region",
+  "synthetic_magnitude_bins": [
+    2.5
+  ],
+  "synthetic_event_magnitude": 2.55,
+  "forecast_start_utc": "2007-01-01T00:00:00+00:00",
+  "forecast_duration_hours": 24,
+  "observation_condition": "N > 0 for the observation; reference catalogs use the identical nonempty condition",
+  "pseudocount_total_events": 1.0,
+  "alpha": 0.05,
+  "rejection_rule": "p < alpha",
+  "budget": "A and B each K catalogs. native, native_strict, native_midrank, reuse_pooled, independent and symmetric each consume 2K simulated catalogs; reuse_a consumes K and is a mechanism control only",
+  "budgets_k": [
+    256,
+    5000
+  ],
+  "arms": {
+    "native": "actual pyCSEP spatial_test on A+B: unsmoothed pooled density, in-sample reference, zero-support event removal, inclusive P(x <= obs)",
+    "native_strict": "re-implemented native statistic and removal, P(x < obs); isolates the tie rule (checked identical to pyCSEP on 46,000 frozen panels)",
+    "native_midrank": "re-implemented native statistic and removal, (below + ties/2) / m",
+    "reuse_pooled": "smoothed density from A+B, in-sample reference A+B, randomized rank; native minus smoothing, removal and tie rule",
+    "reuse_a": "smoothed density from A, reference A (R18 matched reuse arm); mechanism control",
+    "independent": "smoothed density from A, reference B, randomized rank",
+    "symmetric": "R19 symmetric leave-one-catalog-out over A+B+O, smoothed, randomized rank"
+  },
+  "implementation": "scripts/run_catalog_same_panel_repair.py; panel streams as wellworld.events.catalog_calibration.panel; native via native_spatial with a per-panel identity check against scripts/check_native_reimplementation.py; repairs via wellworld.events.ensemble_audit.spatial_ensemble_audit",
+  "null_scenarios": [
+    {
+      "id": "null_uniform_2",
+      "kind": "null",
+      "spatial": "uniform",
+      "rate": 2
+    },
+    {
+      "id": "null_hotspot_2",
+      "kind": "null",
+      "spatial": "hotspot",
+      "rate": 2
+    },
+    {
+      "id": "null_uniform_20",
+      "kind": "null",
+      "spatial": "uniform",
+      "rate": 20
+    },
+    {
+      "id": "null_hotspot_20",
+      "kind": "null",
+      "spatial": "hotspot",
+      "rate": 20
+    }
+  ],
+  "alternative_scenarios": [
+    {
+      "id": "shift_hotspot_20",
+      "kind": "spatial_shift",
+      "spatial": "hotspot",
+      "rate": 20,
+      "observed_hotspot_mass": 0.4
+    },
+    {
+      "id": "shift_hotspot_2",
+      "kind": "spatial_shift",
+      "spatial": "hotspot",
+      "rate": 2,
+      "observed_hotspot_mass": 0.4
+    },
+    {
+      "id": "count_shift_20_40",
+      "kind": "count_shift",
+      "spatial": "hotspot",
+      "rate": 20,
+      "observed_rate": 40
+    }
+  ],
+  "null_panels_per_cell": 10000,
+  "alternative_panels_per_cell": 2000,
+  "total_panels": 92000,
+  "calibration_gate": {
+    "method": "two_sided_Clopper_Pearson_Bonferroni",
+    "confidence": 0.95,
+    "family_size": 16,
+    "members": "independent and symmetric across 4 nulls x 2 budgets",
+    "pass_if": "every member interval lies within [0.035, 0.065] and has zero invalid panels",
+    "operating_characteristic": "per-cell pass 0.9997 and joint pass 0.996 at a true rate of 5.0%; joint pass 0.14 at a true rate of 5.5% (computed 2026-10-30 for n=10,000)",
+    "not_gated": "native, native_strict, native_midrank, reuse_pooled, reuse_a are audited objects or mechanism controls"
+  },
+  "paired_power": "only after the joint calibration gate passes: symmetric vs independent on each alternative x budget (6 comparisons), exact two-sided McNemar, Holm across the 6; spatial arms are not interpreted on the count shift beyond reporting, where the native N test is reported separately",
+  "per_panel_record": [
+    "seed",
+    "k",
+    "scenario_id",
+    "observed_events",
+    "empty_a",
+    "empty_b",
+    "m_a",
+    "m_b",
+    "native status, p, calibration_nonempty, removed_observation_events",
+    "native below and ties counts",
+    "p for every arm",
+    "symmetric and reuse_pooled calibration_n",
+    "wall_seconds"
+  ],
+  "qualification": "16 engineering panels (2 per budget x null), 2 workers, 1,200 wall seconds; cost and correctness only, no rejection aggregate; projected formal wall time x 1.5 / 48 workers must fit min(10,800 s, deadline)",
+  "claim_scope": "Fixed synthetic generators on the RELM grid; same-panel calibration, invalidity, removal and paired power of the stated arms; mechanism contrasts are descriptive; no universal calibration, minimum safe budget or model-skill claim",
+  "frozen_utc": "2026-10-29T16:18:03.514011+00:00",
+  "engineering_seed_base": 261030002,
+  "formal_seed_base": 261030001,
+  "pilot_panels_per_cell": 2,
+  "qualification_workers": 2,
+  "maximum_qualification_wall_seconds": 1200,
+  "workers": 48,
+  "maximum_formal_wall_seconds": 10800,
+  "cost_projection_multiplier": 1.5,
+  "formal_compute_deadline_utc": "2026-10-31T16:18:03.514011+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "protocol_id": "native_catalog_matrix_r18_smash_batch128_v2_20261027",
+  "models": {
+    "smash": {
+      "A": 2026102801,
+      "B": 2026102802,
+      "C": 2026102803
+    }
+  },
+  "catalogs_per_bank": 1024,
+  "pilot_catalogs": 128,
+  "pilot_seeds": [
+    90261027,
+    90261027,
+    90261028
+  ],
+  "day_start_utc": "2007-01-01T00:00:00Z",
+  "duration_hours": 24,
+  "smash_sampling_steps": 2000,
+  "maximum_formal_wall_seconds_per_model": 18000,
+  "maximum_qualification_wall_seconds_per_model": 3600,
+  "cost_projection_multiplier": 1.5,
+  "formal_compute_deadline_utc": "2026-10-27T00:36:00+00:00",
+  "incomplete_policy": "retain partial banks and failure; no complete matrix claim or automatic restart",
+  "smash_batch_size": 128,
+  "engineering_change": "SMASH batch 32 to 128 for throughput before formal qualification; original seed streams will differ; no change to weights, dates, sampling steps, bank counts or budget"
+}

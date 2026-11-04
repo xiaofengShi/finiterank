@@ -1,0 +1,62 @@
+{
+ "purpose": "Seeds already used by the formal panels of the same-panel runner PRIOR_RUNS; replaces reading their panels.jsonl in the seed-collision check",
+ "created_utc": "2026-11-03T01:58:39.293142+00:00",
+ "digest_rule": "sha256 of sorted unique seeds as big-endian uint64",
+ "extraction": "field 'seed' of every line of results/runs/<run>/panels.jsonl",
+ "builder": {
+  "script": "scripts/build_prior_seed_set.py",
+  "script_sha256": "da3ec163ee3a08c097aa471d6c75eebde3635719e65c0ef50f63f31d9209b38e"
+ },
+ "runs": [
+  {
+   "run": "catalog_calibration_formal_20261027_v2",
+   "panels_jsonl_sha256": "4c7d1d5c2e0917aaf9ee0377908bf69491cd40fded3e24b91b6bb0c96b87f2d4",
+   "panels_jsonl_bytes": 15275285,
+   "rows": 32000,
+   "unique_seeds": 32000,
+   "seed_set_sha256": "edcaab73f3376e2127706b70a282616ac401ecb944c6da19a9e490eb145320ad",
+   "recipe": {
+    "enumerator": "scripts/run_catalog_calibration.py:tasks",
+    "script_sha256": "496fb6f295c54b522c32cb9e97515903235a60afb3c63a83e4a22b80ab5cb7a0",
+    "config": "configs/csep_calibration_round18_v1.json",
+    "config_sha256": "5db2c96ccb43616c37c75bef466c714dbbf1a955c328986679c2bd89cd4b6845",
+    "execution_protocol_equals_config": true
+   }
+  },
+  {
+   "run": "catalog_10000_budget_20261027_v2",
+   "panels_jsonl_sha256": "d6a3d30260735e8ff0ebaa71cd602621486c3daa19d7f6c2e4f9f8a4522c4846",
+   "panels_jsonl_bytes": 1898435,
+   "rows": 4000,
+   "unique_seeds": 4000,
+   "seed_set_sha256": "2701889cdd8331ad9e80e718293f6d52e20f3041dc59f908202f586223cde0d6",
+   "recipe": {
+    "enumerator": "scripts/run_catalog_10000_budget_v2.py:tasks",
+    "script_sha256": "33cf7b4edc47ad9767782e7aff7834ded819d7b66451e0f2a7641d6fd991236a",
+    "config": "configs/catalog_10000_budget_round18_v2.json",
+    "config_sha256": "47bf3b803b1c0c3595673a58400f40c806d17ae7941466e13de0a13f74babba4",
+    "execution_protocol_equals_config": true
+   }
+  },
+  {
+   "run": "catalog_power_curve_20261027_v1",
+   "panels_jsonl_sha256": "907e1f42d45c8bbd75bee44a10d4560061654e68055668da55db40f9a3f219e6",
+   "panels_jsonl_bytes": 3691494,
+   "rows": 10000,
+   "unique_seeds": 10000,
+   "seed_set_sha256": "390cdeda41156cf2395143c1d264623b44bddbb13b67500732a77f826bb01013",
+   "recipe": {
+    "enumerator": "scripts/run_catalog_power_curve.py:tasks",
+    "script_sha256": "b71e0a00fd468ad4f383165e8dd440ecf0e4ea49c4801e4e91b9e4911c97e1f8",
+    "config": "configs/catalog_power_curve_round18_v1.json",
+    "config_sha256": "50e7bcc6f623dfbaede075a9e784711f89ca257a48d0180a631d669f0eb072cc",
+    "execution_protocol_equals_config": true
+   }
+  }
+ ],
+ "union": {
+  "seeds": 46000,
+  "seed_set_sha256": "e2cd4f457f0f0f0b5ab75d2d45db2f27ce9dc2053afc219dc1a0c01091edeab0"
+ },
+ "scope": "seed-collision bookkeeping only; carries no panel result"
+}

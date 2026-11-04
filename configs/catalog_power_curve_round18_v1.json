@@ -1,0 +1,19 @@
+{
+  "protocol_id": "catalog_power_curve_r18_exploratory_v1_20261027",
+  "scope": "Separately registered exploratory sensitivity curve after the primary results; does not replace or extend the primary acceptance family",
+  "rates": [2, 20],
+  "forecast_hotspot_mass": 0.8,
+  "observation_hotspot_masses": [0.8, 0.75, 0.7, 0.6, 0.4],
+  "k": 256,
+  "panels_per_cell": 1000,
+  "pilot_panels_per_cell": 2,
+  "workers": 4,
+  "pseudocount_total_events": 1.0,
+  "alpha": 0.05,
+  "formal_seed_base": 80261027,
+  "engineering_seed_base": 80261028,
+  "maximum_wall_seconds": 3600,
+  "cost_projection_multiplier": 1.5,
+  "compute_deadline_utc": "2026-10-27T00:36:00+00:00",
+  "policy": "Report every cell with null anchors; no retries or subset promotion; raw rejection of miscalibrated arms is not comparative power"
+}

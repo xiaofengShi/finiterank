@@ -1,0 +1,32 @@
+{
+  "protocol": "benchmark_scale_etas_r18_v1_20261102",
+  "status": "frozen before any catalog was generated; specified after the Codex review of 2026-11-02, which named a re-score of the EarthquakeNPP benchmark's own S-test verdicts as the most informative remaining evidence",
+  "purpose": "Re-score the catalog S-test at the EarthquakeNPP benchmark's own scale (10,000 ETAS catalogs per forecast day on ComCat, scored by pyCSEP 0.6.3 spatial_test exactly as the benchmark's run_pycsep_tests.py does) and compare its verdicts with the two repairs on the same catalogs",
+  "scope_note": "ETAS only: SMASH at 10,000 catalogs costs about six GPU-hours per day and DSTPP is not set up, so the benchmark's ETAS-versus-neural comparison is not re-scored",
+  "model": "etas (EarthquakeNPP published ComCat_25 parameters, fixed; history up to forecast origin), via run_long_window_etas.py one, unchanged",
+  "runtime": "results/runs/earthquakenpp_native_runtime_20261027_v3",
+  "observations": "results/runs/earthquakenpp_native_runtime_20261027_v3/EarthquakeNPP/Datasets/ComCat/ComCat_catalog.csv",
+  "day_origin": "2007-01-01T00:00:00Z",
+  "days_rule": "every registered weekly day of protocol long_window_etas_r18_20261030 whose index is a multiple of 49 (98 days, 2007-2020), plus the first seven days of the Ridgecrest window (4568-4574)",
+  "days": "filled by the runner from the rule and written to the run's config.json",
+  "chunks": "20 chunks of 500 catalogs (chunks 0-9 bank A, 10-19 bank B) and chunk 20 of 10 catalogs (correct-model pseudo-observations); chunk seed = 261102000 + 100 * day + chunk; catalogs of different chunks are independent draws from the same ETAS forecast",
+  "k": 5000,
+  "pseudo_observations_per_day": 10,
+  "per_job_timeout_seconds": 10800,
+  "workers": 100,
+  "arms": {
+    "native": "pyCSEP 0.6.3 spatial_test on all 10,000 catalogs (the benchmark's verdict) for real observations; the re-implementation for pseudo-observations, checked equal to pyCSEP on every real day",
+    "reuse_pooled": "smoothed density from A and B, in-sample references, randomized rank (mechanism control)",
+    "independent": "split repair, tau = 1",
+    "symmetric": "symmetric repair over the 10,000 catalogs and the observation, tau = 1"
+  },
+  "alpha": 0.05,
+  "score_seed": 261102001,
+  "primary": {
+    "calibration": "on pseudo-observations, rejections / valid per arm with a 2,000-draw day bootstrap; a repair is calibrated if its interval contains 5%",
+    "verdicts": "on real days: the native verdict (reject, pass, not valid) against the symmetric verdict, with the count of every transition, and for each disagreeing day the native tie fraction, removed observed events and the reuse-pooled p-value"
+  },
+  "secondary": "the same real days at 512 catalogs from the long-window scoring run: how many native and symmetric verdicts change between 512 and 10,000 catalogs",
+  "interpretation": "real-day verdicts are descriptive; days are dependent and ETAS is not known to be correct",
+  "failed_jobs": "re-run once with the same seed if the failure is infrastructure; otherwise the day is excluded and reported"
+}
