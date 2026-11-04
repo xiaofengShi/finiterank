@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "QuakeRank"
+type: software
+license: MIT
+repository-code: "https://github.com/xiaofengShi/quakerank"
+authors:
+  - family-names: Shi
+    given-names: Xiaofeng
+  - family-names: Zhou
+    given-names: Hua
+preferred-citation:
+  type: unpublished
+  title: "A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing Finite-Simulation Spatial Consistency Tests for Earthquake Forecasts"
+  authors:
+    - family-names: Shi
+      given-names: Xiaofeng
+    - family-names: Zhou
+      given-names: Hua
+  year: 2026
