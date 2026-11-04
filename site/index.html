@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuakeRank: calibrated spatial tests for earthquake forecasts</title>
+<meta name="description" content="pyCSEP's catalog spatial test can reject a correct earthquake forecast 22% of the time at nominal 5%. QuakeRank explains why and provides two exactly valid repairs.">
+<meta property="og:title" content="A Correct Forecast Can Fail Its Own Test">
+<meta property="og:description" content="Why pyCSEP's catalog spatial test rejects correct forecasts, and two repairs that are exactly valid at every simulation budget.">
+<meta property="og:image" content="https://xiaofengshi.github.io/quakerank/media/poster.jpg">
+<link rel="alternate" hreflang="zh" href="zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 18 4-12 2 4h6' fill='none' stroke='%23b23a26' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <strong>QuakeRank</strong>
+    <nav>
+      <a href="#why">Problem</a>
+      <a href="#repair">Repair</a>
+      <a href="#results">Results</a>
+      <a href="#start">Quick start</a>
+      <a href="#cite">Cite</a>
+      <a href="zh/" lang="zh">中文</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>A Correct Forecast Can Fail Its Own Test</h1>
+      <p class="subtitle">Diagnosing and repairing finite-simulation spatial consistency tests for earthquake forecasts</p>
+      <p class="authors">Xiaofeng Shi and Hua Zhou · Beijing Academy of Artificial Intelligence</p>
+      <div class="actions">
+        <a class="btn primary" href="media/manuscript.pdf">Read the paper</a>
+        <a class="btn" href="https://github.com/xiaofengShi/quakerank">Code</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.23943525">Evidence archive</a>
+      </div>
+    </div>
+
+    <figure class="video">
+      <video controls preload="metadata" playsinline poster="media/poster.jpg">
+        <source src="media/correct_forecast_paper_video.mp4" type="video/mp4">
+        <a href="media/correct_forecast_paper_video.mp4">Download the video</a>
+      </video>
+      <figcaption>The paper in 2.5 minutes. The narration is synthetic (Xiaomi MiMo TTS, Mia voice). Charts show values from the paper; the reuse, removal and tie panels are schematic.</figcaption>
+    </figure>
+
+    <section id="why">
+      <h2>The problem</h2>
+      <p>Generative earthquake forecasts are evaluated by simulating a finite set of catalogs and asking whether the observed catalog looks like one of them. pyCSEP, CSEP's reference implementation, does not control the false-rejection rate of its catalog spatial test in this setting, even when the forecast is the data-generating law.</p>
+      <div class="headline">
+        <b>22%</b>
+        <span>rejection of a correct, spatially uniform forecast at nominal 5%, with 10,000 simulated catalogs. Across budgets the rate runs from 0% to 69%.</span>
+      </div>
+      <p>Writing the statistic down exactly shows three mechanisms:</p>
+      <ol class="mechanisms">
+        <li><strong>Reuse.</strong> Simulated catalogs are scored against a density fitted on themselves.</li>
+        <li><strong>Removal.</strong> Observed events in unsampled cells are silently deleted.</li>
+        <li><strong>Ties.</strong> An inclusive tie rule decides most outcomes at daily rates.</li>
+      </ol>
+      <p>An asymptotic law with these three terms and no fitted constant predicts every null rejection and invalid rate of the frozen experiment within 1.1 points, with ties counted in exact arithmetic.</p>
+      <figure>
+        <img src="media/figures/budget_sweep.png" width="1400" height="480" loading="lazy" alt="Four panels of rejection rate against simulated catalogs. The pyCSEP S-test ranges far from the 5% line, while the independent reference stays on it.">
+        <figcaption>Rejection of a correct forecast as the simulation budget grows, for four generating laws on the California RELM grid. Blue is the independent reference; the dashed line is 5%.</figcaption>
+      </figure>
+    </section>
+
+    <section id="repair">
+      <h2>The repair</h2>
+      <p>Treat the observation like one more simulated catalog. Two constructions do this, and both are exactly valid under exchangeability at every simulation budget:</p>
+      <ul>
+        <li><strong>Independent split.</strong> Fit the reference density on one half of the catalogs and rank on the other half.</li>
+        <li><strong>Symmetric rank.</strong> Score every catalog, and the observation, leave-one-catalog-out.</li>
+      </ul>
+      <p>Both smooth the density instead of deleting events, and both break ties at random.</p>
+      <figure>
+        <img src="media/figures/same_panel.png" width="1400" height="459" loading="lazy" alt="Null rejection by test arm in each experimental cell. The split and symmetric repairs sit at 5% while the native arms vary widely.">
+        <figcaption>Same-panel null rejection by arm. Removing each mechanism in turn exposes its effect; the split and symmetric repairs sit at 5%.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h2>Main results</h2>
+      <p>Rejection rate at nominal 5%, among valid results unless noted.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Setting</th><th>Native pyCSEP</th><th>Repairs</th></tr></thead>
+          <tbody>
+            <tr><td>Correct uniform forecast, 10,000 catalogs</td><td>22%</td><td class="good">calibrated</td></tr>
+            <tr><td>All 8 null cells of the 92,000-panel experiment (16 repair rates)</td><td>0.0–68.8%</td><td class="good">4.72–5.20%</td></tr>
+            <tr><td>ETAS pseudo-observations, California, 6,570 tests</td><td>1.2%, 8.7% undefined</td><td class="good">4.9% split, 5.1% symmetric</td></tr>
+            <tr><td>ETAS pseudo-observations, Italy, 5,794 tests</td><td>0.3%, 25.4% undefined</td><td class="good">4.8% split, 5.5% symmetric</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Against displaced forecasts built from the same banks, the repairs reject 1.4 to 2.6 times as many tests as the native test, with undefined native results counted as passes.</p>
+      <figure>
+        <img src="media/figures/real_forecast_evidence.png" width="2100" height="1230" loading="lazy" alt="Three panels showing calibration on ETAS banks and rejection rates against known-wrong forecasts for the native test and the repairs.">
+        <figcaption>Calibration and power on the ETAS banks, with 95% day-bootstrap intervals in the calibration panel.</figcaption>
+      </figure>
+      <h3>What this does not show</h3>
+      <p>The guarantee holds only when the forecast is correct. Over-diffuse forecasts escaped every arm tested, and at daily rates even a calibrated test rarely detects a large shift. The claims concern the evaluation procedure, not any forecasting model.</p>
+    </section>
+
+    <section id="start">
+      <h2>Quick start</h2>
+      <p>Python 3.10 or newer. Run both repairs on catalogs gridded as count matrices, one row per catalog.</p>
+      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>git clone https://github.com/xiaofengShi/quakerank.git
+cd quakerank
+pip install -e ".[test]"
+python -m pytest</code></pre></div>
+      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>import numpy as np
+from quakerank import spatial_ensemble_audit
+
+rng = np.random.default_rng(0)
+cells, rate = 7682, 20 / 7682
+a = rng.poisson(rate, size=(256, cells))    # simulated catalogs, first half
+b = rng.poisson(rate, size=(256, cells))    # simulated catalogs, second half
+observed = rng.poisson(rate, size=(1, cells))
+
+result = spatial_ensemble_audit(a, b, observed, uniforms=rng.random(4))
+print(result['symmetric']['p'], result['independent']['p'])</code></pre></div>
+      <p>Reject when <code>p</code> is below your level. <code>p</code> is <code>None</code> when the test does not apply, and <code>reason</code> says why.</p>
+      <p>To reproduce the paper, the <a href="https://github.com/xiaofengShi/quakerank/blob/main/docs/reproducing.md">reproduction guide</a> maps every table and figure to its scripts and config. The <a href="https://doi.org/10.5281/zenodo.23943525">evidence archive</a> holds the result files, and every quantitative claim names its evidence by SHA-256.</p>
+    </section>
+
+    <section id="cite">
+      <h2>Cite</h2>
+      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>@misc{shi2026correct,
+  title={A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing
+         Finite-Simulation Spatial Consistency Tests for Earthquake Forecasts},
+  author={Shi, Xiaofeng and Zhou, Hua},
+  year={2026},
+  note={Preprint; code, protocols and evidence manifest in this repository}
+}</code></pre></div>
+    </section>
+  </main>
+
+  <footer>
+    Code: MIT. Manuscript, tables and figures: CC BY 4.0. Third-party data credits are in the repository's NOTICE file.
+  </footer>
+</div>
+<script src="assets/copy.js"></script>
+</body>
+</html>

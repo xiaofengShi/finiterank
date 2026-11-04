@@ -4,6 +4,11 @@ title: "QuakeRank"
 type: software
 license: MIT
 repository-code: "https://github.com/xiaofengShi/quakerank"
+url: "https://xiaofengshi.github.io/quakerank/"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23943525
+    description: Evidence archive, version 1.0.0
 authors:
   - family-names: Shi
     given-names: Xiaofeng

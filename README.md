@@ -3,16 +3,29 @@
 Calibrated spatial consistency tests for earthquake forecasts: a drop-in rank repair for
 the pyCSEP catalog S-test.
 
-**[Paper (PDF)](paper/r18_preprint_20261104_v1/manuscript.pdf)** ·
-**[Video (English)](paper/video/correct_forecast_paper_video.mp4)** ·
-**[视频（中文）](paper/video/correct_forecast_paper_video_zh.mp4)** ·
-**[Reproduce the results](docs/reproducing.md)**
+**English** · [简体中文](README.zh.md)
 
-[![Watch the video summary](paper/video/poster.jpg)](paper/video/correct_forecast_paper_video.mp4)
+[![Evidence DOI](https://img.shields.io/badge/evidence-10.5281%2Fzenodo.23943525-blue)](https://doi.org/10.5281/zenodo.23943525)
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey)](LICENSE-paper)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
+
+**[Homepage](https://xiaofengshi.github.io/quakerank/)** ·
+**[Paper (PDF)](paper/r18_preprint_20261104_v1/manuscript.pdf)** ·
+**[Reproduce the results](docs/reproducing.md)**
 
 *A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing Finite-Simulation
 Spatial Consistency Tests for Earthquake Forecasts.* Xiaofeng Shi and Hua Zhou, Beijing
 Academy of Artificial Intelligence.
+
+## Video summary
+
+[![Silent preview of the video summary; click to open the full video with sound](paper/video/teaser_en.gif)](paper/video/correct_forecast_paper_video.mp4)
+
+A silent preview. Open the full 2.5-minute video with sound:
+**[English](paper/video/correct_forecast_paper_video.mp4)** ·
+**[中文](paper/video/correct_forecast_paper_video_zh.mp4)** ·
+[subtitles and scripts](paper/video/)
 
 ## The problem
 
@@ -92,7 +105,9 @@ says why.
 | `data/` | Italian catalog snapshot and prior-seed record |
 | `paper/` | [Preprint, frozen manuscript, claim registry and video](paper/README.md) |
 | `docs/` | [Reproduction guide](docs/reproducing.md) and protocol notes |
+| `site/` | Source of the project homepage; `sh site/build.sh` assembles it in `_site/` |
 | `tests/` | Unit tests, which need neither pyCSEP nor the evidence archive |
+| `.github/workflows/` | Unit tests and homepage deployment |
 
 File paths, including the flat `scripts/` folder, are part of the evidence chain: the
 manifest, the seed record and the adapter name them, and some are pinned by hash.

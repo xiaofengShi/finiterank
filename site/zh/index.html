@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuakeRank：地震预报的校准空间检验</title>
+<meta name="description" content="在 5% 的名义水平下，pyCSEP 的目录空间检验可能以 22% 的比例拒绝正确的地震预报。QuakeRank 解释了原因，并提供两种严格有效的修复方法。">
+<meta property="og:title" content="正确的预报，也可能通不过自己的检验">
+<meta property="og:description" content="pyCSEP 目录空间检验为何会拒绝正确预报，以及两种在任何模拟预算下都严格有效的修复方法。">
+<meta property="og:image" content="https://xiaofengshi.github.io/quakerank/media/poster_zh.jpg">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 18 4-12 2 4h6' fill='none' stroke='%23b23a26' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <strong>QuakeRank</strong>
+    <nav>
+      <a href="#why">问题</a>
+      <a href="#repair">修复</a>
+      <a href="#results">结果</a>
+      <a href="#start">快速开始</a>
+      <a href="#cite">引用</a>
+      <a href="../" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>正确的预报，也可能通不过自己的检验</h1>
+      <p class="subtitle">诊断并修复地震预报的有限模拟空间一致性检验</p>
+      <p class="authors">Xiaofeng Shi、Hua Zhou · 北京智源人工智能研究院</p>
+      <div class="actions">
+        <a class="btn primary" href="../media/manuscript.pdf">阅读论文（英文）</a>
+        <a class="btn" href="https://github.com/xiaofengShi/quakerank">代码</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.23943525">证据存档</a>
+      </div>
+    </div>
+
+    <figure class="video">
+      <video controls preload="metadata" playsinline poster="../media/poster_zh.jpg">
+        <source src="../media/correct_forecast_paper_video_zh.mp4" type="video/mp4">
+        <a href="../media/correct_forecast_paper_video_zh.mp4">下载视频</a>
+      </video>
+      <figcaption>两分半钟看懂这篇论文。旁白为合成语音（小米 MiMo TTS 的 Mia 音色）。图表数值来自论文，重用、删除和并列三个面板为示意图。</figcaption>
+    </figure>
+
+    <section id="why">
+      <h2>问题</h2>
+      <p>生成式地震预报的评估方式是：模拟有限份地震目录，再判断真实目录是否像其中之一。CSEP 的参考实现 pyCSEP 在这种情形下控制不住目录空间检验的误拒率，即使预报就是生成数据的真实分布。</p>
+      <div class="headline">
+        <b>22%</b>
+        <span>在 5% 的名义水平和 10,000 份模拟目录下，一个正确的空间均匀预报被拒绝的比例。随模拟预算变化，这一比例从 0% 到 69% 不等。</span>
+      </div>
+      <p>精确写出统计量之后，可以看到三个机制：</p>
+      <ol class="mechanisms">
+        <li><strong>重用。</strong>模拟目录用自身拟合的密度打分。</li>
+        <li><strong>删除。</strong>落在未被采样网格中的观测事件被悄悄删掉。</li>
+        <li><strong>并列。</strong>在日尺度发生率下，大多数结果由包含式的并列规则决定。</li>
+      </ol>
+      <p>一条含这三项、没有拟合常数的渐近定律，预测了冻结实验中每个零假设拒绝率和无效率，误差不超过 1.1 个百分点（并列按精确算术计数）。</p>
+      <figure>
+        <img src="../media/figures/budget_sweep.png" width="1400" height="480" loading="lazy" alt="四个面板展示拒绝率随模拟目录数的变化。pyCSEP S 检验远离 5% 线，独立参考始终贴近 5% 线。">
+        <figcaption>在加州 RELM 网格的四种生成分布下，正确预报的拒绝率随模拟预算的变化。蓝线为独立参考，虚线为 5%。图中文字为英文。</figcaption>
+      </figure>
+    </section>
+
+    <section id="repair">
+      <h2>修复</h2>
+      <p>把观测当成又一份模拟目录。下面两种构造都这样做，并且在可交换性下，对任何模拟预算都严格有效：</p>
+      <ul>
+        <li><strong>独立划分。</strong>用一半目录拟合参考密度，在另一半上排序。</li>
+        <li><strong>对称秩。</strong>对每份目录和观测都做留一目录打分。</li>
+      </ul>
+      <p>两者都用平滑代替删除事件，并随机打破并列。</p>
+      <figure>
+        <img src="../media/figures/same_panel.png" width="1400" height="459" loading="lazy" alt="各实验单元中不同检验臂的零假设拒绝率。独立划分和对称修复位于 5%，原始检验差异很大。">
+        <figcaption>同面板下各检验臂的零假设拒绝率。逐个去掉机制可以看到各自的影响，独立划分和对称修复都落在 5%。</figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h2>主要结果</h2>
+      <p>名义水平 5% 下的拒绝率，除另有说明外均在有效结果中计算。</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>场景</th><th>原始 pyCSEP</th><th>修复方法</th></tr></thead>
+          <tbody>
+            <tr><td>正确的均匀预报，10,000 份目录</td><td>22%</td><td class="good">已校准</td></tr>
+            <tr><td>92,000 面板实验的全部 8 个零假设单元（16 个修复比率）</td><td>0.0–68.8%</td><td class="good">4.72–5.20%</td></tr>
+            <tr><td>ETAS 伪观测，加州，6,570 次检验</td><td>1.2%，8.7% 无定义</td><td class="good">独立划分 4.9%，对称 5.1%</td></tr>
+            <tr><td>ETAS 伪观测，意大利，5,794 次检验</td><td>0.3%，25.4% 无定义</td><td class="good">独立划分 4.8%，对称 5.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>面对由同一批目录构造的位置偏移预报，修复方法拒绝的检验数是原始检验的 1.4 到 2.6 倍，其中原始检验无定义的结果按通过计。</p>
+      <figure>
+        <img src="../media/figures/real_forecast_evidence.png" width="2100" height="1230" loading="lazy" alt="三个面板展示 ETAS 目录上的校准情况，以及原始检验和修复方法对已知错误预报的拒绝率。">
+        <figcaption>ETAS 目录上的校准与功效，校准面板带 95% 日自助区间。图中文字为英文。</figcaption>
+      </figure>
+      <h3>本文没有证明什么</h3>
+      <p>有效性保证只在预报正确时成立。过度弥散的预报逃过了所有被测检验；在日尺度发生率下，即使校准过的检验也很少能发现大幅偏移。这些结论针对评估方法，不针对任何预报模型。</p>
+    </section>
+
+    <section id="start">
+      <h2>快速开始</h2>
+      <p>需要 Python 3.10 或更高版本。输入是网格化的计数矩阵，每行一份目录，下面的代码同时运行两种修复。</p>
+      <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>git clone https://github.com/xiaofengShi/quakerank.git
+cd quakerank
+pip install -e ".[test]"
+python -m pytest</code></pre></div>
+      <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>import numpy as np
+from quakerank import spatial_ensemble_audit
+
+rng = np.random.default_rng(0)
+cells, rate = 7682, 20 / 7682
+a = rng.poisson(rate, size=(256, cells))    # 模拟目录，前一半
+b = rng.poisson(rate, size=(256, cells))    # 模拟目录，后一半
+observed = rng.poisson(rate, size=(1, cells))
+
+result = spatial_ensemble_audit(a, b, observed, uniforms=rng.random(4))
+print(result['symmetric']['p'], result['independent']['p'])</code></pre></div>
+      <p>当 <code>p</code> 低于你设定的水平时拒绝。检验不适用时 <code>p</code> 为 <code>None</code>，原因写在 <code>reason</code> 中。</p>
+      <p>如需复现论文，<a href="https://github.com/xiaofengShi/quakerank/blob/main/docs/reproducing.md">复现指南</a>（英文）列出了每张表和图对应的脚本与配置。结果文件在<a href="https://doi.org/10.5281/zenodo.23943525">证据存档</a>中，每条定量结论都用 SHA-256 指明了证据文件。</p>
+    </section>
+
+    <section id="cite">
+      <h2>引用</h2>
+      <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>@misc{shi2026correct,
+  title={A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing
+         Finite-Simulation Spatial Consistency Tests for Earthquake Forecasts},
+  author={Shi, Xiaofeng and Zhou, Hua},
+  year={2026},
+  note={Preprint; code, protocols and evidence manifest in this repository}
+}</code></pre></div>
+    </section>
+  </main>
+
+  <footer>
+    代码采用 MIT 许可。论文、表格和图采用 CC BY 4.0 许可。第三方数据的致谢见仓库中的 NOTICE 文件。
+  </footer>
+</div>
+<script src="../assets/copy.js"></script>
+</body>
+</html>
