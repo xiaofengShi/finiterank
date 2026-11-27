@@ -22,7 +22,7 @@ Academy of Artificial Intelligence.
 
 [![Silent preview of the video summary; click to open the full video with sound](paper/video/teaser_en.gif)](paper/video/correct_forecast_paper_video.mp4)
 
-A silent preview. Open the full 2.5-minute video with sound:
+A silent preview. Open the full three-minute video with sound:
 **[English](paper/video/correct_forecast_paper_video.mp4)** ·
 **[中文](paper/video/correct_forecast_paper_video_zh.mp4)** ·
 [subtitles and scripts](paper/video/)

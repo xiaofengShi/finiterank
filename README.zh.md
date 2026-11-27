@@ -20,7 +20,7 @@ Spatial Consistency Tests for Earthquake Forecasts.* Xiaofeng Shi、Hua Zhou，�
 
 [![视频简介的无声预览，点击打开带声音的完整视频](paper/video/teaser_zh.gif)](paper/video/correct_forecast_paper_video_zh.mp4)
 
-这是无声预览。打开带声音的完整视频（约两分半钟）：
+这是无声预览。打开带声音的完整视频（约三分钟）：
 **[中文](paper/video/correct_forecast_paper_video_zh.mp4)** ·
 **[English](paper/video/correct_forecast_paper_video.mp4)** ·
 [字幕和文稿](paper/video/)

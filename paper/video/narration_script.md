@@ -31,17 +31,17 @@ Both smooth instead of deleting, randomize ties, and are exactly valid when the 
 
 Across ninety-two thousand frozen panels, both stayed between 4.7 and 5.2 percent.
 Over 1,420 ETAS days in two regions, they stayed near five percent overall, while the native test was often undefined.
-Against displaced forecasts, they rejected 1.4 to 2.6 times as many tests.
+Against a native test tuned to the same size, their edge on displaced forecasts comes mostly from random tie-breaking, but they catch over-concentrated forecasts two to three times as often.
 On real days, most symmetric rejections came when the native test gave no result.
 At the benchmark's own scale, ETAS passes near nominal only because removal offsets reuse.
 
 ## LIMITS
 
-The limits: the guarantee needs a correct forecast, over-diffuse forecasts escaped every test we ran, and daily rates limit power.
+The limits: the guarantee needs a correct forecast, part of the power comes from random tie-breaking, and daily rates limit power.
 Our claims concern the test, not any forecasting model.
 
 ## SO WHAT
 
-So: never score references in sample, smooth instead of deleting, randomize ties, report invalid results.
+So: never score references in sample, smooth instead of deleting, randomize ties but also report the conservative rank, and report invalid results.
 The same failure and repair carry over to a generative model of handwritten digits.
 A correct forecast should pass its own test, and now it can.
