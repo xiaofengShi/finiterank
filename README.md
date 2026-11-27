@@ -57,12 +57,18 @@ Rejection rate at nominal 5%, among valid results unless noted.
 | ETAS pseudo-observations, California, 6,570 tests | 1.2%, 8.7% undefined | 4.9% split, 5.1% symmetric |
 | ETAS pseudo-observations, Italy, 5,794 tests | 0.3%, 25.4% undefined | 4.8% split, 5.5% symmetric |
 
-Against displaced forecasts built from the same banks, the repairs reject 1.4 to 2.6
-times as many tests as the native test, with undefined native results counted as passes.
+Against displaced forecasts, a post hoc comparison at matched size (native threshold
+tuned to 5% on the correct model; California, 512 catalogs) shows that most of the
+repairs' edge comes from random tie-breaking: shifted 0.5 degrees, the native test
+rejects 25.9%, the symmetric repair 34.6%, and the symmetric repair without the random
+draw 26.9%. Against over-concentrated forecasts the repairs still reject two to three
+times as often (89.5% and 89.3% against 31.6%). Italy is similar. The preprint's 1.4 to
+2.6 times ratio, which counted undefined native results as passes, is withdrawn.
 
-The guarantee holds only when the forecast is correct. Over-diffuse forecasts escaped
-every arm tested, and at daily rates even a calibrated test rarely detects a large
-shift. The claims concern the evaluation procedure, not any forecasting model.
+The guarantee holds only when the forecast is correct. Part of the power comes from
+random tie-breaking, so report the conservative rank (b+e+1)/(m+1) alongside the
+randomized one. At daily rates even a calibrated test rarely detects a large shift. The
+claims concern the evaluation procedure, not any forecasting model.
 
 ## Quick start
 
