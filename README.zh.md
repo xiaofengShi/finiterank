@@ -17,7 +17,7 @@
 **[复现指南（英文）](docs/reproducing.md)** ·
 **[English](README.md)**
 
-*How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation.* Xiaofeng Shi、Hua Zhou，北京智源人工智能研究院。
+*How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation.* Xiaofeng Shi、Qian Kou、Hua Zhou，北京智源人工智能研究院。
 
 ## 视频简介
 
@@ -137,7 +137,7 @@ python examples/anomaly_cutoff_demo.py
 ```bibtex
 @misc{shi2026reuse,
   title={How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation},
-  author={Shi, Xiaofeng and Zhou, Hua},
+  author={Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
   year={2026},
   note={Preprint; FiniteRank code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
 }

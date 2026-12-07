@@ -14,6 +14,9 @@ authors:
   - family-names: Shi
     given-names: Xiaofeng
     affiliation: "Beijing Academy of Artificial Intelligence"
+  - family-names: Kou
+    given-names: Qian
+    affiliation: "Beijing Academy of Artificial Intelligence"
   - family-names: Zhou
     given-names: Hua
     affiliation: "Beijing Academy of Artificial Intelligence"
@@ -23,6 +26,9 @@ preferred-citation:
   authors:
     - family-names: Shi
       given-names: Xiaofeng
+      affiliation: "Beijing Academy of Artificial Intelligence"
+    - family-names: Kou
+      given-names: Qian
       affiliation: "Beijing Academy of Artificial Intelligence"
     - family-names: Zhou
       given-names: Hua

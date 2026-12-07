@@ -2,7 +2,7 @@
 
 | Path | Contents |
 | --- | --- |
-| [`preprint/`](preprint/) | Signed preprint of *How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation* (Xiaofeng Shi and Hua Zhou, BAAI): compiled [`manuscript.pdf`](preprint/manuscript.pdf) (59 pages, 9-page main text + References + Appendices A–N), LaTeX sources, all 9 figures (`figures/*.{pdf,png}`), tables (`tables/*.tex`), claim registry (`claims.csv`), [`PROVENANCE.md`](preprint/PROVENANCE.md), and environment lockfiles (`requirements-*.txt`). |
+| [`preprint/`](preprint/) | Signed preprint of *How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation* (Xiaofeng Shi, Qian Kou, and Hua Zhou, BAAI): compiled [`manuscript.pdf`](preprint/manuscript.pdf) (59 pages, 9-page main text + References + Appendices A–N), LaTeX sources, all 9 figures (`figures/*.{pdf,png}`), tables (`tables/*.tex`), claim registry (`claims.csv`), [`PROVENANCE.md`](preprint/PROVENANCE.md), and environment lockfiles (`requirements-*.txt`). |
 | [`video/`](video/) | Bilingual 1080p video summaries (~3.6 min): English ([`finiterank_summary.mp4`](video/finiterank_summary.mp4)) and Chinese ([`finiterank_summary_zh.mp4`](video/finiterank_summary_zh.mp4)) narrated walkthroughs (`1920x1080`, 30 fps H.264 + AAC; Microsoft Edge Neural TTS `en-US-AvaMultilingualNeural` and `zh-CN-XiaoxiaoNeural`), synchronized subtitles (`.srt`), narration scripts (`narration_script*.md`), posters (`poster*.jpg`), and silent README teasers (`teaser_*.gif`). |
 
 ## Preprint Provenance

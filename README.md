@@ -17,7 +17,7 @@ Calibrated finite-sample rank tests for simulation banks and conformal anomaly c
 **[Reproduction Guide](docs/reproducing.md)** ·
 **[简体中文](README.zh.md)**
 
-*How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation.* Xiaofeng Shi and Hua Zhou, Beijing Academy of Artificial Intelligence.
+*How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation.* Xiaofeng Shi, Qian Kou, and Hua Zhou, Beijing Academy of Artificial Intelligence.
 
 ## Video summary
 
@@ -138,7 +138,7 @@ On the external five-year California inlabru archive of Bayliss et al. (2022) (`
 ```bibtex
 @misc{shi2026reuse,
   title={How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation},
-  author={Shi, Xiaofeng and Zhou, Hua},
+  author={Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
   year={2026},
   note={Preprint; FiniteRank code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
 }
