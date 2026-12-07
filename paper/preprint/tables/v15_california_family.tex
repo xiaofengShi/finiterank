@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{All 16 randomized California contrasts (exact-count minus pooled, pp) over 1,675 held-out tests, integrating rank randomness. Left two columns resample all 14 calendar years (30,000 draws; 2020 contains 0 calibration days and 1 evaluation day). Right two columns merge that single 2020 evaluation day into 2019 (13 balanced years, 21--23 days each). Intervals use Bonferroni percentile endpoints ($0.05/32$ per tail) across all 16 contrasts and unstudentized percentile tails can undercover at $G=13\text{--}14$, so zero-exclusion verdicts (including upper endpoints as narrow as $-0.09$\,pp) are scoped to this resampling scheme; under small-cluster Taylor-linearized $t_{12}$ 16-contrast Bonferroni bounds (13 balanced years), only 2/8 fixed-nominal contrasts still exclude zero: $0.5^\circ$ blocks one-tail $0.50^\circ$ ($[-9.58, -1.52]$\,pp) and quadtree two-tail $0.35^\circ$ ($[+0.34, +27.03]$\,pp).}
+\label{tab:v15family}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Grid, tail, shift & Nominal (14y) & Matched (14y) & Nominal (13y) & Matched (13y)\\
+\midrule
+$0.5^\circ$, 1t, $0.35^\circ$ & \(-3.41\,[-6.77,-0.31]\) & \(-4.13\,[-12.31,+4.50]\) & \(-3.41\,[-6.71,-0.28]\) & \(-4.13\,[-12.38,+4.41]\)\\
+$0.5^\circ$, 1t, $0.50^\circ$ & \(-5.55\,[-8.49,-2.17]\) & \(-7.38\,[-17.62,+3.29]\) & \(-5.55\,[-8.36,-2.28]\) & \(-7.38\,[-17.59,+3.14]\)\\
+$0.5^\circ$, 2t, $0.35^\circ$ & \(-2.72\,[-5.19,-0.09]\) & \(-6.17\,[-14.69,+8.00]\) & \(-2.72\,[-5.20,-0.10]\) & \(-6.17\,[-14.77,+7.66]\)\\
+$0.5^\circ$, 2t, $0.50^\circ$ & \(-5.78\,[-10.59,-0.82]\) & \(-10.44\,[-22.21,+8.67]\) & \(-5.78\,[-10.57,-0.77]\) & \(-10.44\,[-22.37,+8.22]\)\\
+QT, 1t, $0.35^\circ$ & \(+2.92\,[-5.53,+10.65]\) & \(+15.41\,[-10.03,+31.51]\) & \(+2.92\,[-5.51,+10.84]\) & \(+15.41\,[-9.63,+31.85]\)\\
+QT, 1t, $0.50^\circ$ & \(-0.36\,[-7.80,+8.36]\) & \(+12.05\,[-13.42,+28.88]\) & \(-0.36\,[-7.65,+8.41]\) & \(+12.05\,[-13.72,+28.83]\)\\
+QT, 2t, $0.35^\circ$ & \(+13.68\,[+1.76,+22.11]\) & \(+16.31\,[-2.23,+33.29]\) & \(+13.68\,[+2.18,+22.02]\) & \(+16.31\,[-2.39,+32.84]\)\\
+QT, 2t, $0.50^\circ$ & \(+10.26\,[-3.88,+21.44]\) & \(+15.76\,[-3.77,+33.23]\) & \(+10.26\,[-3.33,+21.52]\) & \(+15.76\,[-4.31,+32.89]\)\\
+\bottomrule
+\end{tabular}
+\end{table}

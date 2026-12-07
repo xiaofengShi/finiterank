@@ -1,0 +1,56 @@
+\section{Empirical study guide and compute resources}\label{app:guide}
+
+To aid navigation across the archived and new evaluations, \cref{tab:v15studymap} maps every empirical study to its scale, tail/boundary/$\tau$ convention, resampling unit, protocol status, and primary tables/figures. \Cref{tab:v15compute} consolidates compute worker specifications, memory footprint, and measured runtimes across generation runs, audits, and offline replay checks (supporting Checklist Item~8).
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\caption{Roadmap of all empirical studies in the paper and appendix, indexing tail rules, boundary conventions, smoothing $\tau$, protocol status, and primary tables/figures.}
+\label{tab:v15studymap}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}@{}}
+\toprule
+Study & Scale / denominator & Tail / boundary / $\tau$ & Resampling unit & Protocol status & Main tables / figures \\
+\midrule
+Synthetic sweep \& same-panel & 92k panels (512 \& 10k) & 1-tail 5\% low; rand.; $\tau=1$ & Exact panels (McNemar) & Prespecified gate & \cref{fig:sweep,tab:null,fig:decomp,tab:power} \\
+Synthetic Brier vs.\ log \& count shift & 2k panels/cell ($2K=512$) & 1-tail 5\% low; rand.\ \& incl.\ 3-val.; $\tau\in\{0,1\}$ & Exact panels & Post hoc sensitivity & \cref{tab:v19briersynth} (\cref{app:sensitivity}) \\
+Size-conditional attribution & 48 null cells + shifts & 1-tail 5\% low; rand.; $\tau\in\{1,J\}$ & Exact panels & Registered (legacy $m=0$) & \cref{tab:attribution} (\cref{app:sizecond}) \\
+Historical CA \& IT long windows & 705 CA + 715 IT days (512) & 1-tail 5\% \& 2-tail 2.5\%/tail; strict 3-val.; $\tau\in\{1,J\}$ & Days / runs / years & Exploratory / refit check & \cref{tab:mainsummary,tab:conditional,tab:indep,tab:v13refits} \\
+CA clustered rule audit & 280 d (100 cal / 180 eval; 1,675 tests) & 1-tail 5\% \& 2-tail 2.5\%/tail; incl.\ 3-val.; $\tau=1$ & 14y (13y merged-2020) & Exploratory 16-contrast family & \cref{tab:v15core,tab:v15family,fig:clustered,tab:clustered} \\
+IT 168-day $0.5^\circ$ holdout & 168 d (56 cal / 112 eval; 1,724 tests) & 1-tail 5\% low; incl.\ 3-val.; $\tau=1$ & Paired weeks & Prespecified (one-tail $0.5^\circ$) & \cref{tab:forwarditaly} (\cref{app:forward}) \\
+IT 196-day quadtree holdout & 196 d (70 cal / 126 eval; 896 tests, 90 real d) & 2-tail 2.5\%/tail; incl.\ 3-val.; $\tau=1$ & Paired weeks & Prespecified primary contrast & \cref{tab:v15core,tab:v13italy} \\
+CA 10k benchmark ETAS & 105 d (98 reg.\ + 7 Ridgecrest), 980 tests, 97 real d & 1-tail 5\% \& EqNPP 2-tail ($0.05\le p\le 0.95$); $\tau\in\{0,1,100,J\}$ & Paired counts / days & Frozen decomp.\ \& post hoc $\tau$/Brier & \cref{fig:cancel}(a), \cref{tab:v19benchmark,tab:v18twotail,tab:decomp,tab:benchdays} \\
+Paired SMASH vs.\ ETAS (10k) & 9 complete days (+day 2793 bounds) & 1-tail 5\% \& EqNPP 2-tail 10\%; $\tau=1$ & 9 paired days ($G=9$) & Retrospective sensitivity & \cref{tab:smash10k,tab:v15smash} \\
+Bayliss 5-year inlabru archive & 6 models $\times$ 3 windows (18 cells) & 1-tail 5\% low (strict $<$); $\tau=1$ & Archive census & External archival replay & \cref{app:bayliss,tab:bayliss18} \\
+Other pyCSEP tests (PL \& M) & 1k--2k panels/cell (512 \& 10k) & 1-tail 5\% low; rand.; $\tau=1$ & Exact panels & Exploratory scope check & \cref{app:other} \\
+Digits PCA-KDE typicality & 32k panels ($d\in\{2,5,10,20\}$) & 1-tail 5\% low; rand.; Scott's $h$ & Exact panels & Frozen illustration & \cref{fig:kde,tab:kde} (\cref{app:kde}) \\
+PyOD Shuttle \& Landsat transfer & Official splits + 30 cohorts (7 detectors incl.\ ECOD) & 1-tail 5\% upper anomaly; native / \texttt{split\_rank} & 30 cohort seeds (all 7 dets.) & Cross-domain audit (post hoc) & \cref{fig:cancel}(b), \cref{tab:v13pyod,tab:v15landsat,tab:v14landsatpaired,tab:v18pyodmulti} \\
+Abstention \& IT uniform-$\tau$ baselines & 1,675 CA + 896 IT eval & 2-tail 2.5\%/tail; incl.\ 3-val.; $\tau\in\{0,1\}$ & Exact counts / paired weeks & Post hoc baselines & \cref{tab:v18abstention,tab:v18baselines} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Compute workers, memory, and execution time across generation, auditing, and offline replay. Host hardware: dual-socket AMD EPYC 7742 64-Core CPUs (256 hardware threads), 1\,TiB host RAM, NVIDIA A100-SXM4-40GB GPUs (40\,GiB VRAM). Standard offline replay runs on a single CPU workstation in under 16\,GiB RAM.}
+\label{tab:v15compute}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\toprule
+Experiment or replay stage & Worker type \& parallelism & Worker / concurrent RAM & Measured wall or worker time \\
+\midrule
+Synthetic same-panel (92k) \& smoothing (40k) & EPYC 7742 CPU, 48 / 128 procs & $<$16\,GiB & 1.29\,h wall (61.6 CPU-h); 18\,min (40k); 17\,min (32k KDE) \\
+Tie, hybrid \& studentized archival rescoring & EPYC 7742 CPU, 64--128 procs & $<$16\,GiB & 6.5\,min (ties); 101\,s (hybrid); 123.8\,s (studentized) \\
+Historical CA (705d) \& IT (715d) ETAS & EPYC 7742 CPU, 1 proc/day & $<$4\,GiB/worker ($>$200\,GiB if unbounded) & $\approx$140 (CA) + 36 (IT) proc-hours + 4\,min fit \\
+CA 10k benchmark ETAS generation (105d, 1.05M cats) & EPYC 7742 CPU, 40 workers & $<$4\,GiB/worker & 256.3\,proc-hours (2,205 chunks; $\approx$6.4\,h wall) \\
+CA 280-day clustered generation (432,880 cats) & EPYC 7742 CPU, 96 procs & $<$64\,GiB & $\approx$62\,min wall time \\
+IT 168d + 196d chronological ETAS & EPYC 7742 CPU, 32--64 procs & $<$32\,GiB & $\approx$18\,min + 22\,min wall time \\
+SMASH 10k paired chunks (9 completed days) & NVIDIA A100-SXM4-40GB GPU & 40\,GiB VRAM & 111.4\,GPU-hours (day 2793 timed out) \\
+PyOD sweeps, 30-split 7-detector \& 30-split 1-pt ECOD & EPYC 7742 CPU, 1--16 procs & $<$8\,GiB & $\approx$2.5\,min (sweeps) + $<$2\,min (7 det.\ + 30-split ECOD) \\
+Pairwise 10k flips, abstention, IT baselines \& synth Brier & EPYC 7742 CPU, 24 workers & $<$16\,GiB & $\approx$50\,s (IT/tabs) + $<$3\,min (10k/synth Brier) \\
+Bayliss 18-cell archival replay & EPYC 7742 CPU, 1 proc & $<$8\,GiB & $<$15\,s (from deposited archive) \\
+Bootstrap \& sensitivity audits (30k 14y/13y draws) & EPYC 7742 CPU, 1 proc & $<$4\,GiB & $\approx$3.1\,min wall time \\
+Anonymous package stdlib index + smoke + pytest & EPYC 7742 CPU, 1 proc & $<$4\,GiB & $<$1\,min total \\
+Anonymous package full offline replay + 9/9 figures & EPYC 7742 CPU, 8 workers & $<$16\,GiB & $\approx$5\,min total \\
+\bottomrule
+\end{tabular}
+\end{table}

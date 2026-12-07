@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Post hoc: native power under other conventions and at matched size, from the recorded p-values (no panel re-scored). Rejections per applicable test (\%). Valid: among valid native results. U$\to$R: undefined counted as rejection. Cell rule: reject whenever an observed event lies in a cell no simulated catalog visited. Matched: native threshold moved on the correct model\textquotesingle s own pseudo-observations (pooled over days, or the matching null cell) until their rejection rate is as close to 5\% as the discrete p-values allow without exceeding it (threshold $t$); an oracle calibration that in practice needs a second layer of simulation. ETAS and null rows give each convention\textquotesingle s size. Split and symmetric as in \cref{tab:wrong,tab:power}.}
+\label{tab:posthocpower}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & Forecast & Native & Valid & U$\to$R & Cell rule & Matched ($t$) & Split & Sym. \\
+\midrule
+California & ETAS (correct) & 1.1 & 1.2 & 9.7 & 63.1 & 5.0 (0.106) & 5.0 & 5.1 \\
+ & Shifted $0.2^\circ$ & 19.7 & 38.7 & 68.8 & 96.1 & 31.8 (0.106) & 37.3 & 30.7 \\
+ & Shifted $0.5^\circ$ & 16.5 & 40.7 & 75.9 & 97.2 & 25.9 (0.106) & 42.2 & 34.6 \\
+ & Over-sharp & 26.1 & 36.9 & 55.4 & 90.7 & 31.6 (0.106) & 85.8 & 89.5 \\
+\addlinespace
+Italy & ETAS (correct) & 0.2 & 0.3 & 25.6 & 66.5 & 5.0 (0.219) & 5.2 & 5.1 \\
+ & Shifted $0.2^\circ$ & 11.9 & 26.9 & 67.6 & 90.6 & 23.2 (0.219) & 21.6 & 17.2 \\
+ & Shifted $0.5^\circ$ & 9.4 & 28.5 & 76.5 & 94.2 & 17.2 (0.219) & 24.8 & 21.2 \\
+ & Over-sharp & 18.8 & 37.5 & 68.7 & 88.9 & 26.4 (0.219) & 72.5 & 84.8 \\
+\addlinespace
+512 cat. & Hotspot shift, $\lambda=20$ & 36.8 & 36.8 & 36.8 & 100.0 & 70.4 (0.350) & 95.7 & 94.7 \\
+512 cat. & Hotspot shift, $\lambda=2$ & 0.1 & 0.2 & 51.2 & 88.5 & 3.8 (0.217) & 7.8 & 7.7 \\
+10{,}000 cat. & Hotspot shift, $\lambda=20$ & 98.6 & 98.6 & 98.6 & 3.9 & 97.8 (0.033) & 92.7 & 97.5 \\
+10{,}000 cat. & Hotspot shift, $\lambda=2$ & 15.6 & 18.4 & 31.1 & 57.0 & 26.3 (0.106) & 20.9 & 24.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

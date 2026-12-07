@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\caption{Same-panel alternatives: rejection rate (\%) among valid results, 2{,}000 paired panels per row. $\Delta$: symmetric minus split, in points; Holm-adjusted exact McNemar $p$ over the six split-versus-symmetric comparisons. Exact halves are rounded up. The native test is shown for reference; it is not calibrated (\cref{tab:null}). Spatial scores are not designed to detect the count shift.}
+\label{tab:power}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Alternative & Catalogs & Native & Split & Symmetric & $\Delta$ & Holm $p$ \\
+\midrule
+Spatial shift, $\lambda=20$ & 512 & 36.8 & 95.7 & 94.7 & -1.0 & 0.108 \\
+Spatial shift, $\lambda=20$ & 10{,}000 & 98.6 & 92.7 & 97.5 & +4.9 & 2.2e-25 \\
+Spatial shift, $\lambda=2$ & 512 & 0.2 & 7.8 & 7.7 & -0.2 & 1.000 \\
+Spatial shift, $\lambda=2$ & 10{,}000 & 18.4 & 20.9 & 24.4 & +3.6 & 7.6e-05 \\
+Count shift $20\to40$ & 512 & 0.0 & 1.3 & 1.1 & -0.2 & 1.000 \\
+Count shift $20\to40$ & 10{,}000 & 2.3 & 1.4 & 1.2 & -0.2 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

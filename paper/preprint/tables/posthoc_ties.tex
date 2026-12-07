@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Post hoc: how much the tie-breaking draw decides, on the known-wrong forecasts. With $b$ references below the observed score, $e$ tied and $m$ in all, the published p-value is $(b+U(e+1))/(m+1)$. By $U$: share of tests whose verdict at $\alpha=0.05$ depends on $U$, i.e.\ $b/(m+1)<\alpha<(b+e+1)/(m+1)$. Rand.: published randomised rank. Cons.: the non-randomised rank $(b+e+1)/(m+1)$, valid but conservative. Rejections per applicable test (\%), recomputed from the frozen banks with the recorded seeds; every recomputed p-value equals the recorded one. By $U$ counts 30{,}954 cases across these cells. ETAS rows use the shift/over-sharp audit (\cref{app:wrong}); uniform rows use the diffuse-alternative audit.}
+\label{tab:ties}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Split} & \multicolumn{3}{c}{Symmetric} & \multicolumn{3}{c}{Sym.~$0.5^\circ$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+ & Forecast & By $U$ & Rand. & Cons. & By $U$ & Rand. & Cons. & By $U$ & Rand. & Cons. \\
+\midrule
+California & ETAS (correct) & 11.8 & 5.0 & 1.2 & 4.0 & 5.1 & 2.5 & 0.3 & 5.3 & 5.2 \\
+ & Shifted $0.2^\circ$ & 48.8 & 37.3 & 19.6 & 11.9 & 30.7 & 23.5 & 0.7 & 18.1 & 17.7 \\
+ & Shifted $0.5^\circ$ & 53.1 & 42.2 & 22.2 & 12.5 & 34.6 & 26.9 & 1.4 & 62.6 & 62.0 \\
+ & Over-sharp & 1.2 & 85.8 & 85.1 & 0.2 & 89.5 & 89.3 & 0.7 & 53.2 & 52.8 \\
+ & Uniform & 37.9 & 5.9 & 1.5 & 10.9 & 5.2 & 1.0 & 0.5 & 4.0 & 3.8 \\
+\addlinespace
+Italy & ETAS (correct) & 28.6 & 5.2 & 0.9 & 13.6 & 5.1 & 0.7 & 0.7 & 5.2 & 4.7 \\
+ & Shifted $0.2^\circ$ & 56.9 & 21.6 & 12.2 & 22.1 & 17.2 & 10.5 & 1.0 & 11.1 & 10.5 \\
+ & Shifted $0.5^\circ$ & 61.9 & 24.8 & 14.3 & 23.4 & 21.2 & 13.1 & 2.0 & 31.9 & 30.6 \\
+ & Over-sharp & 18.8 & 72.5 & 58.5 & 1.4 & 84.8 & 83.9 & 1.3 & 46.6 & 45.8 \\
+ & Uniform & 54.3 & 5.9 & 1.7 & 25.1 & 6.0 & 1.6 & 1.0 & 5.3 & 4.7 \\
+\bottomrule
+\end{tabular}
+\end{table}

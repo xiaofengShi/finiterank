@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering\small
+\caption{Landsat common-cohort sensitivity. Ranges (\%) across three finite-archive partitions. Both representations use the same row positions, including repeated feature vectors. Each test partition contains 400 reference rows and 1,000 other rows.}
+\label{tab:v14landsatpaired}
+\begin{tabular}{lllrr}
+\toprule
+Features & Bandwidth & Cutoff & False rejection & Detection\\
+\midrule
+36 & 1.0 & native & 52.25--61.50 & 100.00--100.00\\
+36 & 1.0 & leave self out & 3.75--8.25 & 98.70--99.20\\
+36 & 1.0 & heldout quantile & 3.75--6.75 & 97.90--99.20\\
+36 & 1.0 & split rank & 3.50--6.75 & 97.70--99.10\\
+36 & Scott & native & 73.75--79.50 & 100.00--100.00\\
+36 & Scott & leave self out & 3.50--8.25 & 98.30--99.10\\
+36 & Scott & heldout quantile & 3.25--6.75 & 97.60--99.10\\
+36 & Scott & split rank & 3.25--6.75 & 97.50--99.10\\
+4 & 1.0 & native & 5.00--7.75 & 97.50--97.50\\
+4 & 1.0 & leave self out & 4.75--7.75 & 97.30--97.50\\
+4 & 1.0 & heldout quantile & 4.50--6.25 & 97.20--97.60\\
+4 & 1.0 & split rank & 3.25--5.50 & 97.00--97.60\\
+4 & Scott & native & 4.75--8.75 & 98.90--99.10\\
+4 & Scott & leave self out & 4.25--6.75 & 98.50--98.90\\
+4 & Scott & heldout quantile & 5.00--6.25 & 98.50--99.20\\
+4 & Scott & split rank & 4.75--5.75 & 98.50--99.20\\
+\bottomrule
+\end{tabular}
+\end{table}

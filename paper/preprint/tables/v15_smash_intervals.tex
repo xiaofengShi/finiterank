@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering\small
+\caption{All 15 nominal one-tail pseudo-observation contrasts on the nine complete SMASH and ETAS days. Paired-day percentile intervals (\(G=9\) clusters, uncorrected for multiplicity) and omit-one-day ranges are descriptive sensitivity summaries. Note that Native RELM independent split exhibits the largest magnitude shift (\(-9.83\ [-15.96, -3.66]\) pp) despite exact exchangeability of ETAS, illustrating finite-cluster noise and shared-bank dependence alongside unequal SMASH batch sizes (500 vs.\ 10).}
+\label{tab:v15smash}
+\begin{tabular}{@{}l@{\hspace{7pt}}l@{\hspace{7pt}}r@{\hspace{7pt}}r@{\hspace{7pt}}r@{}}
+\toprule
+Grid & Rule & ETAS / SMASH (\%) & SMASH minus ETAS (pp) & Omit one day (pp)\\
+\midrule
+Native RELM & Native S-test & 3.70 / 4.44 & \(+0.74\ [-5.92, +6.46]\) & \([-0.48, +3.59]\)\\
+Native RELM & Reuse control & 14.46 / 11.11 & \(-3.35\ [-12.80, +5.27]\) & \([-5.19, +0.29]\)\\
+Native RELM & Independent split & 12.05 / 2.22 & \(-9.83\ [-15.96, -3.66]\) & \([-12.08, -8.17]\)\\
+Native RELM & Symmetric pooled & 8.43 / 4.44 & \(-3.99\ [-9.54, +1.20]\) & \([-5.50, -1.85]\)\\
+Native RELM & Exact-count & 7.23 / 5.56 & \(-1.67\ [-8.54, +4.87]\) & \([-3.22, +0.77]\)\\
+\(0.5^\circ\) blocks & Native S-test & 7.23 / 4.44 & \(-2.78\ [-8.06, +2.90]\) & \([-4.47, -1.76]\)\\
+\(0.5^\circ\) blocks & Reuse control & 7.23 / 4.44 & \(-2.78\ [-8.06, +2.90]\) & \([-4.47, -1.76]\)\\
+\(0.5^\circ\) blocks & Independent split & 7.23 / 5.56 & \(-1.67\ [-7.65, +4.18]\) & \([-3.22, -0.51]\)\\
+\(0.5^\circ\) blocks & Symmetric pooled & 6.02 / 3.33 & \(-2.69\ [-7.03, +1.79]\) & \([-4.17, -1.66]\)\\
+\(0.5^\circ\) blocks & Exact-count & 4.82 / 7.78 & \(+2.96\ [-3.49, +8.70]\) & \([+0.92, +4.70]\)\\
+Quadtree & Native S-test & 3.61 / 10.00 & \(+6.39\ [+1.57, +11.06]\) & \([+4.64, +7.33]\)\\
+Quadtree & Reuse control & 6.02 / 12.22 & \(+6.20\ [+2.86, +9.26]\) & \([+5.65, +7.09]\)\\
+Quadtree & Independent split & 4.82 / 6.67 & \(+1.85\ [-6.11, +7.78]\) & \([+0.77, +4.80]\)\\
+Quadtree & Symmetric pooled & 2.41 / 7.78 & \(+5.37\ [+0.96, +9.89]\) & \([+3.55, +6.13]\)\\
+Quadtree & Exact-count & 2.41 / 10.00 & \(+7.59\ [-0.26, +15.56]\) & \([+4.76, +9.88]\)\\
+\bottomrule
+\end{tabular}
+\end{table}

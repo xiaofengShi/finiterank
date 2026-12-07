@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Post hoc: lower, upper and two-sided versions of the repairs on the known-wrong forecasts, from the recorded p-values. Upper: $1-p<\alpha$; two-sided: $\min(p,1-p)<\alpha/2$. Both are exactly valid, because $1-p$ is the same randomised rank counted from the top. Rejections per applicable test (\%), $\alpha=0.05$. Rows above the rule use fixed spatial shifts plus the bank-derived over-sharp stress test (\cref{app:wrong}); rows below use diffuse alternatives.}
+\label{tab:tails}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Split} & \multicolumn{3}{c}{Symmetric} & \multicolumn{3}{c}{Sym.~$0.5^\circ$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+ & Forecast & Low & Up & Two & Low & Up & Two & Low & Up & Two \\
+\midrule
+California & ETAS (correct) & 5.0 & 4.5 & 4.8 & 5.1 & 4.6 & 4.7 & 5.3 & 4.9 & 5.1 \\
+ & Shifted $0.2^\circ$ & 37.3 & 0.1 & 24.4 & 30.7 & 0.0 & 18.7 & 18.1 & 2.1 & 12.0 \\
+ & Shifted $0.5^\circ$ & 42.2 & 0.0 & 28.7 & 34.6 & 0.1 & 21.7 & 62.6 & 0.1 & 46.9 \\
+ & Over-sharp & 85.8 & 0.9 & 74.3 & 89.5 & 1.0 & 84.0 & 53.2 & 2.5 & 43.4 \\
+\cmidrule(l){2-11}
+ & Scattered $0.2^\circ$ & 4.4 & 8.5 & 7.1 & 4.5 & 8.6 & 7.3 & 4.0 & 9.5 & 8.4 \\
+ & Scattered $0.5^\circ$ & 4.8 & 8.2 & 7.4 & 4.4 & 9.0 & 8.1 & 3.6 & 13.4 & 10.7 \\
+ & Uniform & 5.9 & 7.9 & 8.2 & 5.2 & 8.6 & 7.5 & 4.0 & 10.7 & 8.8 \\
+\addlinespace
+Italy & ETAS (correct) & 5.2 & 5.0 & 5.1 & 5.1 & 5.0 & 5.0 & 5.2 & 5.2 & 5.3 \\
+ & Shifted $0.2^\circ$ & 21.6 & 0.3 & 15.2 & 17.2 & 0.2 & 11.8 & 11.1 & 3.0 & 8.1 \\
+ & Shifted $0.5^\circ$ & 24.8 & 0.3 & 18.6 & 21.2 & 0.2 & 15.5 & 31.9 & 0.6 & 19.7 \\
+ & Over-sharp & 72.5 & 1.1 & 49.6 & 84.8 & 1.1 & 61.1 & 46.6 & 2.7 & 33.9 \\
+\cmidrule(l){2-11}
+ & Scattered $0.2^\circ$ & 4.9 & 9.5 & 8.5 & 4.6 & 10.0 & 9.1 & 4.7 & 9.0 & 7.7 \\
+ & Scattered $0.5^\circ$ & 5.1 & 8.4 & 7.5 & 4.7 & 8.7 & 7.6 & 4.3 & 13.6 & 11.3 \\
+ & Uniform & 5.9 & 7.7 & 7.6 & 6.0 & 7.7 & 7.2 & 5.3 & 9.2 & 8.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

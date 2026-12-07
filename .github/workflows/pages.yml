@@ -3,7 +3,7 @@ name: Homepage
 on:
   push:
     branches: [main]
-    paths: ["site/**", "paper/video/**", "paper/r18_preprint_20261104_v1/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "paper/video/**", "paper/preprint/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:

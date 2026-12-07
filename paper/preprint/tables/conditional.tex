@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Calibration given the observed event count $n_o$: rejection rate (\%) of correct-model ETAS pseudo-observations among valid results at $\alpha=0.05$, on the long-window banks of \cref{tab:long} (256 catalogs per bank). $^\dagger$: 95\% day-bootstrap interval excludes 5\%. Count-matched ranks among references with exactly $n_o$ events; size-binned within bins of at least 100 catalogs, which can merge one- and two-event catalogs. The protocol uses fresh tie randomisation. The last two rows are the three-valued rules, which reject only when the conservative rank does.}
+\label{tab:conditional}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{California} & \multicolumn{4}{c}{Italy} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Arm & $n_o=1$ & 2 & $\ge3$ & all & $n_o=1$ & 2 & $\ge3$ & all \\
+\midrule
+Tests & 892 & 1{,}041 & 4{,}637 & 6{,}570 & 1{,}625 & 1{,}339 & 2{,}830 & 5{,}794 \\
+Symmetric & 25.4$^\dagger$ & 3.3$^\dagger$ & 1.4$^\dagger$ & 4.9 & 15.0$^\dagger$ & 0.4$^\dagger$ & 1.0$^\dagger$ & 4.8 \\
+Count-matched & 5.8 & 4.2 & 5.5 & 5.3 & 5.0 & 4.9 & 5.5 & 5.2 \\
+Size-binned & 10.8$^\dagger$ & 1.3$^\dagger$ & 4.8 & 5.1 & 5.4 & 6.8$^\dagger$ & 3.9$^\dagger$ & 5.0 \\
+Symmetric, $0.5^\circ$ & 6.2 & 7.5$^\dagger$ & 4.7 & 5.4 & 9.8$^\dagger$ & 4.2 & 3.0$^\dagger$ & 5.2 \\
+Count-matched, $0.5^\circ$ & 5.5 & 5.1 & 5.2 & 5.3 & 6.1 & 5.2 & 5.1 & 5.4 \\
+\midrule
+$R_{\mathrm{pool}}$, three-valued & 11.9 & 2.7 & 1.5 & 3.1 & 7.7 & 2.6 & 2.5 & 4.0 \\
+$R_{\mathrm{cond}}$, three-valued & 2.5 & 4.2 & 3.6 & 3.6 & 0.4 & 4.0 & 2.8 & 2.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

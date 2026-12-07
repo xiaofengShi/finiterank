@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{What each rule costs and buys, on the long-window ETAS banks (512 catalogs per day). Verdicts are three-valued: reject, pass, or abstain when no result exists or, for the repaired ranks, the randomisation $U$ would decide; native rows reject when $p<0.05$, so their size is what the first column shows. Correct: rejections / abstentions per nonempty correct-model pseudo-observation (\cref{tab:long} divides native rejections by valid results instead). Real: share of real days with events that get a verdict. Over-sharp and shifted: detections / abstentions against the over-concentration mapped from past seismicity and the $0.5^\circ$ shift. KS: distance of the real days\textquotesingle{} p-values from uniform; in brackets the 95\% Kolmogorov quantile for that many independent days (repaired rows, whose p-values are exactly uniform under the null; the count-matched rows have no result on 15 and 17 days) or, for native rows, a resampled reference that draws one correct-model pseudo-observation of each day. Days are dependent, so neither reference makes the column a test of ETAS. The symmetric $0.5^\circ$ and count-matched quadtree rows (post hoc, same protocol) separate grid and strata.}
+\label{tab:rules}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{California, 644 real days} & \multicolumn{5}{c}{Italy, 560 real days} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Rule & Correct & Real & Over-sharp & Shifted & KS [ref.] & Correct & Real & Over-sharp & Shifted & KS [ref.] \\
+\midrule
+Native & 1.1 / 8.7 & 88.0 & 26.4 / 53.7 & 16.5 / 59.3 & 0.188 [0.228] & 0.2 / 25.4 & 72.5 & 9.3 / 79.6 & 9.4 / 67.2 & 0.253 [0.284] \\
+Native, $0.5^\circ$ & 6.0 / 0.8 & 98.8 & 31.2 / 7.9 & 51.5 / 8.7 & 0.060 [0.055] & 4.7 / 3.6 & 97.5 & 23.8 / 18.6 & 25.5 / 12.0 & 0.094 [0.074] \\
+Native, quadtree & 2.0 / 6.7 & 89.8 & 30.8 / 49.5 & 29.5 / 45.1 & 0.153 [0.175] & 4.6 / 4.7 & 95.2 & 26.8 / 43.1 & 27.1 / 21.3 & 0.086 [0.069] \\
+Symmetric, pooled & 2.5 / 4.0 & 95.7 & 95.6 / 0.2 & 26.9 / 12.6 & 0.041 [0.053] & 0.7 / 13.6 & 84.6 & 93.6 / 1.3 & 13.1 / 23.4 & 0.044 [0.057] \\
+Symmetric, $0.5^\circ$ & 5.2 / 0.3 & 99.2 & 64.7 / 1.1 & 62.0 / 1.4 & 0.030 [0.053] & 4.7 / 0.8 & 98.6 & 52.3 / 1.7 & 30.6 / 2.0 & 0.055 [0.057] \\
+$R_{\mathrm{pool}}$: symmetric, quadtree & 3.1 / 2.9 & 96.7 & 95.1 / 0.2 & 63.7 / 5.4 & 0.065 [0.053] & 4.0 / 1.5 & 97.7 & 80.9 / 1.1 & 40.4 / 3.5 & 0.063 [0.057] \\
+Count-matched, quadtree & 2.1 / 9.6 & 84.9 & 74.9 / 19.9 & 49.0 / 33.9 & 0.097 [0.054] & 2.4 / 6.6 & 90.2 & 61.4 / 21.5 & 27.7 / 24.1 & 0.059 [0.058] \\
+$R_{\mathrm{cond}}$: count-matched, $0.5^\circ$ & 3.6 / 4.5 & 94.7 & 49.0 / 17.2 & 45.9 / 19.8 & 0.048 [0.054] & 2.4 / 6.1 & 92.9 & 37.8 / 18.6 & 20.2 / 19.1 & 0.030 [0.058] \\
+\bottomrule
+\end{tabular}}
+\end{table}

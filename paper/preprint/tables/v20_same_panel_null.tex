@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{Same-panel null experiment: valid-panel rejection rate (\%) at nominal 5\% (10{,}000 shared panels/row; native invalid share in parentheses). Native and Strict use pyCSEP's floating-point sums (exact-tie $\lambda=2$, 512-catalog rates in \cref{tab:theory}). Reuse scores against fitting banks ($A\cup B$ or $A$); bold arms passed the calibration gate.}
+\label{tab:null}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Null law & Catalogs & Native (invalid) & Strict & Reuse $A\cup B$ & Reuse $A$ & \textbf{Split} & \textbf{Symmetric} \\
+\midrule
+Uniform, $\lambda=2$ & 512 & 0.0 (74.0) & 81.5 & 95.8 & 98.0 & 5.10 & 5.14 \\
+Uniform, $\lambda=2$ & 10{,}000 & 17.2 (2.5) & 19.6 & 31.1 & 55.3 & 5.10 & 4.73 \\
+Hotspot, $\lambda=2$ & 512 & 0.2 (24.9) & 42.5 & 73.2 & 86.2 & 5.09 & 5.01 \\
+Hotspot, $\lambda=2$ & 10{,}000 & 3.1 (4.0) & 3.7 & 24.5 & 29.2 & 4.92 & 5.06 \\
+Uniform, $\lambda=20$ & 512 & 68.8 (0.0) & 68.8 & 99.8 & 100.0 & 5.18 & 5.20 \\
+Uniform, $\lambda=20$ & 10{,}000 & 22.2 (0.0) & 22.2 & 22.2 & 35.5 & 4.78 & 5.08 \\
+Hotspot, $\lambda=20$ & 512 & 0.2 (0.0) & 0.2 & 88.8 & 96.2 & 4.75 & 4.72 \\
+Hotspot, $\lambda=20$ & 10{,}000 & 7.1 (0.0) & 7.1 & 7.7 & 18.5 & 4.93 & 5.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\caption{Two-tail ($a=0.025$/tail, inclusive three-valued) quadtree $0.35^\circ$-shift results at 512 catalogs (CA 2{,}134 leaves, 1{,}675 tests; IT 397 leaves, 896 tests; pooled / exact-count \%). Top: randomized ranks (IT primary $+5.0$ pp margin, 18-week block CIs; CA 16-contrast year-cluster family in \cref{tab:v15family}). Bottom: three-valued deployment with consistent cluster-level 95\% CIs (CA: 13 balanced calendar years, 3{,}000 draws, refitting cutoffs on matched rows with 238/3{,}000 zero-target refits; IT: 18-week paired block bootstrap, 3{,}000 draws).}
+\label{tab:v15core}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Window and rule type & Cutoffs & Null reject & Shift reject & Shift abstain & Exact $-$ Pooled (pp) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Randomized ranks (integrated tie randomness; no abstention except empty strata)}} \\
+Italy quadtree (prespecified) & Matched (primary) & 7.53 / 4.87 & 12.75 / 10.11 & -- & $-2.64\ [-7.54, +2.76]$ \\
+Italy quadtree (secondary) & Common nominal & 5.61 / 4.81 & 9.11 / 10.91 & -- & $+1.81\ [-0.67, +4.40]$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Three-valued deployment (exact rational intervals; abstains on empty, small, or straddling strata)}} \\
+California quadtree (exploratory) & Common nominal & 2.93 / 1.79 & 23.22 / 19.88 & 12.48 / 54.87 & $-3.34\ [-13.08, +4.92]$ \\
+California quadtree (exploratory) & Matched (year refit) & 4.36 / 3.88 & 45.49 / 49.37 & 8.48 / 32.60 & $+3.88\ [-9.62, +19.13]$ \\
+Italy quadtree (secondary) & Common nominal & 1.34 / 0.22 & 1.90 / 1.67 & 13.73 / 27.90 & $-0.22\ [-2.48, +1.72]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

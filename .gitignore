@@ -6,3 +6,12 @@ __pycache__/
 results/
 out/
 _site/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+build/
+dist/

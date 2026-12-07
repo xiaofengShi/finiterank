@@ -1,0 +1,37 @@
+\section{Five-year inlabru archive replay}\label{app:bayliss}
+
+The fixed roster contains Bayliss et al.'s six five-year forecast banks fitted to 1985--2005 and each of the three observed windows (2006--2011, 2011--2016, 2016--2021). Each bank contains 10,000 source catalog IDs. We use the authors' California RELM grid, $M\ge 4.95$ and the original 5\% lower cutoff with equality counted as pass. The published environment pins pyCSEP 0.5.1. Its loader infers one leading empty ID, which the nonempty spatial rank omits. Replaying with pyCSEP 0.6.3 and explicitly dropping that placeholder leaves every verdict unchanged. The 18 thresholded native decisions agree with the published table, and 12 of 18 p-values round to the printed values. All six p-value discrepancies occur in 2006--2011. The later twelve agree to three decimals. The model-independent observation counts in the deposit are 33, 12 and 28 after filtering, versus 32, 13 and 30 in the article. Replay therefore targets the deposited snapshot.
+
+The native test passes 12/18 and rejects 6/18. Pooled symmetric scoring passes 13/18 and rejects 5/18, with no abstentions. The only transition is the SRMSNK full-catalog model in 2011--2016. Its native lower quantile is 0.0358 (0.036 in the article) and its pooled interval is [0.06269, 0.06279]. Count conditioning answers a different question and produces 12 passes, 3 rejections and 3 abstentions from empty exact-count strata. Three more strata have only five, six, or twelve matches (exact strata sizes 5, 6, and 12), so a 5\% certain rejection is unattainable. All 18 cells are summarized in \cref{tab:bayliss18} and recorded in the supplement receipt. We reuse each model bank across the three windows, and each observation across all six models. The unit for the reported count is the model--window cell. The observation window is the unit of external coverage. Neither a population confidence interval nor a model ranking follows from the counts. The deposited input is available at \url{https://doi.org/10.5281/zenodo.6534724}.
+
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{All 18 model--window cells of the five-year inlabru archive replay~\citep{bayliss2022} at the original 5\% lower tail (strict $<$ cutoff; 10{,}000 catalogs/bank, California RELM grid, $M\ge 4.95$). Observed counts in the deposit are $n_o=33$ (2006--2011), $12$ (2011--2016), and $28$ (2016--2021). Columns report native pyCSEP $p$ (published Table~2 value in parentheses), pooled LOO interval $[L_-,H_-]$, and exact-count stratum size $m_n$ with three-valued verdicts (\texttt{P}: pass, \texttt{R}: reject, \texttt{A}: abstain). The single pooled transition is \texttt{SRMSNK} in 2011--2016 (\texttt{R}$\to$\texttt{P}).}
+\label{tab:bayliss18}
+\begin{tabular}{@{}llrrlclrl@{}}
+\toprule
+Model & Window & $n_o$ & Native $p$ (pub.) & Nat. & Pooled $[L_-,H_-]$ & Pool. & Exact $m_n$ & Exact \\
+\midrule
+\texttt{SRMS} & 2006--2011 & 33 & 0.2662 (0.180) & P & [0.3117, 0.3118] & P & 668 & P \\
+\texttt{SRMS} & 2011--2016 & 12 & 0.0179 (0.018) & R & [0.0398, 0.0399] & R & 0 & A \\
+\texttt{SRMS} & 2016--2021 & 28 & 0.0062 (0.006) & R & [0.0174, 0.0175] & R & 548 & R \\
+\texttt{SRMSMs} & 2006--2011 & 33 & 0.9132 (0.922) & P & [0.9221, 0.9222] & P & 5 & P \\
+\texttt{SRMSMs} & 2011--2016 & 12 & 0.8434 (0.843) & P & [0.8615, 0.8616] & P & 265 & P \\
+\texttt{SRMSMs} & 2016--2021 & 28 & 0.0935 (0.094) & P & [0.1581, 0.1582] & P & 109 & P \\
+\texttt{FDSRMS} & 2006--2011 & 33 & 0.2316 (0.196) & P & [0.2745, 0.2746] & P & 716 & P \\
+\texttt{FDSRMS} & 2011--2016 & 12 & 0.0158 (0.016) & R & [0.0366, 0.0367] & R & 0 & A \\
+\texttt{FDSRMS} & 2016--2021 & 28 & 0.0039 (0.004) & R & [0.0168, 0.0169] & R & 541 & R \\
+\texttt{FDSRMSMs} & 2006--2011 & 33 & 0.8840 (0.891) & P & [0.8964, 0.8965] & P & 12 & P \\
+\texttt{FDSRMSMs} & 2011--2016 & 12 & 0.8581 (0.858) & P & [0.8759, 0.8760] & P & 209 & P \\
+\texttt{FDSRMSMs} & 2016--2021 & 28 & 0.1009 (0.101) & P & [0.1606, 0.1607] & P & 140 & P \\
+\texttt{SRMSNK} & 2006--2011 & 33 & 0.2669 (0.243) & P & [0.3149, 0.3150] & P & 643 & P \\
+\texttt{SRMSNK} & 2011--2016 & 12 & 0.0358 (0.036) & R & [0.0627, 0.0628] & P & 0 & A \\
+\texttt{SRMSNK} & 2016--2021 & 28 & 0.0050 (0.005) & R & [0.0135, 0.0136] & R & 567 & R \\
+\texttt{SRMSNKMs} & 2006--2011 & 33 & 0.8687 (0.874) & P & [0.8827, 0.8828] & P & 6 & P \\
+\texttt{SRMSNKMs} & 2011--2016 & 12 & 0.8271 (0.827) & P & [0.8469, 0.8470] & P & 279 & P \\
+\texttt{SRMSNKMs} & 2016--2021 & 28 & 0.1144 (0.114) & P & [0.1813, 0.1814] & P & 97 & P \\
+\bottomrule
+\end{tabular}
+\end{table}

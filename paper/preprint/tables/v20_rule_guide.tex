@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Operational rule, scoring, and reporting guide (prefer nominal cutoffs over small-window matching; log unsampled events, strata, ties, invalidity, and abstention separately).}
+\label{tab:ruleguide}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+Target & Recommended rule / score & Required logs and guarantees \\
+\midrule
+Legacy audit & Native vs.\ pooled LOO (same banks) & Unsampled events, invalidity vs.\ abstention, ties, grid scale. \\
+Marginal location & Pooled LOO log ($\tau=1, J$) or LOO Brier ($\tau=0$) & Null by count, detection, 3-val.\ abstention; pooled Brier avoids $\tau=1$ log-cliff but requires count fidelity / count stratification under sparsity. \\
+Location $\mid n_o$ & Exact-count LOO + count test & Exact per-$n_o$ calibration under count misspecification; log $m_n$ ($\ge 19$ at 5\%, $39$ at 2.5\%/tail) and empty/small/straddle shares. \\
+Low-abstention (exploratory) & Hybrid LOO ($n{\le}2$ exact, $n{\ge}3$ Mondrian $m_{\min}{=}100$) & Binned calibration for $n\ge 3$ only under within-bin exchangeability; a separate count test does not imply per-count calibration inside the bin. \\
+Anomaly cutoff & Conformal \texttt{split\_rank} (1-pt if transductive) & Check KDE/GMM self-term and ECOD batch leak (apply 1-pt to both cal.\ and test); avoid in-sample cutoffs. \\
+\bottomrule
+\end{tabular}
+\end{table}

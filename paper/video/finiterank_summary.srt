@@ -1,0 +1,103 @@
+1
+00:00:00,500 --> 00:00:04,732
+A spatial forecast test can look calibrated in aggregate while failing item by item.
+
+2
+00:00:04,912 --> 00:00:14,436
+At EarthquakeNPP's 10,000-catalog budget, pyCSEP and a calibrated repair pass almost the same number of tests: 874 versus 876.
+
+3
+00:00:14,616 --> 00:00:17,667
+Yet they flip 64 individual verdicts in opposite directions.
+
+4
+00:00:18,117 --> 00:00:24,819
+Modern earthquake forecasts simulate thousands of synthetic catalogs, and pyCSEP asks whether the observed catalog looks like one of them.
+
+5
+00:00:24,999 --> 00:00:29,822
+When the test itself is biased, sound forecasts get discredited and real misses go unnoticed.
+
+6
+00:00:30,272 --> 00:00:37,031
+Even when the forecast is exact, native rejection swings from 0% to 68.8% across budgets and spatial concentration.
+
+7
+00:00:37,181 --> 00:00:44,316
+At 10,000 catalogs, a correct uniform forecast is still rejected 22.2% of the time at the nominal 5% level.
+
+8
+00:00:44,766 --> 00:00:52,284
+We traced the exact pyCSEP implementation, matching 46,000 panels and all 980 benchmark verdicts, to three mechanisms.
+
+9
+00:00:52,434 --> 00:00:58,236
+First, in-sample reuse: simulated catalogs count themselves in the fitted density, shifting reference scores upward.
+
+10
+00:00:58,356 --> 00:01:05,775
+Second, event removal: observed events in unsampled cells are silently deleted, leaving up to 74% of sparse tests invalid.
+
+11
+00:01:05,895 --> 00:01:14,081
+Third, unrandomized ties: at daily rates, an inclusive tie rule decides most outcomes, swinging rejection from 0% to 91.7%.
+
+12
+00:01:14,301 --> 00:01:22,299
+One proportional limit law combining all three terms predicts all 32 exact-tie null rates within 1.1 percentage points, with zero fitted constants.
+
+13
+00:01:22,749 --> 00:01:26,092
+The repair treats the observation symmetrically with the simulated bank.
+
+14
+00:01:26,212 --> 00:01:33,120
+An independent split fits on one half and ranks on the other; symmetric leave-one-out scores every catalog against the rest in one linear pass.
+
+15
+00:01:33,270 --> 00:01:41,670
+Both retain all events, support exact-count stratification when count laws misspecify, and use exact-rational three-valued verdicts to separate ties from passes.
+
+16
+00:01:42,120 --> 00:01:53,304
+Across 92,000 frozen panels, both repairs stay calibrated between 4.72% and 5.20%; we also expose a reverse size gradient in pooled LOO Brier that exact-count fixes.
+
+17
+00:01:53,704 --> 00:02:05,581
+At 10,000 catalogs on California ETAS, retaining unsupported events raises lower-tail rejections from 42 to 126, with all 84 added rejections inside the 130-test removal subset.
+
+18
+00:02:05,761 --> 00:02:14,665
+Under EarthquakeNPP's two-tail rule, 30 to 64 verdicts flip across smoothing tau and Brier, while all log and split flips fall on the 98 regular dates.
+
+19
+00:02:15,085 --> 00:02:25,078
+On a prespecified 196-day Italian quadtree holdout, exact-count is minus 2.64 percentage points versus pooled, ruling out our plus 5 point target while doubling abstention.
+
+20
+00:02:25,258 --> 00:02:35,860
+Yet on active days with at least three events, exact-count recovers detection from 0.33% to 11.99%, while same-grid real California verdicts change on only 1 of 90 days.
+
+21
+00:02:36,280 --> 00:02:48,957
+Across seven PyOD anomaly detectors, severe self-kernel collapse is isolated to KDE—plus 49.4 percentage points on Landsat and 88.3% on Shuttle—matching PCA-projected digits.
+
+22
+00:02:49,137 --> 00:03:00,160
+We also quantify transductive batch collapse in PyOD ECOD, where mixed anomaly batches crush false rejection to 0% and 1.55% until single-point scoring restores calibration.
+
+23
+00:03:00,580 --> 00:03:09,750
+Key boundaries: exact-count tolerates wrong count laws, whereas pooled Brier and hybrid bins require within-stratum exchangeability; small matching windows add threshold variance.
+
+24
+00:03:09,900 --> 00:03:18,324
+Same-grid real-day verdict changes remain modest, the 9-day SMASH comparison is inconclusive, and all claims concern evaluation rules rather than forecast superiority.
+
+25
+00:03:18,744 --> 00:03:28,345
+In practice: never score references in sample, retain unsupported events, use exact-count when count models may misspecify, and apply inductive split-rank to continuous cutoffs.
+
+26
+00:03:28,565 --> 00:03:34,611
+FiniteRank ships these finite-sample repairs as a zero-dependency Python package with offline-verified reproducibility.

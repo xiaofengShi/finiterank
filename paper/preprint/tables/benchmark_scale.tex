@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{The S-test at 10{,}000 ETAS catalogs per day on 105 ComCat days (2007--2020, including seven Ridgecrest days). Rejection rates among valid results (\%) use 980 nonempty correct-model pseudo-observations, of which 11 have no native result. The right column gives rejections among the 97 real days with events. Direct pyCSEP 0.6.3 calls reproduce the native rejection count (42/969 usable tests) and agree on all 980 verdicts with the re-implementation. Shared 95\% day-bootstrap intervals (2{,}000 draws, seed 261102002).}
+\label{tab:benchmark}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Arm & Correct-model pseudo-observations & Real days \\
+\midrule
+Native & 4.3 {\footnotesize[3.2, 5.7]} & 5/97 \\
+Reuse $A\cup B$ & 12.9 {\footnotesize[10.7, 15.3]} & 12/97 \\
+Split & 5.1 {\footnotesize[3.9, 6.5]} & 4/97 \\
+Symmetric & 5.8 {\footnotesize[4.5, 7.3]} & 3/97 \\
+\bottomrule
+\end{tabular}
+\end{table}

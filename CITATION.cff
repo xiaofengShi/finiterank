@@ -1,25 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper."
-title: "QuakeRank"
+message: "If you use FiniteRank or the evaluation protocols in this repository, please cite the paper."
+title: "FiniteRank"
+version: "0.2.0"
 type: software
 license: MIT
-repository-code: "https://github.com/xiaofengShi/quakerank"
-url: "https://xiaofengshi.github.io/quakerank/"
+repository-code: "https://github.com/xiaofengShi/finiterank"
+url: "https://xiaofengshi.github.io/finiterank/"
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.23943525
-    description: Evidence archive, version 1.0.0
+    value: 10.5281/zenodo.23943524
+    description: "Zenodo concept DOI covering all releases of the companion evidence archive"
 authors:
   - family-names: Shi
     given-names: Xiaofeng
+    affiliation: "Beijing Academy of Artificial Intelligence"
   - family-names: Zhou
     given-names: Hua
+    affiliation: "Beijing Academy of Artificial Intelligence"
 preferred-citation:
   type: unpublished
-  title: "A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing Finite-Simulation Spatial Consistency Tests for Earthquake Forecasts"
+  title: "How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation"
   authors:
     - family-names: Shi
       given-names: Xiaofeng
+      affiliation: "Beijing Academy of Artificial Intelligence"
     - family-names: Zhou
       given-names: Hua
+      affiliation: "Beijing Academy of Artificial Intelligence"
   year: 2026
+  url: "https://xiaofengshi.github.io/finiterank/"

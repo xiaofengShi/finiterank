@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuakeRank：地震预报的校准空间检验</title>
-<meta name="description" content="在 5% 的名义水平下，pyCSEP 的目录空间检验可能以 22% 的比例拒绝正确的地震预报。QuakeRank 解释了原因，并提供两种严格有效的修复方法。">
-<meta property="og:title" content="正确的预报，也可能通不过自己的检验">
-<meta property="og:description" content="pyCSEP 目录空间检验为何会拒绝正确预报，以及两种在任何模拟预算下都严格有效的修复方法。">
-<meta property="og:image" content="https://xiaofengshi.github.io/quakerank/media/poster_zh.jpg">
+<title>FiniteRank：参考重用与事件删除如何影响地震预报评估</title>
+<meta name="description" content="有限模拟空间一致性检验可能在汇总指标上看似校准，却在个体结论上发生 64 次反向翻转。FiniteRank 给出统一比例极限与有限样本精确修复方法。">
+<meta property="og:title" content="How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation">
+<meta property="og:description" content="诊断地震预报目录库与连续异常检测中的样本内重用、事件删除、并列与直推批次泄漏，并提供有限样本校准修复。">
+<meta property="og:image" content="https://xiaofengshi.github.io/finiterank/media/poster_zh.jpg">
 <link rel="alternate" hreflang="en" href="../">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 18 4-12 2 4h6' fill='none' stroke='%23b23a26' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=http://www.w3.org/2000/svg viewBox=0 0 32 32%3E%3Cpath d=M2 17h7l3-10 6 18 4-12 2 4h6 fill=none stroke=%23b23a26 stroke-width=3/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <strong>QuakeRank</strong>
-    <nav>
+    <div><strong>FiniteRank</strong><span class="ver">v0.2.0</span></div>
+    <nav aria-label="主导航">
       <a href="#why">问题</a>
       <a href="#repair">修复</a>
       <a href="#results">结果</a>
@@ -28,117 +28,171 @@
 
   <main>
     <div class="hero">
-      <h1>正确的预报，也可能通不过自己的检验</h1>
-      <p class="subtitle">诊断并修复地震预报的有限模拟空间一致性检验</p>
+      <h1>参考重用与事件删除如何影响地震预报评估</h1>
+      <p class="subtitle">How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation —— 有限模拟空间一致性检验的比例极限、置换等变修复与固定水平异常阈值迁移审计。</p>
       <p class="authors">Xiaofeng Shi、Hua Zhou · 北京智源人工智能研究院</p>
       <div class="actions">
-        <a class="btn primary" href="../media/manuscript.pdf">阅读论文（英文）</a>
-        <a class="btn" href="https://github.com/xiaofengShi/quakerank">代码</a>
-        <a class="btn" href="https://doi.org/10.5281/zenodo.23943525">证据存档</a>
+        <a class="btn primary" href="../media/manuscript.pdf">阅读论文（英文 PDF）</a>
+        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub 代码</a>
+        <a class="btn" href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">复现指南</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.23943524">Zenodo DOI</a>
       </div>
     </div>
 
-    <figure class="video">
+    <figure class="video" id="video">
       <video controls preload="metadata" playsinline poster="../media/poster_zh.jpg">
-        <source src="../media/correct_forecast_paper_video_zh.mp4" type="video/mp4">
-        <a href="../media/correct_forecast_paper_video_zh.mp4">下载视频</a>
+        <source src="../media/finiterank_summary_zh.mp4" type="video/mp4">
+        <a href="../media/finiterank_summary_zh.mp4">下载中文简介视频（MP4）</a>
       </video>
-      <figcaption>三分钟看懂这篇论文。旁白为合成语音（Qwen3-TTS-Flash 的 Serena 音色）。图表数值来自论文，重用、删除和并列三个面板为示意图。</figcaption>
+      <figcaption>约 3.6 分钟速览论文核心内容（1080p；配音由 Microsoft Edge Neural TTS XiaoxiaoNeural 合成）。全部统计数值与随附论文严格一致，机制示意面板为概念图。另提供：<a href="../media/finiterank_summary.mp4">English MP4</a> · <a href="../media/finiterank_summary_zh.srt">中文字幕 SRT</a> · <a href="../media/finiterank_summary.srt">英文 SRT</a>。</figcaption>
     </figure>
+
+    <div class="kpi-grid" aria-label="核心发现">
+      <div class="kpi">
+        <b>22.2%</b>
+        <span>10k 模拟目录下正确均匀 &lambda;=20 预报被原始 S 检验误拒比例（跨预算 0.0%–68.8%）</span>
+      </div>
+      <div class="kpi">
+        <b>64 次翻转</b>
+        <span>10k 加州 ETAS 双尾汇总通过数几乎一致（874 vs. 876），却隐藏 64 次反向翻转（跨 &tau; 与 Brier 为 30–64 次）</span>
+      </div>
+      <div class="kpi good">
+        <b>&minus;2.64 pp</b>
+        <span>预注册 196 天意大利四叉树留出集（95% CI [&minus;7.54, +2.76]，排除 +5.0 pp 界值），同时将活跃日 n<sub>o</sub>&ge;3 检出率由 0.33% 恢复至 11.99%</span>
+      </div>
+      <div class="kpi">
+        <b>+49.44 pp</b>
+        <span>Landsat 36D 30 划分 PyOD KDE 自核崩塌（&plusmn;3.67 pp）；单点打分将直推 ECOD 由 0.00% 恢复至 4.78%</span>
+      </div>
+    </div>
 
     <section id="why">
       <h2>问题</h2>
-      <p>生成式地震预报的评估方式是：模拟有限份地震目录，再判断真实目录是否像其中之一。CSEP 的参考实现 pyCSEP 在这种情形下控制不住目录空间检验的误拒率，即使预报就是生成数据的真实分布。</p>
-      <div class="headline">
-        <b>22%</b>
-        <span>在 5% 的名义水平和 10,000 份模拟目录下，一个正确的空间均匀预报被拒绝的比例。随模拟预算变化，这一比例从 0% 到 69% 不等。</span>
-      </div>
-      <p>精确写出统计量之后，可以看到三个机制：</p>
+      <p>基于有限模拟目录库或训练样本库的检验，可能在汇总通过率上看似正常，却在机制上严重失真。审计 pyCSEP 目录空间检验（S-test）与连续固定 &alpha; 异常阈值，可分离出三种离散机制与一种连续直推机制：</p>
       <ol class="mechanisms">
-        <li><strong>重用。</strong>模拟目录用自身拟合的密度打分。</li>
-        <li><strong>删除。</strong>落在未被采样网格中的观测事件被悄悄删掉。</li>
-        <li><strong>并列。</strong>在日尺度发生率下，大多数结果由包含式的并列规则决定。</li>
+        <li><strong>样本内重用。</strong> 模拟参考目录用包含自身的经验密度打分，系统性抬高参考得分（Proposition 1 及确定性 KL/&chi;&sup2; 偏移界）。</li>
+        <li><strong>事件删除。</strong> 落在未采样网格（F<sub>j</sub> = 0）中的观测事件被静默删掉，去掉 &minus;&infin; 项并反向拉高观测得分（Eq. 1）。</li>
+        <li><strong>未随机化并列。</strong> 在稀疏日尺度发生率下，目录集中在单次访问底分 log(1/M) 上，包含式与严格并列规则压垮或撑满拒绝率（Proposition 2）。</li>
+        <li><strong>直推批次泄漏。</strong> 在固定 &alpha; 异常检测（PyOD 2.0.5）中，KDE 因自核重用而崩塌；而直推式 ECOD（<code>yzhao062/pyod#426</code>）拼接训练集与混合测试批，导致异常点泄漏进经验分布阈值。</li>
       </ol>
-      <p>一条含这三项、没有拟合常数的渐近定律，预测了冻结实验中每个零假设拒绝率和无效率，误差不超过 1.1 个百分点（并列按精确算术计数）。</p>
       <figure>
-        <img src="../media/figures/budget_sweep.png" width="1400" height="480" loading="lazy" alt="四个面板展示拒绝率随模拟目录数的变化。pyCSEP S 检验远离 5% 线，独立参考始终贴近 5% 线。">
-        <figcaption>在加州 RELM 网格的四种生成分布下，正确预报的拒绝率随模拟预算的变化。蓝线为独立参考，虚线为 5%。图中文字为英文。</figcaption>
+        <img src="../media/figures/budget_sweep.png" width="1650" height="702" loading="lazy" alt="四面板图展示加州 RELM 网格上正确预报的有效拒绝率与无效率随模拟预算的变化：原始 pyCSEP S 检验跨越 0% 至 69%（10k 均匀分布 lambda=20 为 22.2%），校准参考始终贴近 5% 线。">
+        <figcaption>在加州 7,682 网格 RELM 区域四种正确生成分布下，有效拒绝率（折线）与整体无效率（柱状）随模拟预算 2K &isin; {128, 512, 2,048, 10,000} 的变化。绿色带为 5%（&plusmn;1.5 pp）名义水平，虚线标示 EarthquakeNPP 的 10k 预算。图中文字为英文。</figcaption>
+      </figure>
+      <p>在条件独立落点与有界集中假设下，<strong>Theorem 1</strong> 证明了网格数 J 与模拟预算 2K &rarr; &infin;、平均汇总计数 &mu;&#772; = 2K&lambda;/J 固定时的比例极限：不含任何拟合常数即可统一刻画重用、删除与并列，在冻结同面板实验全部 32 项精确并列零假设指标上误差不超过 1.1 个百分点。</p>
+      <figure class="figure-compact">
+        <img src="../media/figures/limit_parity.png" width="825" height="804" loading="lazy" alt="比例极限蒙特卡洛预测值与冻结同面板实验全部 32 个精确并列零假设指标的散点对照图，所有圆点紧贴对角线。">
+        <figcaption>比例极限（Theorem 1，圆点）与冻结同面板实验全部 32 项精确并列零假设指标对照（无拟合常数，误差 &le; 1.1 pp）；方块为大计数近似。</figcaption>
       </figure>
     </section>
 
     <section id="repair">
-      <h2>修复</h2>
-      <p>把观测当成又一份模拟目录。下面两种构造都这样做，并且在可交换性下，对任何模拟预算都严格有效：</p>
+      <h2>有限样本修复</h2>
+      <p>将观测目录与模拟参考目录置入对称的置换等变框架并保留全部观测事件，即可在任意模拟预算下恢复有限样本校准（Propositions 3–4）：</p>
       <ul>
-        <li><strong>独立划分。</strong>用一半目录拟合参考密度，在另一半上排序。</li>
-        <li><strong>对称秩。</strong>对每份目录和观测都做留一目录打分。</li>
+        <li><strong>置换等变 O(nnz) 留一目录（LOO）打分。</strong> <code>loo_scores(catalogs, tau=1.0)</code> 计算平滑 LOO 对数得分（&tau; &gt; 0）；<code>loo_brier_scores(catalogs)</code> 计算无超参数有界严格真得分 LOO 负 Brier 得分（[&minus;1, 1]，&tau; = 0）。按 Proposition 5，汇总 LOO Brier 在零重叠目录上呈反向规模梯度（随事件数 n<sub>d</sub> 严格递减），可能存在计数失配时需配合精确计数分层。</li>
+        <li><strong>分层随机秩。</strong> <code>stratified_rank</code> 支持汇总（<code>m_min=None</code>）、精确计数（<code>m_min=1</code>）、Mondrian 规模分箱（<code>m_min=100</code>）与混合分层（<code>hybrid_exact_max=2, m_min=100</code>）。</li>
+        <li><strong>精确有理数三值判定（纯 Python 标准库）。</strong> <code>classify_three_valued</code>、<code>classify_abstention_cause</code> 与 <code>min_stratum_for_rejection</code> 基于 <code>fractions.Fraction</code> 消除浮点误差，返回 <code>reject</code> / <code>pass</code> / <code>abstain</code>，并将弃权细分为空层、样本不足层与跨阈值/并列。</li>
+        <li><strong>共形异常阈值校准。</strong> <code>split_rank</code> 以精确有理数校准归纳式检测器；对直推式 ECOD 在校准点与测试点统一使用单点打分即可恢复校准与检出率。</li>
       </ul>
-      <p>两者都用平滑代替删除事件，并随机打破并列。</p>
       <figure>
-        <img src="../media/figures/same_panel.png" width="1400" height="459" loading="lazy" alt="各实验单元中不同检验臂的零假设拒绝率。独立划分和对称修复位于 5%，原始检验差异很大。">
-        <figcaption>同面板下各检验臂的零假设拒绝率。逐个去掉机制可以看到各自的影响，独立划分和对称修复都落在 5%。</figcaption>
+        <img src="../media/figures/method_and_decision.png" width="1650" height="1152" loading="lazy" alt="三面板方法图：对比非对称原始 S 检验与对称留一目录打分、三值秩区间几何以及精确整数比判定规则。">
+        <figcaption>（a）非对称原始 S 检验对比置换等变对称 LOO 打分（对数与有界 Brier，O(nnz)）。（b）三值秩区间几何。（c）精确整数比判定规则，避免边界等号处的浮点漂移（如意大利第 5019 日落在 [0, 1/40]）。图中文字为英文。</figcaption>
       </figure>
     </section>
 
     <section id="results">
       <h2>主要结果</h2>
-      <p>名义水平 5% 下的拒绝率，除另有说明外均在有效结果中计算。</p>
+      <p>以下所有数值均与随附论文（<a href="../media/manuscript.pdf">英文 PDF</a>）严格一致。</p>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>场景</th><th>原始 pyCSEP</th><th>修复方法</th></tr></thead>
+          <thead><tr><th>基准 / 审计场景</th><th>原始 / 基线表现</th><th>修复 / 分层结果</th></tr></thead>
           <tbody>
-            <tr><td>正确的均匀预报，10,000 份目录</td><td>22%</td><td class="good">已校准</td></tr>
-            <tr><td>92,000 面板实验的全部 8 个零假设单元（16 个修复比率）</td><td>0.0–68.8%</td><td class="good">4.72–5.20%</td></tr>
-            <tr><td>ETAS 伪观测，加州，6,570 次检验</td><td>1.2%，8.7% 无定义</td><td class="good">独立划分 4.9%，对称 5.1%</td></tr>
-            <tr><td>ETAS 伪观测，意大利，5,794 次检验</td><td>0.3%，25.4% 无定义</td><td class="good">独立划分 4.8%，对称 5.5%</td></tr>
+            <tr>
+              <td>合成 92,000 面板零假设<br>（8 单元，2K &isin; {512, 10k}，5% 下尾）</td>
+              <td>有效拒绝率 0.0%–68.8%（均匀 &lambda;=20、10k 为 22.2%；无效率最高 74.0%）</td>
+              <td class="good">独立划分 4.75%–5.18%，对称 LOO 4.72%–5.20%（零无效，通过 16 单元 Bonferroni 门控）</td>
+            </tr>
+            <tr>
+              <td>合成 2K=512 Brier 与纯计数偏移<br>（每单元 2k 面板，均匀 &lambda;=2&rarr;4）</td>
+              <td>汇总 Brier：零重叠 n<sub>o</sub>&ge;5 零假设 100.0%；纯计数偏移下 21.45% 随机 / 17.85% 三值误报</td>
+              <td class="good">精确计数 LOO 恢复纯计数偏移至 5.25% 随机 / 0.00% 三值（稀疏热点偏移下精确计数 Brier 与 log 同为 14.60% / 1.30%）</td>
+            </tr>
+            <tr>
+              <td>10k 加州 ETAS EarthquakeNPP<br>（105 天，980 次非空检验）</td>
+              <td>5% 下尾：42/969（4.3%，11 无效）；保留未采样事件新增 84 次拒绝（全在 130 次删除子集）。双尾：874 通过</td>
+              <td class="good">LOO &tau;=1 通过 876 次却与原始反向翻转 64 次（+31/&minus;29）；跨 &tau;&isin;{1,100,J} 与 Brier 翻转 30–64 次（&tau;=J 降至 30）。全部 64/30/57 次 log/split 翻转在 98 个常规日（7 个 Ridgecrest 日为 0/70）。真实加州 0.5&deg;：单尾 0/90、双尾 1/90</td>
+            </tr>
+            <tr>
+              <td>预注册意大利留出集<br>（196 天四叉树 896 次；168 天 0.5&deg; 1,724 次）</td>
+              <td>196 天四叉树汇总：n<sub>o</sub>=1 零假设过度拒绝 12.96%，活跃日（n<sub>o</sub>&ge;3）偏移检出仅 0.33%</td>
+              <td class="good">匹配阈值精确计数减汇总 &minus;2.64 pp [&minus;7.54, +2.76]（排除 +5.0 pp 界值；名义 +1.81 pp），将活跃日 n<sub>o</sub>&ge;3 检出恢复至 11.99%，三值弃权翻倍（27.90% vs. 13.73%）。168 天单尾：+3.13 pp [&minus;0.80, +9.84]</td>
+            </tr>
+            <tr>
+              <td>7 检测器 PyOD 与 30 划分 ECOD<br>（Landsat 36D 与 Shuttle，名义 5%）</td>
+              <td>KDE 自核崩塌：Landsat +49.44 &plusmn; 3.67 pp（54.69% &rarr; 5.25%），Shuttle 88.28% &rarr; 5.36%。混合批 ECOD：原始 0.00% / 1.55%，split-rank 0.00% / 1.44%</td>
+              <td class="good">单点归纳 ECOD 恢复原始误报至 5.26% / 4.70%、split-rank 至 4.78% / 4.96%，检出率由 11.82% / 28.32% 升至 51.60% / 62.52%</td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p>面对位置偏移的预报，在相同检验水平下做的事后比较（原始检验的阈值在正确模型上调到 5%；加州，512 份目录）表明，修复方法的优势大部分来自随机打破并列：偏移 0.5 度时，原始检验拒绝 25.9%，对称修复 34.6%，不做随机抽取的对称修复 26.9%。面对过度集中的预报，修复方法的拒绝率仍是原始检验的二到三倍（89.5% 和 89.3%，对比 31.6%）。意大利的结果相近。预印本中按通过计入原始检验无定义结果得到的 1.4 到 2.6 倍比值已撤回。</p>
+      <p>在 Bayliss 等（2022）外部五年加州 inlabru 存档（18 个模型-时间窗单元，5% 下尾）上，汇总 LOO 仅改变 1/18 项结论（<code>SRMSNK</code> 2011–2016 由拒绝转为通过），精确计数分层给出 12 通过、3 拒绝与 3 弃权。</p>
       <figure>
-        <img src="../media/figures/real_forecast_evidence.png" width="2100" height="1230" loading="lazy" alt="三个面板展示 ETAS 目录上的校准情况，以及原始检验和修复方法对已知错误预报的拒绝率。">
-        <figcaption>ETAS 目录上的校准与功效，校准面板带 95% 日自助区间。图中文字为英文。</figcaption>
+        <img src="../media/figures/benchmark_cancellation.png" width="1650" height="930" loading="lazy" alt="双面板图：（a）按删除子集拆解 10k 加州 ETAS 5% 下尾拒绝率，对比原始、重用、多 tau 值 LOO、LOO Brier 与独立划分；（b）Landsat 36D 30 划分与 Shuttle 上的 7 检测器 PyOD 审计，展示 KDE 崩塌及 ECOD 混合批崩塌与单点恢复。">
+        <figcaption>（a）980 次 10k 加州 ETAS 伪观测 5% 下尾拒绝率按原始删除子集拆解（850 无删除 / 130 有删除）：新增的 84 次重用拒绝全在删除子集内，提高 &tau; 至 J 或改用 LOO Brier 缓解了 &tau;=1 的对数悬崖。（b）Landsat 36D 全 30 划分与 Shuttle 的 7 检测器 PyOD 审计，展示 KDE 自核崩塌以及 ECOD 混合批崩塌与单点打分恢复。图中文字为英文。</figcaption>
       </figure>
-      <h3>本文没有证明什么</h3>
-      <p>有效性保证只在预报正确时成立。部分功效来自随机打破并列，因此应在随机秩之外同时报告保守秩 (b+e+1)/(m+1)。在日尺度发生率下，即使校准过的检验也很少能发现大幅偏移。这些结论针对评估方法，不针对任何预报模型。</p>
+      <figure>
+        <img src="../media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="三面板图展示加州 705 天与意大利 715 天 ETAS 目录库上的校准情况以及对已知错误预报的检出率。">
+        <figcaption>加州（705 天）与意大利（715 天）历史 ETAS 目录库（512 目录/天）上的校准与功效，校准面板含 95% 日自助区间。图中文字为英文。</figcaption>
+      </figure>
+      <h3>适用边界</h3>
+      <p>校准保证在正确预报满足可交换性时成立。汇总 LOO Brier 缓解了 &tau;=1 的对数悬崖，但在稀疏场景下需要计数准确或改用精确计数分层；精确计数分层在稀疏日会提高三值弃权率。所有结论均针对评估检验程序，不对任何地震预报模型作优劣排序。</p>
     </section>
 
     <section id="start">
       <h2>快速开始</h2>
-      <p>需要 Python 3.10 或更高版本。输入是网格化的计数矩阵，每行一份目录，下面的代码同时运行两种修复。</p>
-      <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>git clone https://github.com/xiaofengShi/quakerank.git
-cd quakerank
-pip install -e ".[test]"
-python -m pytest</code></pre></div>
+      <p>需要 Python 3.10 或更高版本。<code>finiterank.spatial_rank</code> 中的精确有理数三值规则仅依赖 Python 标准库；数值打分惰性导入 NumPy，同时支持稠密二维数组与 SciPy 稀疏矩阵。</p>
+      <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>git clone https://github.com/xiaofengShi/finiterank.git
+cd finiterank
+pip install -e .                  # 零第三方依赖的纯标准库核心
+pip install -e ".[test]"          # NumPy、SciPy 与 pytest
+python -m pytest -q</code></pre></div>
       <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>import numpy as np
-from quakerank import spatial_ensemble_audit
+import finiterank as fr  # 直接导出纯标准库模块 finiterank.spatial_rank 的全部接口
 
-rng = np.random.default_rng(0)
-cells, rate = 7682, 20 / 7682
-a = rng.poisson(rate, size=(256, cells))    # 模拟目录，前一半
-b = rng.poisson(rate, size=(256, cells))    # 模拟目录，后一半
-observed = rng.poisson(rate, size=(1, cells))
+# 堆叠模拟参考目录（前 2K 行）与观测目录（最后一行）
+catalogs = np.array([[2, 0, 1], [0, 1, 0], [1, 1, 0], [0, 0, 2]], dtype=int)
 
-result = spatial_ensemble_audit(a, b, observed, uniforms=rng.random(4))
-print(result['symmetric']['p'], result['independent']['p'])</code></pre></div>
-      <p>当 <code>p</code> 低于你设定的水平时拒绝。检验不适用时 <code>p</code> 为 <code>None</code>，原因写在 <code>reason</code> 中。</p>
-      <p>如需复现论文，<a href="https://github.com/xiaofengShi/quakerank/blob/main/docs/reproducing.md">复现指南</a>（英文）列出了每张表和图对应的脚本与配置。结果文件在<a href="https://doi.org/10.5281/zenodo.23943525">证据存档</a>中，每条定量结论都用 SHA-256 指明了证据文件。</p>
+# 1) 置换等变 LOO 得分：平滑对数（tau=1）或有界 Brier（tau=0）
+log_scores, sizes = fr.loo_scores(catalogs, tau=1.0)
+brier_scores, _ = fr.loo_brier_scores(catalogs)
+
+# 2) 分层随机秩（m_min=None 汇总；m_min=1 精确计数；hybrid_exact_max=2 &amp; m_min=100 混合）
+rank = fr.stratified_rank(log_scores, sizes, uniform=0.37, m_min=1)
+
+# 3) 精确有理数三值判定与弃权归因（标准库 Fractions）
+verdict = fr.classify_three_valued(rank, cutoff=0.025, two_sided=True, inclusive=True)
+cause = fr.classify_abstention_cause(rank, cutoff=0.025, two_sided=True, inclusive=True)
+# -&gt; verdict='abstain', cause='underpowered_stratum' (min_stratum_for_rejection == 39)
+
+# 4) 归纳式异常检测共形校准（直推式 ECOD 需先改为单点打分）
+cal_out = fr.split_rank(cal_scores=[0.1, 0.4, 0.9], test_scores=[1.2, 0.2], alpha=0.05)</code></pre></div>
+      <p>本地可运行示例与完整离线重放步骤请见<a href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">复现指南（英文）</a>。涵盖全部版本的 Zenodo 概念 DOI 为 <a href="https://doi.org/10.5281/zenodo.23943524">10.5281/zenodo.23943524</a>。</p>
     </section>
 
     <section id="cite">
       <h2>引用</h2>
-      <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>@misc{shi2026correct,
-  title={A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing
-         Finite-Simulation Spatial Consistency Tests for Earthquake Forecasts},
+      <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>@misc{shi2026reuse,
+  title={How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation},
   author={Shi, Xiaofeng and Zhou, Hua},
   year={2026},
-  note={Preprint; code, protocols and evidence manifest in this repository}
+  note={Preprint; FiniteRank v0.2.0 code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
 }</code></pre></div>
     </section>
   </main>
 
   <footer>
-    代码采用 MIT 许可。论文、表格和图采用 CC BY 4.0 许可。第三方数据的致谢见仓库中的 NOTICE 文件。
+    代码采用 MIT 许可；论文、协议、表格与图片采用 CC BY 4.0 许可。第三方数据与工具致谢（INGV ISIDe、USGS ComCat、UCI Statlog Landsat 与 Shuttle、EarthquakeNPP、ETAS、pyCSEP、PyOD、Bayliss 等 2022）及不重新分发 SMASH 原始目录的说明见仓库中的 <a href="https://github.com/xiaofengShi/finiterank/blob/main/NOTICE">NOTICE</a> 文件。
   </footer>
 </div>
 <script src="../assets/copy.js"></script>

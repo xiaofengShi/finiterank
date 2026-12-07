@@ -1,127 +1,66 @@
-# Reproducing the results
+# Reproducing Results and Using FiniteRank
 
-This guide maps every reported result to its scripts and config. The
-[script index](../scripts/README.md) groups the same files by stage.
+This guide covers:
+1. Standalone installation and zero-dependency core verification of `finiterank`.
+2. Running the self-contained examples and unit tests directly from a fresh clone of this repository.
+3. Full offline replay of all frozen benchmark banks, audit tables, and all 9/9 publication figures from the companion evidence archive.
 
-## Dependencies
+## 1. Standalone installation (pure-stdlib core)
 
-Python 3.10 or newer:
-
-```bash
-pip install -r requirements.txt   # exact core stack, plus scikit-learn and pytest
-```
-
-Results labelled *native* use the pyCSEP catalog spatial statistic. The real-day verdicts
-call pyCSEP's own test; the rates on pseudo-observations come from the independent
-re-implementation, which reproduces pyCSEP's p-value, status, reference size and
-removed-event count on every panel. **pyCSEP 0.6.3 must be supplied by you** (it is not
-vendored here):
+`finiterank` requires Python 3.10+. All exact-rational rank interval and three-valued decision rules in `finiterank.spatial_rank` depend **solely on the Python standard library** (`fractions.Fraction`); numerical array scoring lazily imports NumPy and accepts either dense 2D arrays or SciPy sparse matrices.
 
 ```bash
-pip install -r requirements-native.txt    # or: pip install "pycsep==0.6.3"
+# Pure-stdlib core (zero mandatory third-party dependencies)
+pip install -e .
+PYTHONPATH=src python3 -S -c "import sys, finiterank, finiterank.spatial_rank; assert 'numpy' not in sys.modules; print('STDLIB_OK')"
+
+# Array scoring and tests
+pip install -e ".[test]"
+python -m pytest -q
 ```
 
-The reported numbers were produced with 0.6.3, and the native runners refuse any other
-installed version. pyCSEP brings its own geospatial dependencies (cartopy, pyproj,
-shapely); install them from the same index. Real-forecast experiments additionally need
-the public [EarthquakeNPP](https://github.com/ss15859/EarthquakeNPP) repository (ETAS
-parameters and the ComCat catalog) and the [`etas`](https://github.com/lmizrahi/etas)
-package it pins, placed under the runtime folder named in the configs. SMASH forecasts
-come from the evidence archive (see Data and evidence): the SMASH implementation and
-checkpoint have no redistributable license. The unit tests need none of the above:
-`python -m pytest`.
+Optional extras in `pyproject.toml`:
+- `.[array]` — `numpy`, `scipy` for LOO log/Brier scoring, stratified ranking, and `spatial_ensemble_audit`.
+- `.[native]` — adds `pycsep==0.6.3` for native S-test parity checks (not required by FiniteRank repairs).
+- `.[transfer]` — adds `scikit-learn` and `pyod==2.0.5` for full seven-detector PyOD parity checks.
 
-## Reproducing the results
+## 2. Running examples directly from this repository
 
-All commands run from the repository root.
-
-### The frozen same-panel experiment (Tables 1–2, Figure 3)
-
-The frozen runner `scripts/run_catalog_same_panel_repair.py` and its config are shipped
-byte-identical to the reported run. Run them through the adapter, not directly:
+All three scripts in [`examples/`](../examples/README.md) run directly on a fresh clone using only `numpy` and `scipy` (no external downloads or `pyCSEP` needed):
 
 ```bash
-python scripts/same_panel_adapter.py preflight --output out/preflight   # no pyCSEP needed
-python scripts/same_panel_adapter.py qualify   --output out/qualification
-python scripts/same_panel_adapter.py run       --qualification out/qualification --output out/formal
+python examples/spatial_rank_demo.py    # Core API, exact-rational [0, 1/40] boundary, and pure count-shift control
+python examples/budget_sweep_demo.py    # Reference reuse + removal + ties vs. FiniteRank split & LOO repairs
+python examples/anomaly_cutoff_demo.py  # Bundled UCI Statlog Landsat 36D: KDE reuse & transductive ECOD vs. split_rank
 ```
 
-`scripts/summarize_catalog_same_panel_repair.py` is the post-hoc summary of the reported
-2026-10-30 run only (its in-run summary failed on the gate keys); a run through the
-adapter writes its own `summary.json`. Run directly, the frozen runner cannot start: its
-`formal_compute_deadline_utc` (2026-10-31T16:18:03Z) has passed. The adapter pins the
-runner and config hashes and injects only (i) a new runtime budget from
-`configs/catalog_same_panel_repair_runtime_budget_20261103_v1.json` (deadline 24 h after
-qualification starts; `--workers` and `--deadline-seconds` may change the runtime fields
-and are recorded), (ii) the prior-seed record
-`data/r18_prior_seeds/prior_formal_seeds_20261103_v1.json` in place of three unbundled
-panel files for the seed-collision check (seeds are regenerated from the earlier runners'
-frozen enumerators and must match the digest extracted from the original panels), and
-(iii) the calibration-gate bounds that the frozen config states only in its `pass_if`
-text. Every injection is written to `adapter_receipt.json` in the output folder.
-Scenarios, budgets, seeds, arms and the gate are the frozen protocol. The formal matrix is
-92,000 panels; it was projected at about 2.9 h on 48 workers.
+## 3. Full offline paper replay (companion evidence archive)
 
-### Re-scoring at the benchmark's own scale (Appendix)
+To keep the GitHub repository lightweight and focused on reusable code, the large frozen simulation banks, 364 raw Italian daily catalog ensembles, 28,000 California score rows, full replay scripts, and frozen experiment manifests are distributed as a self-contained offline evidence bundle (Zenodo concept DOI: [10.5281/zenodo.23943524](https://doi.org/10.5281/zenodo.23943524); see also `paper/preprint/REPRODUCE.md`).
 
-`scripts/run_benchmark_scale_etas.py` generates the 10,000-catalog banks (resume with
-`--workers` within the memory limit), `scripts/score_benchmark_scale_etas.py` scores them
-with the native test and both repairs, `scripts/build_benchmark_scale_table.py` writes the
-table. Config: `configs/benchmark_scale_etas_round18_v1.json`.
+Inside the extracted evidence archive, the complete verification pipeline runs offline with zero network access:
 
-### Shape estimates for other forecast families (Figure 4)
+1. **Standard-library integrity & integer-rule check** (`python3 -S`, zero third-party packages):
+   ```bash
+   python3 -S scripts/verify_artifact.py --index-only
+   ```
+   Verifies every SHA-256 digest in `artifact-index.json`, the Bayliss et al. (2022) archival receipt (18 cells / 72 records), and exact-integer `spatial_rank` parity across all 5,820 Italian archive records (including Italy day 5019 at `[0, 1/40]`).
 
-`scripts/predict_benchmark_shape_rate.py` estimates native rejection rates from the shape
-of saved ETAS and SMASH catalogs (it reads catalogs and generates none),
-`scripts/build_shape_prediction_assets.py` writes the macros, table and figure. Config:
-`configs/benchmark_shape_prediction_round18_v1.json`. These are estimates anchored on one
-measured model family, not measurements.
+2. **Ten-day raw-catalog pyCSEP smoke check** (`.quick` venv from `paper/preprint/requirements-quick.txt` + `requirements-test.txt`):
+   ```bash
+   .quick/bin/python scripts/verify_artifact.py --quick-python .quick/bin/python
+   ```
+   Executes `pyCSEP 0.6.3` across 24,096 saved California ETAS catalogs (10 days, 2 budgets, 3 grids) and verifies core audit receipts and active LaTeX tables.
 
-### Everything else the paper reports
+3. **Full offline replay & 9/9 figure rebuild** (three isolated Python 3.10 venvs separating `pycsep==0.6.3`, full `scipy`/`matplotlib`/`geopandas` replay, and `pyod==2.0.5`; lockfiles live in `paper/preprint/requirements-{quick,replay,transfer,test}.txt`):
+   ```bash
+   .replay/bin/python scripts/verify_artifact.py --full \
+     --quick-python .quick/bin/python --transfer-python .transfer/bin/python --workers 8
+   ```
+   Rebuilds the chronological Italian holdouts (168-day and 196-day quadtree) from 364 raw catalog banks, the synthetic `2K=512` Brier/log and count-shift controls, the California 13-year cluster-$t_{12}$ and abstention audits from 28,000 score rows, the 30-split seven-detector and single-point ECOD PyOD tables from the verbatim UCI archives, all 10k California ETAS $\tau$/Brier flip receipts, and all **9/9** native-scale publication figures.
 
-| Result | Scripts | Config |
-|---|---|---|
-| Exact re-implementation check (46,000 panels) | `scripts/check_native_reimplementation.py` | earlier panel records (regenerate with the budget-sweep runners) |
-| Budget sweep (Figure 1) | `scripts/run_catalog_calibration.py`, `run_catalog_10000_budget_v2.py`, `plot_r18_budget_sweep.py` | `csep_calibration_round18_v1.json`, `catalog_10000_budget_round18_v2.json` |
-| Clustered banks and replicated ETAS nulls (Table 3) | `scripts/score_native_banks_repairs.py`, `run_native_forecast_v2.py`, `score_etas_replicates.py` | `native_catalog_matrix_round18_v2.json` |
-| Long-window ETAS, 2007–2020 (Table 4) | `scripts/run_long_window_etas.py`, `score_long_window_etas.py`, `build_long_window_table.py` | `long_window_etas_20261030.json` |
-| Fourteen real days (Table 6) | `scripts/run_native_daily_forecast.py`, `evaluate_native_daily.py` | `native_daily_round18_v2.json` |
-| Second region, Italy 2012–2024 (Table 4) | `scripts/run_italy_etas.py` (download, invert, one), then `run_long_window_etas.py --config`, `score_long_window_etas.py --config` | `second_region_italy_etas_20261031.json`; catalog snapshot in `data/italy/`, download amendment in its receipt |
-| Limit law of the native test (Theorem 1, Table 5) | `scripts/native_limit_theory.py`, `native_exact_ties.py`, `build_theory_table.py` | same-panel config and panel records |
-| Smoothing and grid resolution (Appendix sensitivity table) | `scripts/run_catalog_smoothing_resolution.py`, `build_smoothing_resolution_table.py` | `catalog_smoothing_resolution_round18_v1.json` |
-| Known-wrong forecasts on the long-window banks (Appendix) | `scripts/run_wrong_forecast_audit.py` (v1), `run_wrong_forecast_audit_v2.py` (v2), `build_wrong_forecast_table.py` | `wrong_forecast_audit_round18_v1.json`, `wrong_forecast_audit_round18_v2.json` |
-| The test at the benchmark's own scale (Appendix) | `scripts/run_benchmark_scale_etas.py`, `score_benchmark_scale_etas.py`, `build_benchmark_scale_table.py` | `benchmark_scale_etas_round18_v1.json` |
-| Shape estimates for other forecast families (Figure 4, Appendix) | `scripts/predict_benchmark_shape_rate.py`, `build_shape_prediction_assets.py` | `benchmark_shape_prediction_round18_v1.json` |
-| Generative-model check outside seismology (Appendix) | `scripts/run_generative_kde_check.py`, `build_generative_kde_table.py` (needs scikit-learn) | `generative_kde_check_round18_v1.json` |
-| PL and M audits | `scripts/audit_pl_test.py`, `audit_magnitude_test.py` | seeds in the scripts |
-| Minimal reproduction (pyCSEP only) | `scripts/pycsep_issue_repro.py` | command-line flags |
+## 4. Evidence coverage and licensing
 
-## Data and evidence
-
-The signed preprint is `paper/r18_preprint_20261104_v1/manuscript.pdf`, with its source
-tree in the same directory. [paper/README.md](../paper/README.md) records what differs from
-the frozen anonymous manuscript, which stays as the byte identity the claim registry binds.
-
-Every quantitative claim in `paper/r18_consolidated_20261030_v1/claims.csv` names its
-evidence and protocol files;
-`paper/r18_consolidated_20261030_v1/evidence_manifest.json` records the SHA-256 of each.
-Result files under `results/runs/` are not shipped in this repository — they are in the
-evidence archive, version 1.0.0, at
-[10.5281/zenodo.23943525](https://doi.org/10.5281/zenodo.23943525); the concept DOI
-[10.5281/zenodo.23943524](https://doi.org/10.5281/zenodo.23943524) covers later versions.
-Download the archive, extract it over the repository root, then check byte identity:
-
-```bash
-python scripts/build_evidence_manifest.py --verify   # 43/43 after extracting the archive
-```
-
-Without the archive the 29 result entries are reported missing; the other 14 files are
-shipped here and match.
-
-The frozen protocol configs shipped here match those hashes byte for byte.
-
-The INGV catalog snapshot `data/italy/ingv_catalog_20261031.csv` is bundled because the
-INGV service revises its catalog;
-`data/italy/ingv_catalog_20261031.receipt.json` records the exact queries. It is released
-by INGV under CC BY 4.0 — please cite *ISIDe Working Group (2007), Italian Seismological
-Instrumental and Parametric Database (ISIDe), https://doi.org/10.13127/ISIDE*.
+- **Original code** (`src/`, `examples/`, `tests/`): MIT License (`LICENSE`).
+- **Paper, figures, and tables** (`paper/`): CC BY 4.0 (`LICENSE-paper`).
+- **Third-party data & non-redistribution**: UCI Statlog Landsat and Shuttle (`data/attributed/`) and INGV ISIDe carry CC BY 4.0; USGS ComCat is U.S. Public Domain; Bayliss et al. (2022) is linked by DOI (`10.5281/zenodo.6534724`). Unlicensed SMASH upstream code, model checkpoints, and raw SMASH catalog CSVs are never redistributed. Full credits are in [`NOTICE`](../NOTICE).

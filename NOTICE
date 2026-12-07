@@ -1,32 +1,58 @@
-# Notices
+# Notices and Third-Party Attribution
 
-## This release
-- Code: MIT License (see `LICENSE`).
-- The manuscript, tables and figures: CC BY 4.0 (see `LICENSE-paper`).
+## This release (FiniteRank v0.2.0)
+- Authors' original code (`src/`, `examples/`, `tests/`): MIT License (see `LICENSE`).
+- Authors' original manuscript, protocols, derived tables, and figures (`paper/`):
+  Creative Commons Attribution 4.0 International License (CC BY 4.0; see `LICENSE-paper`,
+  https://creativecommons.org/licenses/by/4.0/).
 
-## Bundled third-party data
-- `data/italy/ingv_catalog_20261031.csv` and its receipt: earthquake parameters from the
-  INGV Italian Seismological Instrumental and Parametric Database (ISIDe), Istituto
-  Nazionale di Geofisica e Vulcanologia, served through
-  `https://webservices.ingv.it/fdsnws/event/1` and distributed by INGV under Creative
-  Commons Attribution 4.0 International. Citation: ISIDe Working Group. (2007). Italian
-  Seismological Instrumental and Parametric Database (ISIDe). Istituto Nazionale di
-  Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/ISIDE
-- The ComCat catalog used as observations for the California experiments is a product of
-  the U.S. Geological Survey (ANSS Comprehensive Catalog of Earthquake Events and
-  Products), in the U.S. Public Domain. Credit: U.S. Geological Survey, Department of the
-  Interior/USGS.
+Third-party datasets, source code, and upstream tools retain their original licenses
+and terms, and are never relicensed by the clauses above.
 
-## Referenced upstream projects (obtain them yourself; not redistributed here)
-- EarthquakeNPP — https://github.com/ss15859/EarthquakeNPP — MIT License, Copyright (c)
-  2024 Sam Stockman. Supplies the ETAS parameters and the ComCat catalog used by the
-  real-forecast runs.
-- etas — https://github.com/lmizrahi/etas — MIT License, Copyright (c) 2024 ETH Zurich,
-  Leila Mizrahi. The published ETAS package pinned by the real-forecast runners.
-- SMASH — https://github.com/ss15859/SMASH at commit 2922ad9 (original implementation:
-  https://github.com/zichongli5/SMASH; Li et al., ICML 2024). Neither upstream repository
-  carries a license file, so the SMASH code, checkpoint and preprocessed data are not
-  redistributed here. The SMASH forecast catalogs produced by our runs are our own output
-  and are part of the evidence archive.
-- pyCSEP — https://github.com/SCECcode/pycsep — version 0.6.3, supplied by the user and
-  not vendored here; see the upstream repository for its license.
+## Bundled and attributed third-party datasets
+- **UCI Statlog (Landsat Satellite)** (`data/attributed/statlog_landsat.zip`,
+  `data/attributed/LANDSAT.md`): CC BY 4.0. Ashwin Srinivasan (1993), Statlog
+  (Landsat Satellite), UCI Machine Learning Repository,
+  https://doi.org/10.24432/C55887.
+- **UCI Statlog (Shuttle)** (`data/attributed/uci_shuttle.zip`,
+  `data/attributed/SHUTTLE.md`): CC BY 4.0. UCI Machine Learning Repository,
+  Statlog (Shuttle), https://doi.org/10.24432/C5WS31.
+- **INGV ISIDe earthquake observations** (`data/attributed/ISIDE.md`; catalog banks
+  distributed in the companion offline evidence archive): earthquake parameters from
+  the INGV Italian Seismological Instrumental and Parametric Database (ISIDe),
+  Istituto Nazionale di Geofisica e Vulcanologia, served through
+  `https://webservices.ingv.it/fdsnws/event/1/` and distributed under CC BY 4.0.
+  Citation: ISIDe Working Group (2007), *Italian Seismological Instrumental and
+  Parametric Database (ISIDe)*, INGV, https://doi.org/10.13127/ISIDE.
+- **USGS ComCat observations**: earthquake observations used in the California
+  experiments are a product of the U.S. Geological Survey (Advanced National Seismic
+  System Comprehensive Catalog of Earthquake Events and Products), in the U.S. Public
+  Domain. Credit: U.S. Geological Survey, Department of the Interior/USGS,
+  https://doi.org/10.5066/F7MS3QZH.
+
+## Referenced upstream projects and external archives (obtain separately; not redistributed)
+- **EarthquakeNPP** — https://github.com/ss15859/EarthquakeNPP — MIT License,
+  Copyright (c) 2024 Sam Stockman (Stockman, Lawson & Werner, TMLR 2026). Supplies
+  the California ETAS benchmark interface and ComCat catalog setup.
+- **etas** — https://github.com/lmizrahi/etas — MIT License, Copyright (c) 2024
+  ETH Zurich, Leila Mizrahi. Published ETAS package used for historical ETAS banks.
+- **pyCSEP** — https://github.com/cseptesting/pycsep — version 0.6.3 (pinned for
+  native S-test verification; static source comparison also checked against 0.8.0),
+  supplied by the user and not vendored here; see the upstream repository for its
+  license.
+- **PyOD** — https://github.com/yzhao062/pyod — version 2.0.5, BSD-2-Clause License
+  (Zhao, Nasrullah & Li, JMLR 2019). Used in the seven-detector fixed-alpha anomaly
+  cutoff audit; upstream issue `yzhao062/pyod#426`
+  (https://github.com/yzhao062/pyod/issues/426) documents transductive test-batch
+  dependence in `ECOD.decision_function`.
+- **Bayliss et al. (2022) inlabru companion archive** — Bayliss, Naylor, Kamranzad
+  & Main (2022), *Pseudo-prospective testing of 5-year earthquake forecasts for
+  California using inlabru*, NHESS 22(10):3231–3246, companion Zenodo deposit
+  https://doi.org/10.5281/zenodo.6534724 (Zenodo Other (Open)), obtained separately
+  by DOI; only derived replay summaries and receipts appear in the evidence archive.
+- **SMASH (not redistributed)** — https://github.com/ss15859/SMASH at commit 2922ad9
+  (original implementation: https://github.com/zichongli5/SMASH; Li et al., ICML
+  2024). Neither upstream repository carries an explicit license file. Accordingly,
+  neither SMASH upstream code, model checkpoints/weights, preprocessed data, nor raw
+  SMASH-sampled catalog CSVs are redistributed in this repository or in the companion
+  evidence archive; only derived evaluation summaries and receipts appear.

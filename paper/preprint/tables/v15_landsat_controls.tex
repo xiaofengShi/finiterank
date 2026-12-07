@@ -1,0 +1,59 @@
+\begin{table}[t]
+\centering\small
+\caption{Landsat official-split false rejection and detection ranges (\%; min--max over three fit partitions within each representation). Full 36-feature and center-pixel 4-band representations evaluate 461 and 276 reference rows and 1,539 and 773 other rows. Four-band filtering excludes 951/2,000 test rows matching a training vector (0/2,000 in 36 features). KDE split-rank results on matched finite-archive row IDs are in \cref{tab:v14landsatpaired}; KNN includes split rank here as a self-excluding baseline.}
+\label{tab:v15landsat}
+\begin{tabular}{lllrr}
+\toprule
+Features & KDE bw or KNN & Cutoff & False rejection (min--max) & Detection (min--max)\\
+\midrule
+4 & 0.1 & native & 97.46--99.64 & 100.00--100.00\\
+4 & 0.1 & leave self out & 2.90--7.61 & 94.31--96.25\\
+4 & 0.1 & heldout quantile & 1.81--4.71 & 94.31--94.57\\
+4 & 0.2 & native & 26.81--29.35 & 99.35--99.74\\
+4 & 0.2 & leave self out & 3.99--6.16 & 95.73--96.64\\
+4 & 0.2 & heldout quantile & 4.71--5.80 & 95.86--96.38\\
+4 & 0.4 & native & 5.43--7.61 & 97.93--98.32\\
+4 & 0.4 & leave self out & 4.71--5.80 & 97.54--97.93\\
+4 & 0.4 & heldout quantile & 4.71--5.80 & 97.15--97.93\\
+4 & 0.7 & native & 5.43--5.80 & 97.02--97.41\\
+4 & 0.7 & leave self out & 4.71--5.80 & 96.77--97.15\\
+4 & 0.7 & heldout quantile & 4.71--5.80 & 96.77--97.02\\
+4 & 1 & native & 5.43--6.52 & 95.47--96.12\\
+4 & 1 & leave self out & 5.43--5.80 & 95.34--96.12\\
+4 & 1 & heldout quantile & 5.43--5.80 & 95.86--95.86\\
+4 & 1.5 & native & 5.80--6.52 & 90.30--91.98\\
+4 & 1.5 & leave self out & 5.43--6.52 & 90.17--91.46\\
+4 & 1.5 & heldout quantile & 4.35--6.16 & 90.17--90.43\\
+4 & 2 & native & 5.80--6.16 & 81.24--83.31\\
+4 & 2 & leave self out & 5.80--6.16 & 80.72--83.18\\
+4 & 2 & heldout quantile & 3.99--6.16 & 80.08--81.76\\
+4 & KNN & native & 5.07--6.52 & 97.80--97.93\\
+4 & KNN & heldout quantile & 4.35--6.16 & 97.54--97.80\\
+4 & KNN & split rank & 3.62--5.43 & 97.15--97.54\\
+36 & 0.1 & native & 100.00--100.00 & 100.00--100.00\\
+36 & 0.1 & leave self out & 3.69--6.51 & 91.42--93.11\\
+36 & 0.1 & heldout quantile & 4.77--8.46 & 91.88--93.83\\
+36 & 0.2 & native & 100.00--100.00 & 100.00--100.00\\
+36 & 0.2 & leave self out & 2.60--4.12 & 80.38--83.04\\
+36 & 0.2 & heldout quantile & 5.64--7.59 & 82.46--85.32\\
+36 & 0.4 & native & 100.00--100.00 & 100.00--100.00\\
+36 & 0.4 & leave self out & 3.04--4.12 & 82.72--88.04\\
+36 & 0.4 & heldout quantile & 5.21--9.76 & 96.75--99.48\\
+36 & 0.7 & native & 95.23--96.10 & 100.00--100.00\\
+36 & 0.7 & leave self out & 4.56--6.51 & 98.57--98.70\\
+36 & 0.7 & heldout quantile & 6.94--9.98 & 99.09--99.42\\
+36 & 1 & native & 54.23--57.05 & 100.00--100.00\\
+36 & 1 & leave self out & 5.21--6.94 & 98.51--98.83\\
+36 & 1 & heldout quantile & 6.72--9.54 & 99.22--99.29\\
+36 & 1.5 & native & 9.98--11.93 & 99.48--99.61\\
+36 & 1.5 & leave self out & 3.90--5.21 & 97.92--98.12\\
+36 & 1.5 & heldout quantile & 5.21--9.54 & 98.05--99.35\\
+36 & 2 & native & 4.99--6.72 & 98.64--98.77\\
+36 & 2 & leave self out & 3.90--5.86 & 97.99--98.44\\
+36 & 2 & heldout quantile & 3.47--6.29 & 97.73--98.96\\
+36 & KNN & native & 3.90--5.86 & 97.86--97.99\\
+36 & KNN & heldout quantile & 3.25--8.03 & 97.01--98.83\\
+36 & KNN & split rank & 3.25--8.03 & 96.95--98.83\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,29 +1,29 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=59"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quakerank"
-version = "0.1.0"
-description = "Calibrated spatial consistency tests for earthquake forecasts"
+name = "finiterank"
+version = "0.2.0"
+description = "Calibrated finite-sample rank tests for simulation banks and conformal anomaly cutoffs"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
-dependencies = ["numpy==1.26.4", "scipy==1.15.1", "pandas==2.2.3", "matplotlib>=3.7"]
+dependencies = []
 
 [project.urls]
-Homepage = "https://xiaofengshi.github.io/quakerank/"
-Repository = "https://github.com/xiaofengShi/quakerank"
+Homepage = "https://xiaofengshi.github.io/finiterank/"
+Repository = "https://github.com/xiaofengShi/finiterank"
 
 [project.optional-dependencies]
-# Native arm and every pyCSEP-labelled result. Not needed for the repairs or the re-implementation.
-native = ["pycsep==0.6.3"]
-kde = ["scikit-learn>=1.3"]
-test = ["pytest>=8"]
+array = ["numpy>=1.26", "scipy>=1.13"]
+transfer = ["numpy>=1.26", "scipy>=1.13", "scikit-learn>=1.3", "pyod==2.0.5"]
+native = ["numpy>=1.26", "scipy>=1.13", "pycsep==0.6.3"]
+test = ["numpy>=1.26", "scipy>=1.13", "pytest>=8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "scripts"]
+pythonpath = ["src"]
 testpaths = ["tests"]

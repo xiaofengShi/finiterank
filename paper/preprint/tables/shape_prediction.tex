@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Shape estimates of the native S-test (\emph{estimates, not measurements}) beside what has been measured. The day-level analysis uses one ETAS density (the scored benchmark catalogs) and two independent SMASH bank densities per day (256 catalogs per bank on the fourteen saved days) and evaluates the finite-grid score marginals on the 7{,}682-cell grid. Entries are \% with [min, max] over densities. Native rates are among valid tests, invalid shares among applicable ones. Pseudo-observations are draws from the model itself. ETAS at 10{,}000: benchmark-scale run (\cref{tab:benchmark}), day-bootstrap interval. $^*$One day (1 January 2007), conditional on one realised bank pair, no independent interval (\cref{tab:banks}). Real days: the 13 applicable days of the fourteen-day run (\cref{tab:real}). Quartiles of the SMASH 10{,}000 estimate: 7.44--7.76. $^\dagger$Mean over days. $^\ddagger$Days 0--9 pooled into one density, to show that pooling shifts the estimate.}
+\label{tab:shape}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Estimate (not measured)} & \multicolumn{2}{c}{Measured, pseudo-obs.} & Measured, real \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+Model & Catalogs & Native & Invalid & Native & Invalid & Invalid \\
+\midrule
+ETAS & 10{,}000 & 5.52 {\footnotesize[4.61, 6.11]} & 0.13$^\dagger$ {\footnotesize[0.00, 0.34]} & 4.33 {\footnotesize[3.18, 5.71]} & 1.12 {\footnotesize(11/980)} & --- \\
+SMASH & 10{,}000 & 7.57 {\footnotesize[7.18, 7.95]} & 0.00 {\footnotesize[0.00, 0.00]} & see \cref{tab:smash10k} & (separate roster) & not run \\
+SMASH & 2{,}048 & not estimated & not estimated & 0.0$^*$ {\footnotesize(0/880)} & 11.7$^*$ {\footnotesize(117/997)} & --- \\
+SMASH & 512 & 22.7 {\footnotesize[18.2, 29.2]} & 0.63 {\footnotesize[0.05, 2.36]} & 0.0$^*$ {\footnotesize(0/524)} & 47.4$^*$ {\footnotesize(473/997)} & 53.8 {\footnotesize(7/13)} \\
+SMASH & 128 & 0.7 {\footnotesize[0.0, 27.8]} & 10.5 {\footnotesize[2.3, 23.8]} & 0.0$^*$ {\footnotesize(0/173)} & 82.6$^*$ {\footnotesize(824/997)} & 84.6 {\footnotesize(11/13)} \\
+\midrule
+SMASH, pooled$^\ddagger$ & 10{,}000 / 512 / 128 & 10.1 / 0.0 / 0.0 & 0.1 / 15.3 / 48.5 & & & \\
+\bottomrule
+\end{tabular}}
+\end{table}

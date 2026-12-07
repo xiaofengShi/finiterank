@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\caption{New Italy quadtree holdout. Rates are percentages of 896 nonempty tests per condition. Native uses both inclusive tails from pyCSEP. Nominal and matched integrate the two repaired tails. Three-valued outcomes are at common nominal cutoffs. The native abstain column counts undefined results. The Italian quadtree has 397 leaves on the extended support (395 on the original support, from 4{,}601 pre-2012 events), versus 2{,}134 extended-support leaves (2{,}129 original) in California (partition counts only, not area-normalized resolution). On the 90 nonempty real held-out days, common-nominal three-valued verdicts (pass/reject/abstain) are 82/0/8 for native, 81/1/8 for pooled symmetric, and 74/0/16 for exact-count. Individual tails and two-tail totals are rounded independently from unrounded rates.}
+\label{tab:v13italy}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Forecast & Rule & Nom. low & Nom. high & Fit low & Fit high & Reject & Pass & Abstain\\
+\midrule
+Unshifted & Native & 0.11 & 0.78 & -- & -- & 0.89 & 91.74 & 7.37\\
+Unshifted & Pooled & 2.71 & 2.90 & 3.83 & 3.70 & 1.34 & 90.07 & 8.59\\
+Unshifted & Exact-count & 2.44 & 2.38 & 2.19 & 2.68 & 0.22 & 84.38 & 15.40\\
+\(0.35^\circ\) & Native & 1.56 & 0.11 & -- & -- & 1.67 & 77.23 & 21.09\\
+\(0.35^\circ\) & Pooled & 8.35 & 0.76 & 11.72 & 1.02 & 1.90 & 84.38 & 13.73\\
+\(0.35^\circ\) & Exact-count & 10.24 & 0.67 & 9.34 & 0.77 & 1.67 & 70.42 & 27.90\\
+\bottomrule
+\end{tabular}
+\end{table}

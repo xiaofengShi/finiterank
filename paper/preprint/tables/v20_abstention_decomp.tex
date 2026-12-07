@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\caption{Three-way decomposition of nominal two-tail ($a=0.025$/tail, inclusive) three-valued abstention on the frozen Italy (896 tests/condition) and California (1{,}675 tests/condition) quadtree evaluation splits (512 catalogs/day). Empty strata ($m_n=0$) have zero matching references; underpowered strata ($1 \le m_n < 39$) cannot produce a certain rejection because $1/(m_n+1) > 0.025$; remaining abstentions come from rank intervals straddling $a$ when $m_n \ge 39$.}
+\label{tab:v18abstention}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Audit & Rule & Rej.\ (\%) & Abst.\ (\%) & Empty & Small ($<39$) & Straddle \\
+\midrule
+Italy quadtree, Null (896) & Pooled & 1.34 & 8.59 & 0.00 & 0.00 & 8.59 \\
+Italy quadtree, Null (896) & Exact-count & 0.22 & 15.40 & 0.45 & 2.46 & 12.50 \\
+Italy quadtree, $0.35^\circ$ shift (896) & Pooled & 1.90 & 13.73 & 0.00 & 0.00 & 13.73 \\
+Italy quadtree, $0.35^\circ$ shift (896) & Exact-count & 1.67 & 27.90 & 0.45 & 5.47 & 21.99 \\
+California quadtree, Null (1,675) & Pooled & 2.93 & 3.94 & 0.00 & 0.00 & 3.94 \\
+California quadtree, Null (1,675) & Exact-count & 1.79 & 13.07 & 0.72 & 4.12 & 8.24 \\
+California quadtree, $0.35^\circ$ shift (1,675) & Pooled & 23.22 & 12.48 & 0.00 & 0.00 & 12.48 \\
+California quadtree, $0.35^\circ$ shift (1,675) & Exact-count & 19.88 & 54.87 & 0.72 & 19.34 & 34.81 \\
+\bottomrule
+\end{tabular}
+\end{table}

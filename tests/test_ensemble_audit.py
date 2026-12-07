@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from wellworld.events.ensemble_audit import (
+from finiterank.ensemble_audit import (
     fixed_density_rank, fixed_exponential_audit, mark_ensemble_audit, spatial_ensemble_audit,
     vector_ensemble_audit,
 )

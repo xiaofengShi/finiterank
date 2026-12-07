@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\caption{PyOD 2.0.5 threshold audit using KDE ($h=0.10$) and self-excluding KNN ($k=10$). Shuttle contains 10,850 reference-state and 2,839 other-state test rows. Gaussian controls contain 4,000 points per class. Nominal reference false rejection is 5\%. Bootstrap intervals are conditional on the realized fit and calibration, cluster by feature vector, and are simultaneous over the two contrasts within each panel.}
+\label{tab:shuttle}
+\begin{tabular}{lrrrr}
+\toprule
+Panel / score & Native & Held-out quantile & Split rank & Native minus rank (pp)\\
+\multicolumn{1}{l}{\emph{Reference / alternate}} & \multicolumn{3}{c}{\emph{false rejection / other-state detection (\%)}} & 95\% family CI\\
+\midrule
+Shuttle KDE & 88.28 / 100.00 & 5.43 / 95.63 & 5.36 / 95.42 & +82.9 [82.04, 83.73]\\
+Shuttle KNN & 5.94 / 88.94 & 5.89 / 88.76 & 5.89 / 88.66 & +0.1 [0.01, 0.11]\\
+Gaussian KDE & 100.00 / 100.00 & 6.10 / 29.95 & 6.08 / 29.95 & +93.9 [93.09, 94.75]\\
+Gaussian KNN & 4.95 / 36.12 & 4.85 / 35.52 & 4.85 / 35.38 & +0.1 [0.00, 0.23]\\
+\bottomrule
+\end{tabular}
+\end{table}

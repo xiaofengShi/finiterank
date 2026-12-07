@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The 90 regular benchmark-scale real days (every 49th day, 10{,}000 ETAS catalogs; the seven added Ridgecrest days excluded). Passes under the benchmark\textquotesingle s two-sided daily rule $0.05\le p\le0.95$ and under one-sided three-valued verdicts at $\alpha=0.05$, and paired changes: days that pass under the comparison only / under the rule only, the number of changed days in the upper tail, and the number the randomisation $U$ decides. Passes lists the comparison count first and the rule count second, in the same order as Changes lists comparison-only / rule-only passes. The comparison is the native test on the native grid (rule and grid both change) or the native statistic on the rule\textquotesingle s own grid (only the rule changes). Days are dependent; the counts are descriptive.}
+\label{tab:benchdays}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Two-sided rule} & \multicolumn{2}{c}{Three-valued} \\
+\cmidrule(lr){3-7}\cmidrule(l){8-9}
+Rule & Compared with & Comparison & Rule & Changes & Upper tail & By $U$ & Passes & Changed \\
+\midrule
+$R_{\mathrm{cond}}$: count-matched, $0.5^\circ$ & native, native grid & 80 & 84 & 2 / 6 & 5 & 2 & 86 / 87 & 3 \\
+ & native, $0.5^\circ$ & 83 & 84 & 0 / 1 & 1 & 1 & 87 / 87 & 0 \\
+$R_{\mathrm{pool}}$: symmetric, quadtree & native, native grid & 80 & 80 & 2 / 2 & 2 & 1 & 86 / 84 & 2 \\
+ & native, quadtree & 77 & 80 & 0 / 3 & 1 & 0 & 82 / 84 & 3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

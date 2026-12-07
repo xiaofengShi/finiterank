@@ -3,142 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuakeRank: calibrated spatial tests for earthquake forecasts</title>
-<meta name="description" content="pyCSEP's catalog spatial test can reject a correct earthquake forecast 22% of the time at nominal 5%. QuakeRank explains why and provides two exactly valid repairs.">
-<meta property="og:title" content="A Correct Forecast Can Fail Its Own Test">
-<meta property="og:description" content="Why pyCSEP's catalog spatial test rejects correct forecasts, and two repairs that are exactly valid at every simulation budget.">
-<meta property="og:image" content="https://xiaofengshi.github.io/quakerank/media/poster.jpg">
+<title>FiniteRank: How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation</title>
+<meta name="description" content="Finite-bank spatial consistency tests can appear calibrated in aggregate while flipping 64 verdicts oppositely. FiniteRank provides a unifying proportional limit and exact finite-sample repairs.">
+<meta property="og:title" content="How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation">
+<meta property="og:description" content="Diagnosing reference reuse, event removal, ties, and transductive batch leakage across earthquake forecast banks and continuous anomaly detectors.">
+<meta property="og:image" content="https://xiaofengshi.github.io/finiterank/media/poster.jpg">
 <link rel="alternate" hreflang="zh" href="zh/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-10 6 18 4-12 2 4h6' fill='none' stroke='%23b23a26' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=http://www.w3.org/2000/svg viewBox=0 0 32 32%3E%3Cpath d=M2 17h7l3-10 6 18 4-12 2 4h6 fill=none stroke=%23b23a26 stroke-width=3/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <strong>QuakeRank</strong>
-    <nav>
+    <div><strong>FiniteRank</strong><span class="ver">v0.2.0</span></div>
+    <nav aria-label="Primary navigation">
       <a href="#why">Problem</a>
       <a href="#repair">Repair</a>
       <a href="#results">Results</a>
       <a href="#start">Quick start</a>
       <a href="#cite">Cite</a>
-      <a href="zh/" lang="zh">中文</a>
+      <a href="zh/" lang="zh-CN">中文</a>
     </nav>
   </header>
 
   <main>
     <div class="hero">
-      <h1>A Correct Forecast Can Fail Its Own Test</h1>
-      <p class="subtitle">Diagnosing and repairing finite-simulation spatial consistency tests for earthquake forecasts</p>
+      <h1>How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation</h1>
+      <p class="subtitle">Finite-bank spatial consistency tests, a unifying proportional limit, permutation-equivariant repairs, and fixed-level anomaly cutoff transfer.</p>
       <p class="authors">Xiaofeng Shi and Hua Zhou · Beijing Academy of Artificial Intelligence</p>
       <div class="actions">
-        <a class="btn primary" href="media/manuscript.pdf">Read the paper</a>
-        <a class="btn" href="https://github.com/xiaofengShi/quakerank">Code</a>
-        <a class="btn" href="https://doi.org/10.5281/zenodo.23943525">Evidence archive</a>
+        <a class="btn primary" href="media/manuscript.pdf">Read paper (PDF)</a>
+        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub code</a>
+        <a class="btn" href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">Reproducing guide</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.23943524">Zenodo DOI</a>
       </div>
     </div>
 
-    <figure class="video">
+    <figure class="video" id="video">
       <video controls preload="metadata" playsinline poster="media/poster.jpg">
-        <source src="media/correct_forecast_paper_video.mp4" type="video/mp4">
-        <a href="media/correct_forecast_paper_video.mp4">Download the video</a>
+        <source src="media/finiterank_summary.mp4" type="video/mp4">
+        <a href="media/finiterank_summary.mp4">Download the summary video (MP4)</a>
       </video>
-      <figcaption>The paper in three minutes. The narration is synthetic (Qwen3-TTS-Flash, Serena voice). Charts show values from the paper; the reuse, removal and tie panels are schematic.</figcaption>
+      <figcaption>The paper in 3.6 minutes (1080p; synthetic narration via Microsoft Edge Neural TTS, AvaMultilingualNeural). All metrics match the accompanying manuscript; conceptual mechanism panels are schematic. Also available: <a href="media/finiterank_summary_zh.mp4">中文 MP4</a> · <a href="media/finiterank_summary.srt">English SRT</a> · <a href="media/finiterank_summary_zh.srt">中文 SRT</a>.</figcaption>
     </figure>
+
+    <div class="kpi-grid" aria-label="Key findings">
+      <div class="kpi">
+        <b>22.2%</b>
+        <span>Native rejection of a correct uniform &lambda;=20 forecast at 10k catalogs (0.0%–68.8% across budgets)</span>
+      </div>
+      <div class="kpi">
+        <b>64 flips</b>
+        <span>Opposite two-tail flips on 10k CA ETAS masking near-identical aggregate passes (874 vs. 876; 30–64 across &tau; and Brier)</span>
+      </div>
+      <div class="kpi good">
+        <b>&minus;2.64 pp</b>
+        <span>Prespecified 196-day Italy quadtree holdout (95% CI [&minus;7.54, +2.76], ruling out +5.0 pp) while lifting active-day n<sub>o</sub>&ge;3 detection to 11.99% vs. 0.33%</span>
+      </div>
+      <div class="kpi">
+        <b>+49.44 pp</b>
+        <span>Landsat 36D PyOD KDE self-kernel collapse (30 splits, &plusmn;3.67 pp); single-point scoring restores transductive ECOD (0.00% &rarr; 4.78%)</span>
+      </div>
+    </div>
 
     <section id="why">
       <h2>The problem</h2>
-      <p>Generative earthquake forecasts are evaluated by simulating a finite set of catalogs and asking whether the observed catalog looks like one of them. pyCSEP, CSEP's reference implementation, does not control the false-rejection rate of its catalog spatial test in this setting, even when the forecast is the data-generating law.</p>
-      <div class="headline">
-        <b>22%</b>
-        <span>rejection of a correct, spatially uniform forecast at nominal 5%, with 10,000 simulated catalogs. Across budgets the rate runs from 0% to 69%.</span>
-      </div>
-      <p>Writing the statistic down exactly shows three mechanisms:</p>
+      <p>Finite-bank simulation and density tests can look calibrated in aggregate while failing mechanistically. Auditing pyCSEP's catalog spatial test (S-test) alongside continuous fixed-&alpha; anomaly cutoffs exposes three discrete mechanisms plus a continuous transductive counterpart:</p>
       <ol class="mechanisms">
-        <li><strong>Reuse.</strong> Simulated catalogs are scored against a density fitted on themselves.</li>
-        <li><strong>Removal.</strong> Observed events in unsampled cells are silently deleted.</li>
-        <li><strong>Ties.</strong> An inclusive tie rule decides most outcomes at daily rates.</li>
+        <li><strong>In-sample reuse.</strong> Simulated reference catalogs are scored against an empirical density fitted on themselves, inflating reference scores relative to an independent observation (Proposition 1 and deterministic KL/&chi;&sup2; shift bound).</li>
+        <li><strong>Event removal.</strong> Observed events landing in unsampled cells (F<sub>j</sub> = 0) are silently deleted, removing &minus;&infin; terms and biasing supported observed scores upward (Eq. 1).</li>
+        <li><strong>Unrandomized ties.</strong> At daily rates, sparse catalogs collapse onto the floor score log(1/M), so inclusive vs. strict tie rules suppress or saturate tail rejections (Proposition 2).</li>
+        <li><strong>Transductive batch leakage.</strong> In continuous fixed-&alpha; anomaly detection (PyOD 2.0.5), KDE suffers self-kernel reuse collapse, while transductive ECOD (<code>yzhao062/pyod#426</code>) concatenates training and mixed test batches into its empirical CDF cutoff.</li>
       </ol>
-      <p>An asymptotic law with these three terms and no fitted constant predicts every null rejection and invalid rate of the frozen experiment within 1.1 points, with ties counted in exact arithmetic.</p>
       <figure>
-        <img src="media/figures/budget_sweep.png" width="1400" height="480" loading="lazy" alt="Four panels of rejection rate against simulated catalogs. The pyCSEP S-test ranges far from the 5% line, while the independent reference stays on it.">
-        <figcaption>Rejection of a correct forecast as the simulation budget grows, for four generating laws on the California RELM grid. Blue is the independent reference; the dashed line is 5%.</figcaption>
+        <img src="media/figures/budget_sweep.png" width="1650" height="702" loading="lazy" alt="Four panels of valid-panel rejection rate and invalid share against simulated catalog budget on the California RELM grid. Native pyCSEP S-test ranges from 0% to 69% (22.2% at 10k uniform lambda=20) while calibrated reference stays on the 5% line.">
+        <figcaption>Valid-panel rejection rate (lines) and all-panel invalid share (bars) under four correct generating laws on the 7,682-cell California RELM grid across budgets 2K &isin; {128, 512, 2,048, 10,000}. Green band: nominal 5% (&plusmn;1.5 pp); dotted line: 10k EarthquakeNPP budget.</figcaption>
+      </figure>
+      <p>Under conditional independent placement and bounded concentration, <strong>Theorem 1</strong> proves a proportional limit sending grid cells J and simulation budget 2K &rarr; &infin; at fixed mean pooled count &mu;&#772; = 2K&lambda;/J that unifies reuse, removal, and ties with no fitted constant, matching all 32 exact-tie null metrics in the frozen same-panel experiment within 1.1 percentage points.</p>
+      <figure class="figure-compact">
+        <img src="media/figures/limit_parity.png" width="825" height="804" loading="lazy" alt="Scatter plot of proportional-limit Monte Carlo predictions against observed exact-tie null rejection and invalid rates across all 32 points of the same-panel benchmark, closely following the equality diagonal.">
+        <figcaption>Proportional-limit law (Theorem 1, circles) vs. the frozen same-panel experiment across all 32 exact-tie null metrics (matching within 1.1 pp with no fitted constant). Squares show the large-count approximation.</figcaption>
       </figure>
     </section>
 
     <section id="repair">
-      <h2>The repair</h2>
-      <p>Treat the observation like one more simulated catalog. Two constructions do this, and both are exactly valid under exchangeability at every simulation budget:</p>
+      <h2>Finite-sample repairs</h2>
+      <p>Treating the observation symmetrically alongside simulated references restores finite-sample calibration at every simulation budget without deleting observed events (Propositions 3–4):</p>
       <ul>
-        <li><strong>Independent split.</strong> Fit the reference density on one half of the catalogs and rank on the other half.</li>
-        <li><strong>Symmetric rank.</strong> Score every catalog, and the observation, leave-one-catalog-out.</li>
+        <li><strong>Permutation-equivariant O(nnz) LOO scoring.</strong> <code>loo_scores(catalogs, tau=1.0)</code> computes smoothed leave-one-catalog-out log scores (&tau; &gt; 0); <code>loo_brier_scores(catalogs)</code> computes hyperparameter-free bounded strictly proper LOO negative Brier scores in [&minus;1, 1] (&tau; = 0). By Proposition 5, pooled LOO Brier has a reverse zero-overlap size gradient (strictly decreasing in event count n<sub>d</sub>), so pair it with exact-count stratification when count misspecification is possible.</li>
+        <li><strong>Stratified randomized ranks.</strong> <code>stratified_rank</code> supports pooled (<code>m_min=None</code>), exact-count (<code>m_min=1</code>), Mondrian size-binned (<code>m_min=100</code>), and hybrid (<code>hybrid_exact_max=2, m_min=100</code>) strata.</li>
+        <li><strong>Exact-rational three-valued rules (pure Python stdlib).</strong> <code>classify_three_valued</code>, <code>classify_abstention_cause</code>, and <code>min_stratum_for_rejection</code> evaluate exact <code>fractions.Fraction</code> intervals without floating-point drift, returning <code>reject</code>, <code>pass</code>, or <code>abstain</code> and decomposing abstention into empty, underpowered, or straddling strata.</li>
+        <li><strong>Conformal anomaly cutoffs.</strong> <code>split_rank</code> calibrates inductive detectors in exact rational arithmetic and restores transductive ECOD when paired with single-point scoring on both calibration and test points.</li>
       </ul>
-      <p>Both smooth the density instead of deleting events, and both break ties at random.</p>
       <figure>
-        <img src="media/figures/same_panel.png" width="1400" height="459" loading="lazy" alt="Null rejection by test arm in each experimental cell. The split and symmetric repairs sit at 5% while the native arms vary widely.">
-        <figcaption>Same-panel null rejection by arm. Removing each mechanism in turn exposes its effect; the split and symmetric repairs sit at 5%.</figcaption>
+        <img src="media/figures/method_and_decision.png" width="1650" height="1152" loading="lazy" alt="Three-panel method diagram comparing asymmetric native S-test with symmetric leave-one-catalog-out scoring, three-valued rank interval geometry, and exact integer-ratio decision rules.">
+        <figcaption>(a) Asymmetric native S-test vs. permutation-equivariant symmetric LOO scoring (log and bounded Brier, O(nnz)). (b) Three-valued rank geometry. (c) Exact integer-ratio decision rules avoiding floating-point drift at boundary equality (Italy day 5019 at [0, 1/40]).</figcaption>
       </figure>
     </section>
 
     <section id="results">
       <h2>Main results</h2>
-      <p>Rejection rate at nominal 5%, among valid results unless noted.</p>
+      <p>Every figure and rate below matches the accompanying paper (<a href="media/manuscript.pdf">PDF</a>).</p>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>Setting</th><th>Native pyCSEP</th><th>Repairs</th></tr></thead>
+          <thead><tr><th>Benchmark / audit</th><th>Native / baseline</th><th>Repaired / stratified</th></tr></thead>
           <tbody>
-            <tr><td>Correct uniform forecast, 10,000 catalogs</td><td>22%</td><td class="good">calibrated</td></tr>
-            <tr><td>All 8 null cells of the 92,000-panel experiment (16 repair rates)</td><td>0.0–68.8%</td><td class="good">4.72–5.20%</td></tr>
-            <tr><td>ETAS pseudo-observations, California, 6,570 tests</td><td>1.2%, 8.7% undefined</td><td class="good">4.9% split, 5.1% symmetric</td></tr>
-            <tr><td>ETAS pseudo-observations, Italy, 5,794 tests</td><td>0.3%, 25.4% undefined</td><td class="good">4.8% split, 5.5% symmetric</td></tr>
+            <tr>
+              <td>Synthetic 92k-panel nulls<br>(8 cells, 2K &isin; {512, 10k}, 5% lower tail)</td>
+              <td>0.0%–68.8% valid rejection (22.2% at uniform &lambda;=20, 10k; up to 74.0% invalid)</td>
+              <td class="good">Split 4.75%–5.18%, Symmetric LOO 4.72%–5.20% (0% invalid; passes 16-cell Bonferroni gate)</td>
+            </tr>
+            <tr>
+              <td>Synthetic 2K=512 Brier &amp; count-shift<br>(2k panels/cell, Uniform &lambda;=2&rarr;4)</td>
+              <td>Pooled Brier: 100.0% null on zero-overlap n<sub>o</sub>&ge;5; 21.45% rand. / 17.85% 3-val. under pure count shift</td>
+              <td class="good">Exact-count LOO restores 5.25% rand. / 0.00% 3-val. under count shift (exact Brier &amp; log coincide at 14.60% / 1.30% on sparse hotspot shift)</td>
+            </tr>
+            <tr>
+              <td>10k CA ETAS EarthquakeNPP<br>(105 days, 980 nonempty tests)</td>
+              <td>5% lower: 42/969 (4.3%, 11 inv.); retaining unsupported events adds 84 rejects (all in 130-test removal subset). Two-tail: 874 passes</td>
+              <td class="good">LOO &tau;=1 gives 876 passes yet flips 64 verdicts oppositely (+31/&minus;29); 30–64 flips across &tau;&isin;{1,100,J} &amp; Brier (30 at &tau;=J). All 64/30/57 log/split flips on 98 regular dates (0/70 Ridgecrest). Real CA 0.5&deg;: 0/90 1-tail, 1/90 2-tail</td>
+            </tr>
+            <tr>
+              <td>Prespecified Italy holdouts<br>(196d quadtree, 896 tests; 168d 0.5&deg;, 1,724 tests)</td>
+              <td>196d quadtree pooled: 12.96% null at n<sub>o</sub>=1, 0.33% shift detection on active days (n<sub>o</sub>&ge;3)</td>
+              <td class="good">Exact&minus;Pooled &minus;2.64 pp [&minus;7.54, +2.76] matched (rules out +5.0 pp margin; +1.81 pp nominal), lifts n<sub>o</sub>&ge;3 shift to 11.99% with doubled 3-val. abstention (27.90% vs. 13.73%). 168d 1-tail: +3.13 pp [&minus;0.80, +9.84]</td>
+            </tr>
+            <tr>
+              <td>7-detector PyOD &amp; 30-split ECOD<br>(Landsat 36D &amp; Shuttle, nominal 5%)</td>
+              <td>KDE self-kernel collapse: +49.44 &plusmn; 3.67 pp Landsat (54.69% &rarr; 5.25%), 88.28% &rarr; 5.36% Shuttle. Mixed-batch ECOD: 0.00% / 1.55% native, 0.00% / 1.44% split-rank</td>
+              <td class="good">Single-point inductive ECOD restores 5.26% / 4.70% native &amp; 4.78% / 4.96% split-rank and lifts detection from 11.82% / 28.32% to 51.60% / 62.52%</td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p>Against displaced forecasts, a post hoc comparison at matched size (native threshold tuned to 5% on the correct model; California, 512 catalogs) shows that most of the repairs' edge comes from random tie-breaking: shifted 0.5 degrees, the native test rejects 25.9%, the symmetric repair 34.6%, and the symmetric repair without the random draw 26.9%. Against over-concentrated forecasts the repairs still reject two to three times as often (89.5% and 89.3% against 31.6%). Italy is similar. The preprint's 1.4 to 2.6 times ratio, which counted undefined native results as passes, is withdrawn.</p>
+      <p>On the external five-year California inlabru archive of Bayliss et al. (2022) (18 model-window cells, 5% lower tail), pooled LOO changes 1/18 verdicts (<code>SRMSNK</code> 2011–2016: reject &rarr; pass); exact-count yields 12 passes, 3 rejections, and 3 abstentions.</p>
       <figure>
-        <img src="media/figures/real_forecast_evidence.png" width="2100" height="1230" loading="lazy" alt="Three panels showing calibration on ETAS banks and rejection rates against known-wrong forecasts for the native test and the repairs.">
-        <figcaption>Calibration and power on the ETAS banks, with 95% day-bootstrap intervals in the calibration panel.</figcaption>
+        <img src="media/figures/benchmark_cancellation.png" width="1650" height="930" loading="lazy" alt="Two-panel figure: panel a decomposes 10k California ETAS 5% lower-tail rejections by native removal subset across Native, Reuse, LOO log at tau=1, 100, J, LOO Brier, and Split; panel b shows seven-detector PyOD false rejection on 30 Landsat 36D splits and Shuttle including ECOD mixed-batch collapse and single-point restoration.">
+        <figcaption>(a) 5% lower-tail rejections on 980 10k CA ETAS pseudo-observations split by native removal (850 light / 130 hatched): all 84 added reuse rejections fall in the removal subset, while &tau;=J and LOO Brier (&tau;=0) relieve the &tau;=1 cliff. (b) Seven-detector PyOD audit across all 30 Landsat 36D splits and Shuttle showing KDE self-kernel collapse and ECOD mixed-batch collapse vs. single-point restoration.</figcaption>
       </figure>
-      <h3>What this does not show</h3>
-      <p>The guarantee holds only when the forecast is correct. Part of the power comes from random tie-breaking, so report the conservative rank (b+e+1)/(m+1) alongside the randomized one. At daily rates even a calibrated test rarely detects a large shift. The claims concern the evaluation procedure, not any forecasting model.</p>
+      <figure>
+        <img src="media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="Three-panel figure showing calibration on California and Italy ETAS banks and rejection rates against known-wrong shifted and over-sharp forecasts.">
+        <figcaption>Calibration and power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs/day, with 95% day-bootstrap intervals in the calibration panel.</figcaption>
+      </figure>
+      <h3>Scope and caveats</h3>
+      <p>Calibration guarantees require exchangeability under a correct forecast. Pooled LOO Brier avoids the &tau;=1 log-cliff but requires count fidelity or exact-count stratification under sparsity; exact-count LOO enforces per-count calibration at the cost of higher three-valued abstention on sparse days. All findings evaluate statistical test procedures rather than endorsing or ranking any forecasting model.</p>
     </section>
 
     <section id="start">
       <h2>Quick start</h2>
-      <p>Python 3.10 or newer. Run both repairs on catalogs gridded as count matrices, one row per catalog.</p>
-      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>git clone https://github.com/xiaofengShi/quakerank.git
-cd quakerank
-pip install -e ".[test]"
-python -m pytest</code></pre></div>
+      <p>Python 3.10 or newer. Exact-rational decision rules in <code>finiterank.spatial_rank</code> depend solely on the Python standard library; numerical scoring lazily imports NumPy and accepts dense arrays or SciPy sparse matrices.</p>
+      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>git clone https://github.com/xiaofengShi/finiterank.git
+cd finiterank
+pip install -e .                  # zero-dependency pure-stdlib core
+pip install -e ".[test]"          # NumPy, SciPy &amp; pytest
+python -m pytest -q</code></pre></div>
       <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>import numpy as np
-from quakerank import spatial_ensemble_audit
+import finiterank as fr  # re-exports pure-stdlib finiterank.spatial_rank primitives
 
-rng = np.random.default_rng(0)
-cells, rate = 7682, 20 / 7682
-a = rng.poisson(rate, size=(256, cells))    # simulated catalogs, first half
-b = rng.poisson(rate, size=(256, cells))    # simulated catalogs, second half
-observed = rng.poisson(rate, size=(1, cells))
+# Stack simulated reference catalogs (rows 0..2K-1) and observed catalog (last row)
+catalogs = np.array([[2, 0, 1], [0, 1, 0], [1, 1, 0], [0, 0, 2]], dtype=int)
 
-result = spatial_ensemble_audit(a, b, observed, uniforms=rng.random(4))
-print(result['symmetric']['p'], result['independent']['p'])</code></pre></div>
-      <p>Reject when <code>p</code> is below your level. <code>p</code> is <code>None</code> when the test does not apply, and <code>reason</code> says why.</p>
-      <p>To reproduce the paper, the <a href="https://github.com/xiaofengShi/quakerank/blob/main/docs/reproducing.md">reproduction guide</a> maps every table and figure to its scripts and config. The <a href="https://doi.org/10.5281/zenodo.23943525">evidence archive</a> holds the result files, and every quantitative claim names its evidence by SHA-256.</p>
+# 1) Permutation-equivariant LOO scores: smoothed log (tau=1) or bounded Brier (tau=0)
+log_scores, sizes = fr.loo_scores(catalogs, tau=1.0)
+brier_scores, _ = fr.loo_brier_scores(catalogs)
+
+# 2) Stratified randomized rank (m_min=None pooled, m_min=1 exact-count, hybrid_exact_max=2 &amp; m_min=100 hybrid)
+rank = fr.stratified_rank(log_scores, sizes, uniform=0.37, m_min=1)
+
+# 3) Exact-rational three-valued verdict &amp; abstention attribution (stdlib Fractions)
+verdict = fr.classify_three_valued(rank, cutoff=0.025, two_sided=True, inclusive=True)
+cause = fr.classify_abstention_cause(rank, cutoff=0.025, two_sided=True, inclusive=True)
+# -&gt; verdict='abstain', cause='underpowered_stratum' (min_stratum_for_rejection == 39)
+
+# 4) Conformal anomaly-cutoff calibration (use single-point scoring for transductive ECOD)
+cal_out = fr.split_rank(cal_scores=[0.1, 0.4, 0.9], test_scores=[1.2, 0.2], alpha=0.05)</code></pre></div>
+      <p>For runnable local demos and full offline replay instructions, see the <a href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">reproduction guide</a>. The Zenodo concept DOI covering all releases is <a href="https://doi.org/10.5281/zenodo.23943524">10.5281/zenodo.23943524</a>.</p>
     </section>
 
     <section id="cite">
       <h2>Cite</h2>
-      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>@misc{shi2026correct,
-  title={A Correct Forecast Can Fail Its Own Test: Diagnosing and Repairing
-         Finite-Simulation Spatial Consistency Tests for Earthquake Forecasts},
+      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>@misc{shi2026reuse,
+  title={How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation},
   author={Shi, Xiaofeng and Zhou, Hua},
   year={2026},
-  note={Preprint; code, protocols and evidence manifest in this repository}
+  note={Preprint; FiniteRank v0.2.0 code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
 }</code></pre></div>
     </section>
   </main>
 
   <footer>
-    Code: MIT. Manuscript, tables and figures: CC BY 4.0. Third-party data credits are in the repository's NOTICE file.
+    Code: MIT. Manuscript, protocols, tables, and figures: CC BY 4.0. Third-party attributions (INGV ISIDe, USGS ComCat, UCI Statlog Landsat &amp; Shuttle, EarthquakeNPP, ETAS, pyCSEP, PyOD, Bayliss et al. 2022) and the explicit SMASH non-redistribution notice are in the repository's <a href="https://github.com/xiaofengShi/finiterank/blob/main/NOTICE">NOTICE</a> file.
   </footer>
 </div>
 <script src="assets/copy.js"></script>

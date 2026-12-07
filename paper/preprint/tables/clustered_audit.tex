@@ -1,0 +1,65 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Frozen 280-day clustered California ETAS audit. Calibration uses 940 nonempty tests from 100 days, and evaluation uses 1{,}675 nonempty tests per condition from 180 held-out days. Count tilts alter the forecast count law; shifts move locations while preserving counts. The nominal panel gives reject/abstain (\%) with inclusive endpoints. The matched panel gives randomized rejection mass (\%) at thresholds fitted to 5\% total on calibration days, with equal per-tail targets for two tails. Rates use all nonempty tests. Differences are exact minus pooled (pp). Evaluation-only and joint calibration and evaluation 95\% intervals use 3{,}000 day-clustered draws. Joint intervals refit the cutoffs in each draw.}
+\label{tab:clustered}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Nominal three-valued deployment}} \\
+Condition & Native & Pooled & Exact & $\Delta$ reject & $\Delta$ abstain \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{$0.5^\circ$ blocks, one-sided 5\%}} \\
+Correct model & 5.4/0.9 & 5.3/0.1 & 3.3/4.8 & \(-2.0\;[-2.8,-1.2]\) & \(+4.8\;[+3.8,+5.8]\) \\
+Count up & 7.7/0.8 & 6.3/0.1 & 4.0/3.3 & \(-2.3\;[-3.2,-1.3]\) & \(+3.2\;[+2.3,+4.2]\) \\
+Count down & 2.9/1.9 & 3.6/0.5 & 2.5/13.0 & \(-1.1\;[-2.0,-0.3]\) & \(+12.5\;[+10.8,+14.3]\) \\
+$0.35^\circ$ shift & 36.4/6.3 & 39.9/1.3 & 29.3/16.8 & \(-10.6\;[-12.7,-8.6]\) & \(+15.5\;[+13.5,+17.4]\) \\
+$0.50^\circ$ shift & 49.6/9.4 & 58.3/1.0 & 43.3/20.5 & \(-15.0\;[-17.3,-12.8]\) & \(+19.5\;[+17.5,+21.4]\) \\
+\multicolumn{6}{@{}l}{\emph{Quadtree, one-sided 5\%}} \\
+Correct model & 2.5/6.4 & 2.7/2.7 & 1.9/9.6 & \(-0.8\;[-1.9,+0.2]\) & \(+6.9\;[+5.6,+8.1]\) \\
+Count up & 6.9/5.1 & 7.2/0.3 & 2.1/7.6 & \(-5.1\;[-6.2,-4.0]\) & \(+7.3\;[+6.0,+8.7]\) \\
+Count down & 0.3/10.3 & 0.5/5.6 & 0.7/20.5 & \(+0.1\;[-0.4,+0.6]\) & \(+14.9\;[+13.1,+16.8]\) \\
+$0.35^\circ$ shift & 26.3/46.8 & 53.8/7.9 & 46.1/34.2 & \(-7.7\;[-11.4,-3.8]\) & \(+26.3\;[+23.9,+28.8]\) \\
+$0.50^\circ$ shift & 27.5/52.4 & 66.5/5.2 & 52.8/34.6 & \(-13.7\;[-17.2,-10.1]\) & \(+29.4\;[+26.9,+31.9]\) \\
+\multicolumn{6}{@{}l}{\emph{$0.5^\circ$ blocks, two-sided 2.5\%/tail}} \\
+Correct model & 4.5/0.9 & 5.0/1.4 & 2.0/9.7 & \(-2.9\;[-3.9,-1.9]\) & \(+8.3\;[+6.8,+9.8]\) \\
+Count up & 8.0/0.8 & 7.3/0.7 & 2.5/8.5 & \(-4.8\;[-6.0,-3.8]\) & \(+7.8\;[+6.4,+9.2]\) \\
+Count down & 1.3/1.9 & 1.0/2.7 & 1.4/20.4 & \(+0.5\;[-0.2,+1.2]\) & \(+17.6\;[+15.7,+19.5]\) \\
+$0.35^\circ$ shift & 24.3/6.3 & 25.1/1.5 & 12.5/23.2 & \(-12.5\;[-15.3,-10.0]\) & \(+21.7\;[+19.4,+24.2]\) \\
+$0.50^\circ$ shift & 34.1/9.4 & 40.1/2.7 & 21.1/30.2 & \(-19.0\;[-22.6,-15.9]\) & \(+27.5\;[+24.7,+30.6]\) \\
+\multicolumn{6}{@{}l}{\emph{Quadtree, two-sided 2.5\%/tail}} \\
+Correct model & 4.6/6.4 & 2.9/3.9 & 1.8/13.1 & \(-1.1\;[-2.0,-0.4]\) & \(+9.1\;[+7.8,+10.6]\) \\
+Count up & 9.7/5.1 & 7.5/1.6 & 1.9/10.7 & \(-5.6\;[-6.9,-4.3]\) & \(+9.1\;[+7.7,+10.6]\) \\
+Count down & 1.4/10.3 & 0.8/6.3 & 1.1/27.0 & \(+0.4\;[-0.2,+1.0]\) & \(+20.7\;[+18.6,+22.7]\) \\
+$0.35^\circ$ shift & 16.3/46.8 & 23.2/12.5 & 19.9/54.9 & \(-3.3\;[-7.7,+0.8]\) & \(+42.4\;[+39.2,+45.6]\) \\
+$0.50^\circ$ shift & 17.1/52.4 & 33.2/12.1 & 25.6/55.4 & \(-7.6\;[-12.7,-2.5]\) & \(+43.3\;[+40.3,+46.4]\) \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Independent-calibration matched 5\% randomized power}} \\
+Condition & Native & Pooled & Exact & $\Delta$ reject (eval) & Joint CI \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{$0.5^\circ$ blocks, one-sided 5\%}} \\
+Correct model & 3.7 & 4.4 & 4.1 & \(-0.4\;[-1.1,+0.4]\) & \([-1.9,+0.7]\) \\
+Count up & 5.7 & 5.1 & 4.7 & \(-0.4\;[-1.4,+0.5]\) & \([-2.3,+0.8]\) \\
+Count down & 1.7 & 3.1 & 4.0 & \(+0.9\;[+0.1,+1.7]\) & \([-0.7,+2.3]\) \\
+$0.35^\circ$ shift & 30.5 & 35.2 & 33.6 & \(-1.7\;[-3.5,+0.1]\) & \([-9.5,+2.9]\) \\
+$0.50^\circ$ shift & 42.7 & 53.1 & 47.6 & \(-5.6\;[-7.5,-3.7]\) & \([-14.1,-0.1]\) \\
+\multicolumn{6}{@{}l}{\emph{Quadtree, one-sided 5\%}} \\
+Correct model & 5.4 & 3.0 & 3.5 & \(+0.4\;[-0.7,+1.5]\) & \([-2.1,+2.9]\) \\
+Count up & 10.2 & 5.6 & 3.6 & \(-2.0\;[-3.0,-1.0]\) & \([-4.5,+0.1]\) \\
+Count down & 0.6 & 1.6 & 3.1 & \(+1.6\;[+0.7,+2.4]\) & \([0.0,+3.3]\) \\
+$0.35^\circ$ shift & 34.6 & 42.0 & 58.3 & \(+16.2\;[+12.3,+20.3]\) & \([-6.4,+29.9]\) \\
+$0.50^\circ$ shift & 34.0 & 53.0 & 65.4 & \(+12.4\;[+8.4,+16.6]\) & \([-10.2,+27.7]\) \\
+\multicolumn{6}{@{}l}{\emph{$0.5^\circ$ blocks, two-sided 2.5\%/tail}} \\
+Correct model & 4.5 & 5.6 & 4.6 & \(-1.0\;[-2.0,0.0]\) & \([-3.3,+1.1]\) \\
+Count up & 7.7 & 7.5 & 4.4 & \(-3.2\;[-4.3,-2.0]\) & \([-5.3,-0.7]\) \\
+Count down & 1.3 & 2.3 & 4.2 & \(+1.9\;[+0.9,+3.0]\) & \([+0.1,+3.5]\) \\
+$0.35^\circ$ shift & 18.9 & 25.4 & 22.0 & \(-3.4\;[-5.5,-1.4]\) & \([-10.7,+5.3]\) \\
+$0.50^\circ$ shift & 27.3 & 40.8 & 33.4 & \(-7.4\;[-10.1,-4.9]\) & \([-17.4,+4.9]\) \\
+\multicolumn{6}{@{}l}{\emph{Quadtree, two-sided 2.5\%/tail}} \\
+Correct model & 6.4 & 3.5 & 4.1 & \(+0.6\;[-0.4,+1.5]\) & \([-1.1,+2.4]\) \\
+Count up & 13.5 & 7.5 & 3.8 & \(-3.7\;[-5.0,-2.5]\) & \([-5.7,-1.0]\) \\
+Count down & 1.1 & 1.5 & 3.9 & \(+2.4\;[+1.4,+3.5]\) & \([+0.9,+4.4]\) \\
+$0.35^\circ$ shift & 30.6 & 19.3 & 38.9 & \(+19.6\;[+16.0,+23.4]\) & \([+8.9,+28.7]\) \\
+$0.50^\circ$ shift & 30.6 & 24.2 & 46.0 & \(+21.8\;[+17.5,+26.0]\) & \([+7.3,+32.3]\) \\
+\bottomrule
+\end{tabular}
+\end{table}

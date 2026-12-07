@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\caption{Benchmark-scale 10k CA ETAS decomposition and scoring sensitivity across all 980 nonempty pseudo-observations (850 no-removal / 130 removal; exact frozen tie draws). Left columns report 5\% lower-tail rejections; right columns report EarthquakeNPP two-tail ($0.05\le p\le 0.95$) passes, binary flips vs.\ Native, and net pass change by subset. Raising $\tau$ or using bounded LOO Brier ($\tau=0$) relieves the $\tau=1$ log-cliff (reducing flips to 30 at $\tau=J$); full $6\times 6$ pairwise flips and the 98 regular vs.\ 7 Ridgecrest date split appear in \cref{tab:v18twotail}.}
+\label{tab:v19benchmark}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{5\% lower tail} & \multicolumn{3}{c}{10\% two-tail ($0.05 \le p \le 0.95$)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Rule / score (980 tests) & No-rem / rem & All (\%) & Pass & Flips & Net (no-rem / rem) \\
+\midrule
+Native S-test (pyCSEP 0.6.3) & 35 / 7 (+11 inv.) & 42/969 (4.3\%) & 874 & -- & 0 / 0 \\
+Symmetric LOO log ($\tau=1$) & 5 / 52 & 57/980 (5.8\%) & 876 & 64 & +31 / -29 \\
+Symmetric LOO log ($\tau=100$) & 12 / 44 & 56/980 (5.7\%) & 877 & 51 & +24 / -21 \\
+Symmetric LOO log ($\tau=J=7{,}682$) & 19 / 26 & 45/980 (4.6\%) & 888 & 30 & +17 / -3 \\
+Symmetric LOO Brier ($\tau=0$) & 30 / 23 & 53/980 (5.4\%) & 881 & 51 & +7 / +0 \\
+Independent split ($\tau=1$) & 20 / 30 & 50/980 (5.1\%) & 881 & 57 & +14 / -7 \\
+\bottomrule
+\end{tabular}
+\end{table}

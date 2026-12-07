@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\caption{Benchmark-scale 10k California ETAS two-tail ($0.05 \le p \le 0.95$) flip attribution on all 980 nonempty pseudo-observations (105 days; exact frozen tie draws). \textbf{Panel A}: Native vs.\ Symmetric LOO log ($\tau=1$) shows near-identical aggregate passes (874 vs.\ 876) masking 64 opposite-direction flips; however, raising $\tau$ to $J$ cuts flips to 30 (+17 / -3), showing that the $\tau=1$ log-cliff drives most of the non-removal shift alongside reuse removal. \textbf{Panel B}: pairwise two-tail binary flips across all six rules (entries give total flips, with within-subset opposing cancellations in parentheses); calibrated repair pairs flip 15--79 items, and LOO Brier's 51 flips vs.\ Native contain 44 within-subset cancellations. \textbf{Panel C}: splitting the 105 dates into 98 regular 49-day-spaced dates (910 tests) vs.\ 7 consecutive Ridgecrest aftershock dates (70 tests) confirms all log-score and split flips occur on the 98 regular dates (0/70 on Ridgecrest).}
+\label{tab:v18twotail}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Native vs.\ Symmetric LOO log ($\tau=1$) pass/non-pass transitions}} \\
+Subset & $n$ & Nat.\ pass & Sym.\ pass & Pass$\to$Rej & Non-pass$\to$Pass & Low$\to$Pass & Pass$\to$Low \\
+\midrule
+No event removed & 850 & 767 & 798 & 0 & 31 & 30 & 0 \\
+Event removed & 130 & 107 & 78 & 31 & 2 & 0 & 31 \\
+\addlinespace[2pt]
+All nonempty & 980 & 874 & 876 & 31 & 33 & 30 & 31 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Pairwise two-tail flip matrix: total flips (within-subset cancellations)}} \\
+Rule (980 tests) & & Native & LOO $\tau{=}1$ & LOO $\tau{=}100$ & LOO $\tau{=}J$ & Brier $\tau{=}0$ & Indep.\ split \\
+\midrule
+Native S-test & & -- & 64 (4) & 51 (6) & 30 (10) & 51 (44) & 57 (36) \\
+LOO log ($\tau{=}1$) & & 64 (4) & -- & 15 (0) & 40 (0) & 79 (26) & 47 (8) \\
+LOO log ($\tau{=}100$) & & 51 (6) & 15 (0) & -- & 25 (0) & 66 (28) & 40 (16) \\
+LOO log ($\tau{=}J$) & & 30 (10) & 40 (0) & 25 (0) & -- & 41 (28) & 35 (28) \\
+LOO Brier ($\tau{=}0$) & & 51 (44) & 79 (26) & 66 (28) & 41 (28) & -- & 74 (60) \\
+Indep.\ split ($\tau{=}1$) & & 57 (36) & 47 (8) & 40 (16) & 35 (28) & 74 (60) & -- \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel C: Date-regime split (98 regular 49-day dates, $n=910$ vs.\ 7 Ridgecrest days, $n=70$)}} \\
+Rule & & \multicolumn{3}{c}{98 regular dates (786 no-rem / 124 rem)} & \multicolumn{3}{c}{7 Ridgecrest dates (64 no-rem / 6 rem)} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+ & & Low 5\% & 2-tail pass & Flips (nr/rm) & Low 5\% & 2-tail pass & Flips (nr/rm) \\
+\midrule
+Native S-test & & 32+7=39 & 810 & -- & 3+0=3 & 64 & -- \\
+LOO log ($\tau{=}1$) & & 2+52=54 & 812 & 64 (+31/-29) & 3+0=3 & 64 & 0 (+0/+0) \\
+LOO log ($\tau{=}J$) & & 16+26=42 & 824 & 30 (+17/-3) & 3+0=3 & 64 & 0 (+0/+0) \\
+LOO Brier ($\tau{=}0$) & & 26+23=49 & 816 & 44 (+6/+0) & 4+0=4 & 65 & 7 (+1/+0) \\
+Indep.\ split ($\tau{=}1$) & & 17+30=47 & 817 & 57 (+14/-7) & 3+0=3 & 64 & 0 (+0/+0) \\
+\bottomrule
+\end{tabular}
+\end{table}

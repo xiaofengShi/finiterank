@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption{Paired 10,000-catalog audit on 9 completed days (90,090 catalogs/model; day 2793 excluded by timeout, \cref{tab:smashdays}). A: nominal 5\% lower-tail rejection per usable test (83 ETAS / 90 SMASH nonempty; 81/90 usable on RELM; all-arm intervals in \cref{tab:v15smash}). B: EarthquakeNPP daily passes, $0.05\le p\le0.95$ (full interval passes; descriptive ComCat days).}
+\label{tab:smash10k}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Arm & Native RELM & $0.5^\circ$ blocks & Quadtree \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{A. Correct-model pseudo-observations: rejection (\%, ETAS / SMASH)}} \\
+Native S-test & 3.7 / 4.4 & 7.2 / 4.4 & 3.6 / 10.0 \\
+Reuse control & 14.5 / 11.1 & 7.2 / 4.4 & 6.0 / 12.2 \\
+Independent split & 12.0 / 2.2 & 7.2 / 5.6 & 4.8 / 6.7 \\
+Symmetric pooled & 8.4 / 4.4 & 6.0 / 3.3 & 2.4 / 7.8 \\
+Exact-count & 7.2 / 5.6 & 4.8 / 7.8 & 2.4 / 10.0 \\
+Native invalid & 2/83 vs. 0/90 & 0/83 vs. 0/90 & 0/83 vs. 0/90 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{B. Real-day passes: ETAS vs. SMASH (SMASH minus ETAS, pp)}} \\
+Native S-test & 8/9 vs. 6/9 (\(-22.2\)) & 9/9 vs. 8/9 (\(-11.1\)) & 8/9 vs. 4/9 (\(-44.4\)) \\
+Reuse control & 7/9 vs. 6/9 (\(-11.1\)) & 9/9 vs. 8/9 (\(-11.1\)) & 9/9 vs. 4/9 (\(-55.6\)) \\
+Independent split & 9/9 vs. 7/9 (\(-22.2\)) & 9/9 vs. 7/9 (\(-22.2\)) & 9/9 vs. 5/9 (\(-44.4\)) \\
+Symmetric pooled & 8/9 vs. 8/9 (\(0.0\)) & 9/9 vs. 8/9 (\(-11.1\)) & 9/9 vs. 4/9 (\(-55.6\)) \\
+Exact-count & 9/9 vs. 9/9 (\(0.0\)) & 9/9 vs. 8/9 (\(-11.1\)) & 9/9 vs. 5/9 (\(-44.4\)) \\
+\bottomrule
+\end{tabular}
+\end{table}

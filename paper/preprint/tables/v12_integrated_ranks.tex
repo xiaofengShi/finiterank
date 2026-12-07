@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{Post hoc integration over the randomized rank. Both tails match 2.5\% expected rejection in calibration. Pooled and Exact give expected rejection (\%) on 1,675 nonempty shifted tests per row. The intervals separately resample calibration and evaluation days and refit cutoffs. Family intervals apply a Bonferroni correction across these four shifts and grids.}
+\label{tab:integratedranks}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Grid & Shift & Pooled & Exact & $\Delta$ pp & 95\% interval & 95\% family interval\\
+\midrule
+$0.5^\circ$ blocks & \(0.35^\circ\) & 25.4 & 19.2 & -6.2 & [-11.3, 2.8] & [-12.3, 4.1]\\
+$0.5^\circ$ blocks & \(0.50^\circ\) & 40.7 & 30.3 & -10.4 & [-17.4, 1.6] & [-19.5, 3.6]\\
+Quadtree & \(0.35^\circ\) & 23.3 & 39.6 & +16.3 & [6.8, 24.8] & [2.5, 27.5]\\
+Quadtree & \(0.50^\circ\) & 30.3 & 46.1 & +15.8 & [3.5, 25.4] & [-1.0, 28.0]\\
+\bottomrule
+\end{tabular}
+\end{table}
