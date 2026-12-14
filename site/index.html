@@ -17,6 +17,7 @@
   <header class="top">
     <div><strong>FiniteRank</strong><span class="ver">v0.3.0</span></div>
     <nav aria-label="Primary navigation">
+      <a href="#video">Video</a>
       <a href="#why">Problem</a>
       <a href="#repair">Repair</a>
       <a href="#results">Results</a>
@@ -32,12 +33,24 @@
       <p class="subtitle">One rank-symmetry criterion isolating fitting reuse, support filtering, query-batch coupling, and input standardization across earthquake forecasting, PyOD 3.6.9, and multi-architecture neural SBI.</p>
       <p class="authors">Xiaofeng Shi, Qian Kou, and Hua Zhou · Beijing Academy of Artificial Intelligence (BAAI)</p>
       <div class="actions">
-        <a class="btn primary" href="media/manuscript.pdf">Read paper (PDF, 57 pp.)</a>
-        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub code (v0.3.0)</a>
+        <a class="btn primary" href="media/manuscript.pdf">Read paper (PDF)</a>
+        <a class="btn" href="#video">Watch video (6.1 min)</a>
+        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub (v0.3.0)</a>
         <a class="btn" href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">Reproducing guide</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.23943524">Zenodo DOI</a>
       </div>
     </div>
+
+    <section class="video-lead" id="video" aria-label="Video walkthrough">
+      <p class="eyebrow">Start here · 6.1-minute full-paper video walkthrough</p>
+      <figure class="video">
+        <video controls preload="metadata" playsinline poster="media/poster.jpg">
+          <source src="media/finiterank_summary.mp4" type="video/mp4">
+          <a href="media/finiterank_summary.mp4">Download the v0.3.0 summary video (MP4)</a>
+        </video>
+        <figcaption>The full V33 paper in 6.1 minutes (1080p 30 fps, 14 animated scenes; narrated via <code>qwen-audio-3.0-tts-plus</code>, voice <code>longanzhi</code>). Every metric matches the accompanying <a href="media/manuscript.pdf">signed preprint PDF</a>. Also available: <a href="media/finiterank_summary_zh.mp4">中文 MP4</a> · <a href="media/finiterank_summary.srt">English SRT</a> · <a href="media/finiterank_summary_zh.srt">中文 SRT</a>.</figcaption>
+      </figure>
+    </section>
 
     <div class="kpi-grid" aria-label="Key findings">
       <div class="kpi">
@@ -88,7 +101,7 @@
         <li><strong>Pointwise conformal anomaly cutoffs.</strong> <code>ecod_single_point_scores</code> and <code>copod_single_point_scores</code> paired with <code>split_rank</code> achieve 0/4,450 normal and 0/4,350 anomaly flips across all six PyOD 3.6.9 query-batch contexts.</li>
       </ul>
       <figure>
-        <img src="media/figures/method_and_decision.png" width="1650" height="1080" loading="lazy" alt="Three-panel method diagram showing permutation-equivariant LOO scoring, three-valued rank interval geometry, and exact integer-ratio decision rules.">
+        <img src="media/figures/method_and_decision.png" width="1651" height="1276" loading="lazy" alt="Three-panel method diagram showing permutation-equivariant LOO scoring, three-valued rank interval geometry, and exact integer-ratio decision rules.">
         <figcaption>(a) Asymmetric native S-test vs. permutation-equivariant symmetric LOO scoring and contiguous feasibility strata (Proposition 6). (b) Three-valued rank geometry. (c) Exact integer-ratio decision rules avoiding floating-point drift at boundary equality.</figcaption>
       </figure>
       <figure>
@@ -148,14 +161,6 @@
       <figure>
         <img src="media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="Calibration and power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs per day.">
         <figcaption>Calibration and known-wrong misspecification power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs/day, with 95% day-bootstrap intervals.</figcaption>
-      </figure>
-      <h3>Video summary (v0.3.0 / V33 walkthrough)</h3>
-      <figure class="video" id="video">
-        <video controls preload="metadata" playsinline poster="media/poster.jpg">
-          <source src="media/finiterank_summary.mp4" type="video/mp4">
-          <a href="media/finiterank_summary.mp4">Download the v0.3.0 summary video (MP4)</a>
-        </video>
-        <figcaption>The full V33 paper in 6.1 minutes (1080p 30 fps, 14 animated scenes; narrated via <code>qwen-audio-3.0-tts-plus</code>, voice <code>longanzhi</code>). Every metric matches the accompanying <a href="media/manuscript.pdf">signed preprint PDF</a>. Also available: <a href="media/finiterank_summary_zh.mp4">中文 MP4</a> · <a href="media/finiterank_summary.srt">English SRT</a> · <a href="media/finiterank_summary_zh.srt">中文 SRT</a>.</figcaption>
       </figure>
       <h3>Scope and caveats</h3>
       <p>Exact calibration requires exchangeability under a correct model; Theorem 1 assumes independent placement and bounded concentration, Theorem 2(i) requires exchangeability, and real-day rates are descriptive. Post-hoc audits (masked ETAS power loss, Italy equal-realized-null curve, normalized STPP refit) are explicitly labeled post hoc alongside the prespecified &minus;2.64 pp Italian contrast miss. All findings audit statistical evaluation tests rather than ranking forecasting models.</p>

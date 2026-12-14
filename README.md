@@ -11,13 +11,25 @@ Auditing rank-based evaluation with finite reference banks: calibrated finite-sa
 [![Zenodo concept DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.23943524-blue)](https://doi.org/10.5281/zenodo.23943524)
 
 **[Homepage](https://xiaofengshi.github.io/finiterank/)** ·
+**[Video Summary (6.1 min)](#video-summary)** ·
 **[Paper (PDF)](paper/preprint/manuscript.pdf)** ·
 **[Examples](examples/README.md)** ·
 **[Reproduction Guide](docs/reproducing.md)** ·
-**[Video Summary](#video-summary)** ·
 **[简体中文](README.zh.md)**
 
 *Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi, Qian Kou, and Hua Zhou, Beijing Academy of Artificial Intelligence (BAAI).
+
+## Video summary
+
+[![Silent preview of the FiniteRank v0.3.0 (V33) video summary; click to open the full video with sound](paper/video/teaser_en.gif)](paper/video/finiterank_summary.mp4)
+
+A silent preview of the 6.1-minute 1080p walkthrough covering the full V33 manuscript (rank-symmetry Modes I–IIIb, Theorem 1–2, Proposition 6, 10k CA ETAS, fine-grid neural STPP, masked ETAS power, PyOD 3.6.9 exact $2\times$ duplication, and 160-model MDN/RQ-NSF neural SBI; narrated via `qwen-audio-3.0-tts-plus`, voice `longanzhi`). Open the full video with sound:
+
+**[English MP4](paper/video/finiterank_summary.mp4)** ·
+**[中文 MP4](paper/video/finiterank_summary_zh.mp4)** ·
+[English SRT](paper/video/finiterank_summary.srt) ·
+[narration script](paper/video/narration_script.md) ·
+[all video files](paper/video/)
 
 ## Quick start
 
@@ -108,18 +120,6 @@ All rates below match [`paper/preprint/manuscript.pdf`](paper/preprint/manuscrip
 ![Clustered missing-mass diagnostics and three-valued feasibility frontier across California and Italy ETAS banks](paper/preprint/figures/clustered_missing_mass_and_pareto.png)
 
 **Scope and caveats.** Exact calibration holds under exchangeability of a correct model; `Theorem 1` assumes independent placement and bounded concentration, `Theorem 2(i)` requires exchangeability, and real-day earthquake rates are descriptive. Post-hoc audits (masked ETAS power loss, Italy equal-realized-null curve, and normalized STPP refit) are explicitly labeled post hoc alongside the prespecified `-2.64 pp` Italian contrast miss. All findings audit statistical evaluation procedures rather than endorsing or ranking any forecasting model.
-
-## Video summary
-
-[![Silent preview of the FiniteRank v0.3.0 (V33) video summary; click to open the full video with sound](paper/video/teaser_en.gif)](paper/video/finiterank_summary.mp4)
-
-A silent preview of the 6.1-minute 1080p walkthrough covering the full V33 manuscript (rank-symmetry Modes I–IIIb, Theorem 1–2, Proposition 6, 10k CA ETAS, fine-grid neural STPP, masked ETAS power, PyOD 3.6.9 exact $2\times$ duplication, and 160-model MDN/RQ-NSF neural SBI; narrated via `qwen-audio-3.0-tts-plus`, voice `longanzhi`). Open the full video with sound:
-
-**[English MP4](paper/video/finiterank_summary.mp4)** ·
-**[中文 MP4](paper/video/finiterank_summary_zh.mp4)** ·
-[English SRT](paper/video/finiterank_summary.srt) ·
-[narration script](paper/video/narration_script.md) ·
-[all video files](paper/video/)
 
 ## Repository layout
 

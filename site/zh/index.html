@@ -17,6 +17,7 @@
   <header class="top">
     <div><strong>FiniteRank</strong><span class="ver">v0.3.0</span></div>
     <nav aria-label="主导航">
+      <a href="#video">视频导览</a>
       <a href="#why">问题</a>
       <a href="#repair">修复</a>
       <a href="#results">结果</a>
@@ -32,12 +33,24 @@
       <p class="subtitle">以统一秩对称性准则诊断并修复有限参考库下的拟合重用、支持过滤、查询批耦合与输入标准化失配——横跨地震目录检验、PyOD 3.6.9 与多架构神经 SBI。</p>
       <p class="authors">Xiaofeng Shi · Qian Kou · Hua Zhou · 北京智源人工智能研究院（BAAI）</p>
       <div class="actions">
-        <a class="btn primary" href="../media/manuscript.pdf">阅读论文（英文 PDF，57 页）</a>
-        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub 代码（v0.3.0）</a>
+        <a class="btn primary" href="../media/manuscript.pdf">阅读论文（PDF）</a>
+        <a class="btn" href="#video">观看导览视频（6.1 分钟）</a>
+        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub 代码</a>
         <a class="btn" href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">复现指南</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.23943524">Zenodo DOI</a>
       </div>
     </div>
+
+    <section class="video-lead" id="video" aria-label="视频导览">
+      <p class="eyebrow">先看这里 · 6.1 分钟全篇核心发现视频导览</p>
+      <figure class="video">
+        <video controls preload="metadata" playsinline poster="../media/poster_zh.jpg">
+          <source src="../media/finiterank_summary_zh.mp4" type="video/mp4">
+          <a href="../media/finiterank_summary_zh.mp4">下载 v0.3.0 中文简介视频（MP4）</a>
+        </video>
+        <figcaption>6.1 分钟 1080p V33 全篇核心发现双语导览（14 组动画场景，采用 <code>qwen-audio-3.0-tts-plus</code> / <code>longanzhi</code> 48 kHz 语音合成）。全部数据与随附<a href="../media/manuscript.pdf">署名预印本 PDF</a>严格一致。同时提供：<a href="../media/finiterank_summary.mp4">English MP4</a> · <a href="../media/finiterank_summary_zh.srt">中文字幕 SRT</a> · <a href="../media/finiterank_summary.srt">English SRT</a>。</figcaption>
+      </figure>
+    </section>
 
     <div class="kpi-grid" aria-label="核心发现">
       <div class="kpi">
@@ -88,7 +101,7 @@
         <li><strong>逐点共形异常阈值校准。</strong> <code>ecod_single_point_scores</code> 与 <code>copod_single_point_scores</code> 配合 <code>split_rank</code> 在全部 6 种 PyOD 3.6.9 查询批上下文实现 0/4,450 正常与 0/4,350 异常翻转。</li>
       </ul>
       <figure>
-        <img src="../media/figures/method_and_decision.png" width="1650" height="1080" loading="lazy" alt="三面板方法图：对比置换等变 LOO 打分、三值秩区间几何以及精确整数比判定规则。">
+        <img src="../media/figures/method_and_decision.png" width="1651" height="1276" loading="lazy" alt="三面板方法图：对比置换等变 LOO 打分、三值秩区间几何以及精确整数比判定规则。">
         <figcaption>（a）非对称原始 S 检验对比置换等变对称 LOO 打分与连续可行性分层（Proposition 6）。（b）三值秩区间几何。（c）精确整数比判定规则，避免边界等号处浮点漂移。图中文字为英文。</figcaption>
       </figure>
       <figure>
@@ -148,14 +161,6 @@
       <figure>
         <img src="../media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="加州 705 天与意大利 715 天历史 ETAS 目录库（512 目录/天）上的校准与功效。">
         <figcaption>加州（705 天）与意大利（715 天）历史 ETAS 目录库（512 目录/天）上的校准与已知错配功效，校准面板含 95% 日自助区间。图中文字为英文。</figcaption>
-      </figure>
-      <h3>视频简介（v0.3.0 / V33 全篇导览）</h3>
-      <figure class="video" id="video">
-        <video controls preload="metadata" playsinline poster="../media/poster_zh.jpg">
-          <source src="../media/finiterank_summary_zh.mp4" type="video/mp4">
-          <a href="../media/finiterank_summary_zh.mp4">下载 v0.3.0 中文简介视频（MP4）</a>
-        </video>
-        <figcaption>6.1 分钟 1080p V33 全篇核心发现双语导览（14 组动画场景，采用 <code>qwen-audio-3.0-tts-plus</code> / <code>longanzhi</code> 48 kHz 语音合成）。全部数据与随附<a href="../media/manuscript.pdf">署名预印本 PDF</a>严格一致。同时提供：<a href="../media/finiterank_summary.mp4">English MP4</a> · <a href="../media/finiterank_summary_zh.srt">中文字幕 SRT</a> · <a href="../media/finiterank_summary.srt">English SRT</a>。</figcaption>
       </figure>
       <h3>适用边界</h3>
       <p>精确校准在正确模型满足可交换性时成立；Theorem 1 假设条件独立落点与有界集中，Theorem 2(i) 需要可交换性，真实地震日结果保持回溯描述性质。事后审计（掩码 ETAS 功效损失、意大利等零假设曲线与归一化 STPP 重拟合）均显式标注 post hoc，并与预注册 &minus;2.64 pp 未达目标并列报告。本文仅评估统计检验程序，不对预报模型作优劣排名。</p>

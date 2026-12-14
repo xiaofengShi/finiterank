@@ -69,10 +69,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .subtitle { margin: 0 0 16px; font-size: 20px; line-height: 1.45; color: var(--ink-2); }
 .authors { margin: 0 0 24px; font: 15px/1.5 var(--sans); color: var(--ink-2); }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; font: 15px/1 var(--sans); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; font: 14.5px/1 var(--sans); }
 .btn {
   display: inline-block;
-  padding: 11px 16px;
+  padding: 10px 14px;
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: var(--surface);
@@ -81,7 +81,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn.primary:hover { color: var(--bg); opacity: .86; }
 
-.video { margin: 30px 0 8px; }
+.video-lead { margin: 14px 0 26px; padding-top: 0; border-top: 0; }
+.video-lead .eyebrow { margin: 0 0 10px; font: 600 13px/1.3 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.video { margin: 10px 0 8px; }
 .video video { display: block; width: 100%; height: auto; border-radius: 6px; background: #0c1220; border: 1px solid var(--rule); }
 figcaption { margin-top: 10px; font: 14px/1.55 var(--sans); color: var(--ink-2); }
 

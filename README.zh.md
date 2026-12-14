@@ -11,13 +11,25 @@
 [![Zenodo 概念 DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.23943524-blue)](https://doi.org/10.5281/zenodo.23943524)
 
 **[项目主页](https://xiaofengshi.github.io/finiterank/zh/)** ·
+**[视频简介（6.1 分钟）](#视频简介)** ·
 **[论文（英文 PDF）](paper/preprint/manuscript.pdf)** ·
 **[运行示例](examples/README.md)** ·
 **[复现指南（英文）](docs/reproducing.md)** ·
-**[视频简介](#视频简介)** ·
 **[English](README.md)**
 
 *Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi、Qian Kou、Hua Zhou，北京智源人工智能研究院（BAAI）。
+
+## 视频简介
+
+[![FiniteRank v0.3.0 (V33) 论文视频简介无声预览，点击打开带解说的完整视频](paper/video/teaser_zh.gif)](paper/video/finiterank_summary_zh.mp4)
+
+约 6.1 分钟 1080p V33 全篇核心发现视频导览的无声预览（涵盖秩对称模式 I–IIIb、定理 1–2、命题 6、10k 加州 ETAS、细网格神经 STPP、掩码 ETAS 功效、PyOD 3.6.9 精确 $2\times$ 复制对照与 160 模型 MDN/RQ-NSF 神经 SBI；采用 `qwen-audio-3.0-tts-plus` / `longanzhi` 48 kHz 语音合成）。打开带声音的完整视频：
+
+**[中文 MP4](paper/video/finiterank_summary_zh.mp4)** ·
+**[English MP4](paper/video/finiterank_summary.mp4)** ·
+[中文字幕 SRT](paper/video/finiterank_summary_zh.srt) ·
+[中文解说稿](paper/video/narration_script_zh.md) ·
+[全部视频文件](paper/video/)
 
 ## 快速开始
 
@@ -108,18 +120,6 @@ python examples/anomaly_cutoff_demo.py
 ![加州与意大利 ETAS 目录库上的聚集缺失质量诊断与三值可行性前沿](paper/preprint/figures/clustered_missing_mass_and_pareto.png)
 
 **适用边界与说明。** 精确校准保证在正确模型满足可交换性时成立；`Theorem 1` 假设条件独立落点与有界集中，`Theorem 2(i)` 需要可交换性，真实地震日结果保持回溯描述性质。事后审计（掩码 ETAS 功效损失、意大利等实得零假设曲线、归一化 STPP 重拟合）均显式标注为 post hoc，并与预注册 `-2.64 pp` 未达目标并列报告。本文所有结论均针对统计评测检验方法，不对具体地震预测模型作优劣排名。
-
-## 视频简介
-
-[![FiniteRank v0.3.0 (V33) 论文视频简介无声预览，点击打开带解说的完整视频](paper/video/teaser_zh.gif)](paper/video/finiterank_summary_zh.mp4)
-
-约 6.1 分钟 1080p V33 全篇核心发现视频导览的无声预览（涵盖秩对称模式 I–IIIb、定理 1–2、命题 6、10k 加州 ETAS、细网格神经 STPP、掩码 ETAS 功效、PyOD 3.6.9 精确 $2\times$ 复制对照与 160 模型 MDN/RQ-NSF 神经 SBI；采用 `qwen-audio-3.0-tts-plus` / `longanzhi` 48 kHz 语音合成）。打开带声音的完整视频：
-
-**[中文 MP4](paper/video/finiterank_summary_zh.mp4)** ·
-**[English MP4](paper/video/finiterank_summary.mp4)** ·
-[中文字幕 SRT](paper/video/finiterank_summary_zh.srt) ·
-[中文解说稿](paper/video/narration_script_zh.md) ·
-[全部视频文件](paper/video/)
 
 ## 仓库结构
 
