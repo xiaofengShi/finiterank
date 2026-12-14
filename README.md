@@ -21,9 +21,9 @@ Auditing rank-based evaluation with finite reference banks: calibrated finite-sa
 
 ## Video summary
 
-[![Silent preview of the FiniteRank v0.3.0 (V33) video summary; click to open the full video with sound](paper/video/teaser_en.gif)](paper/video/finiterank_summary.mp4)
+[![Silent preview of the FiniteRank v0.3.0 video summary; click to open the full video with sound](paper/video/teaser_en.gif)](paper/video/finiterank_summary.mp4)
 
-A silent preview of the 6.1-minute 1080p walkthrough covering the full V33 manuscript (rank-symmetry Modes I–IIIb, Theorem 1–2, Proposition 6, 10k CA ETAS, fine-grid neural STPP, masked ETAS power, PyOD 3.6.9 exact $2\times$ duplication, and 160-model MDN/RQ-NSF neural SBI; narrated via `qwen-audio-3.0-tts-plus`, voice `longanzhi`). Open the full video with sound:
+A silent preview of the 6.1-minute 1080p walkthrough covering the full manuscript (rank-symmetry Modes I–IIIb, Theorem 1–2, Proposition 6, 10k CA ETAS, fine-grid neural STPP, masked ETAS power, PyOD 3.6.9 exact $2\times$ duplication, and 160-model MDN/RQ-NSF neural SBI; narrated via `qwen-audio-3.0-tts-plus`, voice `longanzhi`). Open the full video with sound:
 
 **[English MP4](paper/video/finiterank_summary.mp4)** ·
 **[中文 MP4](paper/video/finiterank_summary_zh.mp4)** ·
@@ -102,7 +102,7 @@ When spatial support is sparse—or when a reference bank both defines a score a
 3. **Mode IIIa — Query-batch coupling (`O(1)` persistent):** transductive batch scoring breaks calibration/query label-swap and peer-composition invariance (`DIF` query-batch standardization, `ECOD`/`COPOD` train+query empirical CDF concatenation).
 4. **Mode IIIb — Input-standardization mismatch (`O(1)` persistent):** applying a mismatched standardization map to simulator draws vs. posterior draws dominates neural SBI rank calibration across model families and grows with reference budget.
 
-## Key results (V33 signed preprint)
+## Key results
 
 All rates below match [`paper/preprint/manuscript.pdf`](paper/preprint/manuscript.pdf) (57 pages: 9-page main text, 11 figures, 36 tables).
 
@@ -129,7 +129,7 @@ All rates below match [`paper/preprint/manuscript.pdf`](paper/preprint/manuscrip
 | `examples/` | [Three fast self-contained runnable demos](examples/README.md) (`spatial_rank_demo.py`, `budget_sweep_demo.py`, `anomaly_cutoff_demo.py`) |
 | `tests/` | Unit tests (77 active checks + 3 optional native pyCSEP checks) covering pure-stdlib `-S` isolation, exact-rational boundaries, LOO/Brier/Mondrian/feasibility-hybrid ranks, singleton diagnostics, pointwise ECOD/COPOD batch invariance, and `split_rank` |
 | `data/attributed/` | Verbatim UCI Statlog Landsat & Shuttle archives plus third-party attribution notices (`ISIDE.md`, `LANDSAT.md`, `SHUTTLE.md`) |
-| `paper/` | [Signed V33 preprint (`paper/preprint/`: 57-page PDF, LaTeX sources, 11 figures, 36 tables, `claims.csv`, `PROVENANCE.md`, `REPRODUCE.md`) and V33 bilingual 1080p videos (`paper/video/`)](paper/README.md) |
+| `paper/` | [Signed preprint (`paper/preprint/`: 57-page PDF, LaTeX sources, 11 figures, 36 tables, `claims.csv`, `PROVENANCE.md`, `REPRODUCE.md`) and bilingual 1080p walkthrough videos (`paper/video/`)](paper/README.md) |
 | `docs/` | [Reproduction guide](docs/reproducing.md) covering local demos vs. unified offline verification (`verify_submission.py`) and full Zenodo archive replay |
 | `site/` | Bilingual GitHub Pages homepage source (`sh site/build.sh` builds `_site/`) |
 | `.github/workflows/` | Automated tests + example smoke tests (`tests.yml`) and GitHub Pages deployment (`pages.yml`) |

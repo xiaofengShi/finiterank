@@ -55,10 +55,8 @@ Inside the extracted companion verification archive:
    Executes `pyCSEP 0.6.3` across 24,096 saved California ETAS catalogs (10 days, 2 budgets, 3 grids) and verifies core audit receipts.
 
 3. **Full CPU/GPU regeneration from source**:
-   - Conditional-allocation STPP offline replay (all 15,960 checks from compressed cell lists): `python3 scripts/audit_v29_conditional.py --workers 4`.
-   - Post-hoc selection, pooled-LOO certificate, and matched-5%-null masked ETAS power audit (`selection_power_v33.json`): `python3 scripts/audit_v33_selection_power.py`.
-   - PyOD 3.6.9 150-fit 6-context audit (`pyod_369_controls_v33.json`) and 5-seed multi-architecture neural SBI (80 MDNs + 80 RQ-NSFs, 2× A100 GPUs): exact commands and hardware telemetry are documented in [`paper/preprint/REPRODUCE.md`](../paper/preprint/REPRODUCE.md).
-   - All **11/11** publication figures rebuild cleanly via `scripts/build_figures.py --verify-figure-hashes`.
+   - Exact commands, seed schedules, hardware telemetry, and archived audit entry points for the conditional-allocation STPP offline replay (15,960 checks), post-hoc selection and masked ETAS power audits, PyOD 3.6.9 150-fit 6-context controls, and 5-seed multi-architecture neural SBI (80 MDNs + 80 RQ-NSFs, 2× A100 GPUs) are documented in [`paper/preprint/REPRODUCE.md`](../paper/preprint/REPRODUCE.md).
+   - All **11/11** publication figures rebuild cleanly from the companion evidence archive receipts (`scripts/build_figures.py --verify-figure-hashes`).
 
 ## 4. Evidence coverage and licensing
 

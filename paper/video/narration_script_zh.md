@@ -1,4 +1,4 @@
-# 旁白脚本（V33 / FiniteRank v0.3.0）
+# 旁白脚本（FiniteRank v0.3.0）
 
 ## WHY
 

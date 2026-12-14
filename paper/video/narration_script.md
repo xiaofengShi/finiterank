@@ -1,4 +1,4 @@
-# Narration script (V33 / FiniteRank v0.3.0)
+# Narration script (FiniteRank v0.3.0)
 
 ## WHY
 
