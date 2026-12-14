@@ -1,0 +1,62 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Frozen protocol and audit receipt SHA-256 digests. Every bundled row prints the exact delivered public SHA-256 matching \texttt{artifact-index.json} 100\% verbatim (all twenty-nine cross-domain and extended audit receipts in the bottom nine blocks also match \texttt{evidence\_manifest.json} verbatim); \texttt{anonymized-digest-map.json} additionally binds pre-sanitization internal digests (such as Row~1's source \texttt{396db166...}) to their delivered public targets (verified by \texttt{python3 scripts/verify\_submission.py} inside the extracted verification archive and \texttt{scripts/verify\_artifact.py -{}-index-only} in the source tree). Unlicensed third-party upstream artifacts are marked \emph{(external, not bundled)}.}
+\label{tab:receipts}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Artifact & SHA-256 \\
+\midrule
+Clustered audit protocol (deliv.; src \texttt{396db166}) & \texttt{\ShaClusteredAuditProtoPublic{}} \\
+Paired benchmark protocol (delivered) & \texttt{\ShaPairedBenchProtoPublic{}} \\
+Raw-catalog sample protocol & \texttt{5e85add6719326904f352f0d6b8dd2c63e431d04b7829f0704b6c8d744b2ee1e} \\
+Clustered audit receipt (\texttt{run.json}, delivered) & \texttt{\ShaClusteredAuditReceiptPublic{}} \\
+Benchmark paired receipt & \texttt{480661d746d3d7e54c3c040dc381c976c1ca2eeafc0d59ff5f4993c1cfeb90ac} \\
+Sample output receipt & \texttt{b67ba1a6cef4f577f886baf99e0fe8a6e7f85315744669c2a06792c3c1c18dd8} \\
+ComCat replay data & \texttt{5380f71c826e0026634f4e044e18fcbc3e755dd041a031fbc72853e29a748c98} \\
+EarthquakeNPP runtime receipt \emph{(external)} & \texttt{5824ae974d0f425f985920ffa6a7dae705cfabd16d10dd04233d982a5cea53b4} \\
+SMASH application \emph{(external)} & \texttt{53b7eea804db0a57e13edf6837e43c56a602cffa9d82b6a2df95680c38516d96} \\
+SMASH checkpoint \emph{(external)} & \texttt{23c2f7afc674386cf378c04b32a8d5d37e254fab9aad0af4846bcc39cc14c9d3} \\
+\midrule
+Clustered theory \& feasibility-hybrid audit & \texttt{\ShaTheoryAudit{}} \\
+Open MIT Chronological Neural STPP ($0.5^\circ$, 10k/d) & \texttt{\ShaNeuralStpp{}} \\
+12-detector PyOD + dual ECOD/COPOD audit & \texttt{\ShaPyodTwelve{}} \\
+4-task GPU-trained PyTorch NPE SBI audit & \texttt{\ShaNeuralSbi{}} \\
+\midrule
+Thm.\ 2 CIs \& Prop.\ 6 partition & \texttt{\ShaTheoryVTwoThree{}} \\
+Unified 4-rule SBC \& mis.\ NPE & \texttt{\ShaSbcUnifiedVTwoThree{}} \\
+Open STPP spec \& 27d bootstrap & \texttt{\ShaStppDetailsVTwoThree{}} \\
+PyOD \texttt{DIF} bug \& Wine rand. & \texttt{\ShaDifDiagnosisVTwoThree{}} \\
+\midrule
+Contiguous Prop.\ 6 \& STPP CI (prior) & \texttt{\ShaContiguousHybridVTwoFour{}} \\
+Exact-exchangeable vs.\ ref.-only SBC edges & \texttt{\ShaSbcExactVTwoFour{}} \\
+Two-bug \texttt{DIF} mixed-batch ablation & \texttt{\ShaDifMixedAblationVTwoFour{}} \\
+\midrule
+Nearest-border gap-split Contiguous Prop.\ 6 & \texttt{\ShaContiguousHybridVTwoFive{}} \\
+Dual-grid ($0.5^\circ$ + $0.1^\circ$) Open MIT Neural STPP & \texttt{\ShaStppFineGridVTwoFive{}} \\
+Full-test matched \texttt{DIF} \& Breast \texttt{tanh} & \texttt{\ShaDifFullTestVTwoFive{}} \\
+\midrule
+Exact-ratio \texttt{loo\_scores}, \texttt{p\_exact} \& \texttt{bool} API parity & \texttt{\ShaApiParityVTwoSix{}} \\
+Controlled 5-arm \texttt{DIF} activation/scale intervention & \texttt{\ShaDifInterventionVTwoSix{}} \\
+\midrule
+Exact-ratio API parity \& tie diagnosis (accepted) & \texttt{\ShaApiParityVTwoSeven{}} \\
+Dual-grid STPP parity \& Thm.\ 2 zero-padding & \texttt{\ShaStppParityZeropadVTwoSeven{}} \\
+\midrule
+PyOD 3.6.9 2-cohort release check & \texttt{7a09c0976ec8132d5c73cedb6c5d093cca73cfa0b1a05cae0d1f0339b779f564} \\
+STPP archived/normalized refit \& cond.\ alloc. & \texttt{b88e1a45d3585d196bb87ddeda15fa592cb152f00c195c0fd88799748848719b} \\
+NPE own-coordinate replay (540 counts) & \texttt{4e8d9aa1e04c4ea531010b10a8270950539e578a7d7b81643a07c635bcdf7ef5} \\
+PyOD 3.6.9 mixed batches (4{,}450 anomalies) & \texttt{1e14fbd83fcadb2b7b130a97dd079d9c24b17304334b5f7c05b779c930d78b31} \\
+72k decoupled neural SBI \& discrete-null SBC & \texttt{65821b5dadcb671429f3ce8718ba061d55a1c6a562fb26d9ef449b559302f3be} \\
+\midrule
+PyOD 3.6.9 equal batches (4{,}350 anomalies) & \texttt{27ca5500afb28a548673af15133f0f92ec21a6f4c5f31505f89afff4af631ab3} \\
+5-seed decoupled neural SBI \& discrete SBC (360k) & \texttt{f3fbbeefc68c78cb5685789380031dfa7285cf4ce2a92ba2a5dc693487bf34c3} \\
+5-seed SBI per-trial binary \& rank archive (\texttt{.npz}) & \texttt{cee4b42cd6d3ab0c6e7b5780f3d3e48979267c4c8317f802a4c549a572c171c1} \\
+\midrule
+PyOD 3.6.9 equal-batch \& exact $2\times$-dup.\ controls & \texttt{9e548e8f50ee5095fd50c7a514bd233a63f4edc6e9895a1053303e95fb3533cc} \\
+Multi-arch (MDN+RQ-NSF) 5-seed SBI \& mechanism & \texttt{1720da43c465af2feff1b5e0fadb8e845bd3fcf614b76f189279828f0ca2fad4} \\
+Multi-arch SBI per-trial binary \& rank archive (\texttt{.npz}) & \texttt{30090a8bc83c562221ed5e9dd387d9e5b1dd9d2c112a396f6120c018c4670665} \\
+Post hoc exact-count selection \& masked-power audit & \texttt{c4c7cbd15fe0743c8847ce4badc89ce9ccb16a9e1f95f836abf334016996e972} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FiniteRank: How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation</title>
-<meta name="description" content="Finite-bank spatial consistency tests can appear calibrated in aggregate while flipping 64 verdicts oppositely. FiniteRank provides a unifying proportional limit and exact finite-sample repairs.">
-<meta property="og:title" content="How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation">
-<meta property="og:description" content="Diagnosing reference reuse, event removal, ties, and transductive batch leakage across earthquake forecast banks and continuous anomaly detectors.">
+<title>FiniteRank: Auditing Rank-Based Evaluation with Finite Reference Banks</title>
+<meta name="description" content="When spatial support is sparse, a rank test can lose precisely the cases a calibrated alternative would reject. FiniteRank unifies earthquake forecast testing, PyOD anomaly cutoffs, and neural SBI under one rank-symmetry criterion.">
+<meta property="og:title" content="Auditing Rank-Based Evaluation with Finite Reference Banks">
+<meta property="og:description" content="Unifying reference reuse, support filtering, query-batch coupling, and input-standardization mismatch across earthquake forecasting, PyOD 3.6.9, and multi-architecture neural SBI.">
 <meta property="og:image" content="https://xiaofengshi.github.io/finiterank/media/poster.jpg">
 <link rel="alternate" hreflang="zh" href="zh/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=http://www.w3.org/2000/svg viewBox=0 0 32 32%3E%3Cpath d=M2 17h7l3-10 6 18 4-12 2 4h6 fill=none stroke=%23b23a26 stroke-width=3/%3E%3C/svg%3E">
@@ -15,7 +15,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div><strong>FiniteRank</strong><span class="ver">v0.2.0</span></div>
+    <div><strong>FiniteRank</strong><span class="ver">v0.3.0</span></div>
     <nav aria-label="Primary navigation">
       <a href="#why">Problem</a>
       <a href="#repair">Repair</a>
@@ -28,171 +28,181 @@
 
   <main>
     <div class="hero">
-      <h1>How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation</h1>
-      <p class="subtitle">Finite-bank spatial consistency tests, a unifying proportional limit, permutation-equivariant repairs, and fixed-level anomaly cutoff transfer.</p>
-      <p class="authors">Xiaofeng Shi, Qian Kou, and Hua Zhou · Beijing Academy of Artificial Intelligence</p>
+      <h1>Auditing Rank-Based Evaluation with Finite Reference Banks</h1>
+      <p class="subtitle">One rank-symmetry criterion isolating fitting reuse, support filtering, query-batch coupling, and input standardization across earthquake forecasting, PyOD 3.6.9, and multi-architecture neural SBI.</p>
+      <p class="authors">Xiaofeng Shi, Qian Kou, and Hua Zhou · Beijing Academy of Artificial Intelligence (BAAI)</p>
       <div class="actions">
-        <a class="btn primary" href="media/manuscript.pdf">Read paper (PDF)</a>
-        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub code</a>
+        <a class="btn primary" href="media/manuscript.pdf">Read paper (PDF, 57 pp.)</a>
+        <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub code (v0.3.0)</a>
         <a class="btn" href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">Reproducing guide</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.23943524">Zenodo DOI</a>
       </div>
     </div>
 
-    <figure class="video" id="video">
-      <video controls preload="metadata" playsinline poster="media/poster.jpg">
-        <source src="media/finiterank_summary.mp4" type="video/mp4">
-        <a href="media/finiterank_summary.mp4">Download the summary video (MP4)</a>
-      </video>
-      <figcaption>The paper in 3.6 minutes (1080p; synthetic narration via Microsoft Edge Neural TTS, AvaMultilingualNeural). All metrics match the accompanying manuscript; conceptual mechanism panels are schematic. Also available: <a href="media/finiterank_summary_zh.mp4">中文 MP4</a> · <a href="media/finiterank_summary.srt">English SRT</a> · <a href="media/finiterank_summary_zh.srt">中文 SRT</a>.</figcaption>
-    </figure>
-
     <div class="kpi-grid" aria-label="Key findings">
       <div class="kpi">
-        <b>22.2%</b>
-        <span>Native rejection of a correct uniform &lambda;=20 forecast at 10k catalogs (0.0%–68.8% across budgets)</span>
+        <b>64 reversals</b>
+        <span>Opposite two-tail flips among 969 valid 10k CA ETAS pairs masking near-equal passes (874 vs. 876; 11/980 invalid)</span>
       </div>
       <div class="kpi">
-        <b>64 flips</b>
-        <span>Opposite two-tail flips on 10k CA ETAS masking near-identical aggregate passes (874 vs. 876; 30–64 across &tau; and Brier)</span>
+        <b>207 / 216</b>
+        <span>Fine-grid neural STPP null LOO rejections lost to 250/3,988 native invalid targets (58.7%/56.5% even under exact-count LOO)</span>
       </div>
       <div class="kpi good">
-        <b>&minus;2.64 pp</b>
-        <span>Prespecified 196-day Italy quadtree holdout (95% CI [&minus;7.54, +2.76], ruling out +5.0 pp) while lifting active-day n<sub>o</sub>&ge;3 detection to 11.99% vs. 0.33%</span>
+        <b>0 / 4,350</b>
+        <span>PyOD 3.6.9 exact 2&times; duplication flips on DIF (vs. 17.40% composition swap; ECOD 3.98%, COPOD 5.84%); 0 pointwise flips across all 6 contexts</span>
       </div>
-      <div class="kpi">
-        <b>+49.44 pp</b>
-        <span>Landsat 36D PyOD KDE self-kernel collapse (30 splits, &plusmn;3.67 pp); single-point scoring restores transductive ECOD (0.00% &rarr; 4.78%)</span>
+      <div class="kpi good">
+        <b>160 NPEs</b>
+        <span>840k paired SBI evals (MDN + RQ-NSF): 5.05% / 5.09% neural nulls vs. +40.1 to +49.8 pp cross-standardization collapse</span>
       </div>
     </div>
 
     <section id="why">
-      <h2>The problem</h2>
-      <p>Finite-bank simulation and density tests can look calibrated in aggregate while failing mechanistically. Auditing pyCSEP's catalog spatial test (S-test) alongside continuous fixed-&alpha; anomaly cutoffs exposes three discrete mechanisms plus a continuous transductive counterpart:</p>
+      <h2>The problem: rank symmetry</h2>
+      <p>A finite reference bank can both define a score and supply its comparison distribution. Even with separate fitting data, query batches or input transformations can change what the score measures. We unify these failures under one <strong>rank-symmetry criterion</strong>: <em>can the target trade places with a reference without changing how either is scored?</em></p>
       <ol class="mechanisms">
-        <li><strong>In-sample reuse.</strong> Simulated reference catalogs are scored against an empirical density fitted on themselves, inflating reference scores relative to an independent observation (Proposition 1 and deterministic KL/&chi;&sup2; shift bound).</li>
-        <li><strong>Event removal.</strong> Observed events landing in unsampled cells (F<sub>j</sub> = 0) are silently deleted, removing &minus;&infin; terms and biasing supported observed scores upward (Eq. 1).</li>
-        <li><strong>Unrandomized ties.</strong> At daily rates, sparse catalogs collapse onto the floor score log(1/M), so inclusive vs. strict tie rules suppress or saturate tail rejections (Proposition 2).</li>
-        <li><strong>Transductive batch leakage.</strong> In continuous fixed-&alpha; anomaly detection (PyOD 2.0.5), KDE suffers self-kernel reuse collapse, while transductive ECOD (<code>yzhao062/pyod#426</code>) concatenates training and mixed test batches into its empirical CDF cutoff.</li>
+        <li><strong>Mode I &mdash; Fitting-role asymmetry (O(1/M)).</strong> Scoring simulated references against a density fitted on themselves inflates reference scores relative to an unseen target (Proposition 1, deterministic KL/&chi;&sup2; shift bound, and KDE self-kernel collapse).</li>
+        <li><strong>Mode II &mdash; Support filtering &amp; ties (proportional sparse limit).</strong> Silently dropping observed events outside reference support discards precisely the cases a calibrated test would reject (Theorem 1 proportional limit within 1.1 pp on all 32 exact-tie null endpoints; Theorem 2 exchangeable catalog-singleton missing-mass and invalidity law; Proposition 2 tie dominance).</li>
+        <li><strong>Mode IIIa &mdash; Query-batch coupling (O(1) persistent).</strong> Transductive scoring breaks calibration/query label-swap and peer-composition invariance (DIF query-batch standardization; ECOD/COPOD train+query empirical CDF mixture weight).</li>
+        <li><strong>Mode IIIb &mdash; Input-standardization mismatch (O(1) persistent).</strong> Mismatched standardization across simulator vs. posterior draws dominates neural SBI rank calibration across model families and grows with reference budget.</li>
       </ol>
       <figure>
-        <img src="media/figures/budget_sweep.png" width="1650" height="702" loading="lazy" alt="Four panels of valid-panel rejection rate and invalid share against simulated catalog budget on the California RELM grid. Native pyCSEP S-test ranges from 0% to 69% (22.2% at 10k uniform lambda=20) while calibrated reference stays on the 5% line.">
-        <figcaption>Valid-panel rejection rate (lines) and all-panel invalid share (bars) under four correct generating laws on the 7,682-cell California RELM grid across budgets 2K &isin; {128, 512, 2,048, 10,000}. Green band: nominal 5% (&plusmn;1.5 pp); dotted line: 10k EarthquakeNPP budget.</figcaption>
+        <img src="media/figures/budget_sweep.png" width="1650" height="702" loading="lazy" alt="Valid rejection rates and invalid catalog shares across reference budgets for four correct spatial laws on California's 7,682-cell RELM grid.">
+        <figcaption>Valid rejection (lines) and invalid share (bars) under four correct laws on California's 7,682-cell RELM grid across budgets (band 5 &plusmn; 1.5%; dotted 10k). Native rejection spans 0.0%–68.8% while symmetric LOO and independent split remain calibrated.</figcaption>
       </figure>
-      <p>Under conditional independent placement and bounded concentration, <strong>Theorem 1</strong> proves a proportional limit sending grid cells J and simulation budget 2K &rarr; &infin; at fixed mean pooled count &mu;&#772; = 2K&lambda;/J that unifies reuse, removal, and ties with no fitted constant, matching all 32 exact-tie null metrics in the frozen same-panel experiment within 1.1 percentage points.</p>
       <figure class="figure-compact">
-        <img src="media/figures/limit_parity.png" width="825" height="804" loading="lazy" alt="Scatter plot of proportional-limit Monte Carlo predictions against observed exact-tie null rejection and invalid rates across all 32 points of the same-panel benchmark, closely following the equality diagonal.">
-        <figcaption>Proportional-limit law (Theorem 1, circles) vs. the frozen same-panel experiment across all 32 exact-tie null metrics (matching within 1.1 pp with no fitted constant). Squares show the large-count approximation.</figcaption>
+        <img src="media/figures/limit_parity.png" width="825" height="804" loading="lazy" alt="Scatter plot of Theorem 1 proportional-limit predictions against all 32 exact-tie null endpoints of the frozen same-panel benchmark.">
+        <figcaption>Proportional-limit law (Theorem 1, circles) vs. all 32 exact-tie null endpoints of the frozen same-panel experiment (matching within 1.1 pp with no fitted constant). Squares show the large-count approximation.</figcaption>
       </figure>
     </section>
 
     <section id="repair">
-      <h2>Finite-sample repairs</h2>
-      <p>Treating the observation symmetrically alongside simulated references restores finite-sample calibration at every simulation budget without deleting observed events (Propositions 3–4):</p>
+      <h2>Finite-sample repairs &amp; diagnostics</h2>
+      <p>Restoring permutation equivariance, exchangeable support diagnostics, and pointwise scoring yields exact finite-sample calibration across domains without deleting observed events (Propositions 3&ndash;6, Theorem 2):</p>
       <ul>
-        <li><strong>Permutation-equivariant O(nnz) LOO scoring.</strong> <code>loo_scores(catalogs, tau=1.0)</code> computes smoothed leave-one-catalog-out log scores (&tau; &gt; 0); <code>loo_brier_scores(catalogs)</code> computes hyperparameter-free bounded strictly proper LOO negative Brier scores in [&minus;1, 1] (&tau; = 0). By Proposition 5, pooled LOO Brier has a reverse zero-overlap size gradient (strictly decreasing in event count n<sub>d</sub>), so pair it with exact-count stratification when count misspecification is possible.</li>
-        <li><strong>Stratified randomized ranks.</strong> <code>stratified_rank</code> supports pooled (<code>m_min=None</code>), exact-count (<code>m_min=1</code>), Mondrian size-binned (<code>m_min=100</code>), and hybrid (<code>hybrid_exact_max=2, m_min=100</code>) strata.</li>
-        <li><strong>Exact-rational three-valued rules (pure Python stdlib).</strong> <code>classify_three_valued</code>, <code>classify_abstention_cause</code>, and <code>min_stratum_for_rejection</code> evaluate exact <code>fractions.Fraction</code> intervals without floating-point drift, returning <code>reject</code>, <code>pass</code>, or <code>abstain</code> and decomposing abstention into empty, underpowered, or straddling strata.</li>
-        <li><strong>Conformal anomaly cutoffs.</strong> <code>split_rank</code> calibrates inductive detectors in exact rational arithmetic and restores transductive ECOD when paired with single-point scoring on both calibration and test points.</li>
+        <li><strong>Permutation-equivariant O(nnz) LOO scoring.</strong> <code>loo_scores(catalogs, tau=1.0)</code> computes smoothed leave-one-catalog-out log scores; <code>loo_brier_scores(catalogs, return_exact=False)</code> computes bounded strictly proper LOO negative Brier scores (with an exact <code>Fraction</code> mode).</li>
+        <li><strong>Exchangeable support diagnostics (Theorem 2).</strong> <code>catalog_singleton_diagnostics(catalogs)</code> measures pre-deployment missing-mass and invalidity risk directly from a reference bank with zero extra simulations.</li>
+        <li><strong>Stratified ranks &amp; feasibility-hybrid bins (Proposition 6).</strong> <code>stratified_rank</code> supports pooled, exact-count, Mondrian, and hybrid strata; pure-stdlib <code>feasibility_hybrid_bins(sizes, cutoff)</code> merges deficient count runs into contiguous feasible strata with 0.00% small-stratum abstention.</li>
+        <li><strong>Exact-rational three-valued verdicts (pure Python stdlib).</strong> <code>classify_three_valued</code>, <code>classify_abstention_cause</code>, and <code>min_stratum_for_rejection</code> evaluate exact <code>fractions.Fraction</code> intervals without floating-point drift (including Italy day 5019 at [0, 1/40]).</li>
+        <li><strong>Pointwise conformal anomaly cutoffs.</strong> <code>ecod_single_point_scores</code> and <code>copod_single_point_scores</code> paired with <code>split_rank</code> achieve 0/4,450 normal and 0/4,350 anomaly flips across all six PyOD 3.6.9 query-batch contexts.</li>
       </ul>
       <figure>
-        <img src="media/figures/method_and_decision.png" width="1650" height="1152" loading="lazy" alt="Three-panel method diagram comparing asymmetric native S-test with symmetric leave-one-catalog-out scoring, three-valued rank interval geometry, and exact integer-ratio decision rules.">
-        <figcaption>(a) Asymmetric native S-test vs. permutation-equivariant symmetric LOO scoring (log and bounded Brier, O(nnz)). (b) Three-valued rank geometry. (c) Exact integer-ratio decision rules avoiding floating-point drift at boundary equality (Italy day 5019 at [0, 1/40]).</figcaption>
+        <img src="media/figures/method_and_decision.png" width="1650" height="1080" loading="lazy" alt="Three-panel method diagram showing permutation-equivariant LOO scoring, three-valued rank interval geometry, and exact integer-ratio decision rules.">
+        <figcaption>(a) Asymmetric native S-test vs. permutation-equivariant symmetric LOO scoring and contiguous feasibility strata (Proposition 6). (b) Three-valued rank geometry. (c) Exact integer-ratio decision rules avoiding floating-point drift at boundary equality.</figcaption>
+      </figure>
+      <figure>
+        <img src="media/figures/clustered_missing_mass_and_pareto.png" width="1650" height="714" loading="lazy" alt="Two-panel figure showing Theorem 2 clustered missing-mass parity and three-valued feasibility frontier across California and Italy ETAS banks.">
+        <figcaption>Exchangeable catalog-singleton missing-mass diagnostics (Theorem 2) and the coverage&ndash;calibration frontier comparing pooled, exact-count, and Proposition 6 contiguous hybrid stratification across California and Italy ETAS banks.</figcaption>
       </figure>
     </section>
 
     <section id="results">
       <h2>Main results</h2>
-      <p>Every figure and rate below matches the accompanying paper (<a href="media/manuscript.pdf">PDF</a>).</p>
+      <p>Every rate below matches the signed V33 preprint (<a href="media/manuscript.pdf">PDF, 57 pages</a>).</p>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>Benchmark / audit</th><th>Native / baseline</th><th>Repaired / stratified</th></tr></thead>
+          <thead><tr><th>Benchmark / audit</th><th>Native / baseline failure</th><th>Repaired / stratified outcome</th></tr></thead>
           <tbody>
             <tr>
-              <td>Synthetic 92k-panel nulls<br>(8 cells, 2K &isin; {512, 10k}, 5% lower tail)</td>
-              <td>0.0%–68.8% valid rejection (22.2% at uniform &lambda;=20, 10k; up to 74.0% invalid)</td>
-              <td class="good">Split 4.75%–5.18%, Symmetric LOO 4.72%–5.20% (0% invalid; passes 16-cell Bonferroni gate)</td>
-            </tr>
-            <tr>
-              <td>Synthetic 2K=512 Brier &amp; count-shift<br>(2k panels/cell, Uniform &lambda;=2&rarr;4)</td>
-              <td>Pooled Brier: 100.0% null on zero-overlap n<sub>o</sub>&ge;5; 21.45% rand. / 17.85% 3-val. under pure count shift</td>
-              <td class="good">Exact-count LOO restores 5.25% rand. / 0.00% 3-val. under count shift (exact Brier &amp; log coincide at 14.60% / 1.30% on sparse hotspot shift)</td>
+              <td>Synthetic 92k-panel nulls<br>(8 cells, 2K &isin; {512, 10k}, 5% lower)</td>
+              <td>0.0%–68.8% valid rejection (22.2% at uniform &lambda;=20, 10k; up to 74.0% invalid; Theorem 1 within 1.1 pp)</td>
+              <td class="good">Split 4.75%–5.18%, Symmetric LOO 4.72%–5.20% (0% invalid across all cells)</td>
             </tr>
             <tr>
               <td>10k CA ETAS EarthquakeNPP<br>(105 days, 980 nonempty tests)</td>
-              <td>5% lower: 42/969 (4.3%, 11 inv.); retaining unsupported events adds 84 rejects (all in 130-test removal subset). Two-tail: 874 passes</td>
-              <td class="good">LOO &tau;=1 gives 876 passes yet flips 64 verdicts oppositely (+31/&minus;29); 30–64 flips across &tau;&isin;{1,100,J} &amp; Brier (30 at &tau;=J). All 64/30/57 log/split flips on 98 regular dates (0/70 Ridgecrest). Real CA 0.5&deg;: 0/90 1-tail, 1/90 2-tail</td>
+              <td>Two-tail: 874 native passes (11/980 invalid). 5% lower: 42/969; retaining unsupported events adds 84 rejects in the 130-test removal subset</td>
+              <td class="good">LOO &tau;=1 passes 876 yet flips 64 verdicts oppositely among 969 valid pairs (30–64 flips across &tau; &amp; Brier; all 64/30/57 log/split flips on 98 regular dates, 0/70 Ridgecrest)</td>
             </tr>
             <tr>
-              <td>Prespecified Italy holdouts<br>(196d quadtree, 896 tests; 168d 0.5&deg;, 1,724 tests)</td>
-              <td>196d quadtree pooled: 12.96% null at n<sub>o</sub>=1, 0.33% shift detection on active days (n<sub>o</sub>&ge;3)</td>
-              <td class="good">Exact&minus;Pooled &minus;2.64 pp [&minus;7.54, +2.76] matched (rules out +5.0 pp margin; +1.81 pp nominal), lifts n<sub>o</sub>&ge;3 shift to 11.99% with doubled 3-val. abstention (27.90% vs. 13.73%). 168d 1-tail: +3.13 pp [&minus;0.80, +9.84]</td>
+              <td>Fine-grid Neural STPP<br>(3,988 targets, 0.1&deg; vs. 0.5&deg;)</td>
+              <td>Grid refinement lifts invalidity 1 &rarr; 250/3,988; those 250 account for 207/216 (95.5% orig. / 94.8% norm.) pooled LOO null rejections</td>
+              <td class="good">Exact-count LOO removes pooled singleton bias yet invalidity still excises 58.7%/56.5% (100% at n<sub>o</sub>=1, 69.8%/67.0% at n<sub>o</sub>=2); pooled-LOO certificate (s&minus;n)/(b+1)&gt;&alpha; flags n&le;2 on 25/25 dates</td>
             </tr>
             <tr>
-              <td>7-detector PyOD &amp; 30-split ECOD<br>(Landsat 36D &amp; Shuttle, nominal 5%)</td>
-              <td>KDE self-kernel collapse: +49.44 &plusmn; 3.67 pp Landsat (54.69% &rarr; 5.25%), 88.28% &rarr; 5.36% Shuttle. Mixed-batch ECOD: 0.00% / 1.55% native, 0.00% / 1.44% split-rank</td>
-              <td class="good">Single-point inductive ECOD restores 5.26% / 4.70% native &amp; 4.78% / 4.96% split-rank and lifts detection from 11.82% / 28.32% to 51.60% / 62.52%</td>
+              <td>Known-wrong ETAS &amp; Italy quadtree<br>(512 catalogs/day)</td>
+              <td>Post-hoc native masking of exact-count LOO (re-matched to 5.0% null) erases &minus;3.6 to &minus;65.6 pp across 15/16 cells. Prespecified 196d Italy exact&minus;pooled: &minus;2.64 pp [&minus;7.54, +2.76]</td>
+              <td class="good">Contiguous hybrid (Prop. 6) cuts small-stratum abstention to 0.00%, Italy null 4.92% (active-day shift 14.10%); post-hoc equal-realized-null curve +2.86 [+0.47, +5.22] pp at 5.0% null</td>
+            </tr>
+            <tr>
+              <td>PyOD 3.6.9 150-fit 6-context audit<br>(5 cohorts, 4,450 norm / 4,350 anom)</td>
+              <td>Peer-composition swap flips 17.40% DIF, 3.98% ECOD, 7.40% COPOD anomalies. Exact 2&times; duplication: DIF 0.00% vs. ECOD 3.98% &amp; COPOD 5.84% (train+query CDF mixture weight)</td>
+              <td class="good">Pointwise wrappers yield 0/4,450 normal &amp; 0/4,350 anomaly flips across all 6 contexts, stabilizing 5% detection at 42.34% DIF / 35.03% ECOD / 37.36% COPOD</td>
+            </tr>
+            <tr>
+              <td>5-seed Multi-Arch Neural SBI &amp; SBC<br>(4 sbibm tasks, 160 NPEs / 840k evals)</td>
+              <td>Cross-standardization dominates both families (+40.14/+49.80 pp MDN, +43.24/+44.78 pp RQ-NSF); equal-bin SBC inflates null &chi;&sup2;<sub>27</sub> (129.75 / 191.44)</td>
+              <td class="good">Matched 5-seed neural nulls: 5.05&plusmn;0.13% MDN (&chi;&sup2;<sub>27</sub>=15.64, p=0.959) and 5.09&plusmn;0.09% RQ-NSF (&chi;&sup2;<sub>27</sub>=37.37, p=0.088); RQ-NSF lifts holdout LOO KDE 3.92% &rarr; 4.67%</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>On the external five-year California inlabru archive of Bayliss et al. (2022) (18 model-window cells, 5% lower tail), pooled LOO changes 1/18 verdicts (<code>SRMSNK</code> 2011–2016: reject &rarr; pass); exact-count yields 12 passes, 3 rejections, and 3 abstentions.</p>
       <figure>
-        <img src="media/figures/benchmark_cancellation.png" width="1650" height="930" loading="lazy" alt="Two-panel figure: panel a decomposes 10k California ETAS 5% lower-tail rejections by native removal subset across Native, Reuse, LOO log at tau=1, 100, J, LOO Brier, and Split; panel b shows seven-detector PyOD false rejection on 30 Landsat 36D splits and Shuttle including ECOD mixed-batch collapse and single-point restoration.">
-        <figcaption>(a) 5% lower-tail rejections on 980 10k CA ETAS pseudo-observations split by native removal (850 light / 130 hatched): all 84 added reuse rejections fall in the removal subset, while &tau;=J and LOO Brier (&tau;=0) relieve the &tau;=1 cliff. (b) Seven-detector PyOD audit across all 30 Landsat 36D splits and Shuttle showing KDE self-kernel collapse and ECOD mixed-batch collapse vs. single-point restoration.</figcaption>
+        <img src="media/figures/ml_ecosystem_pyod_and_neural_sbi.png" width="1650" height="1086" loading="lazy" alt="Two-panel ML ecosystem figure showing PyOD 3.6.9 six-context batch invariance flips and 160-model 5-seed MDN and RQ-NSF neural SBI and SBC calibration.">
+        <figcaption>ML ecosystem transfer (Section 8): PyOD 3.6.9 six-context anomaly flip decomposition (composition swap, exact 2&times; query duplication, 50%-mixed halving, and zero-flip pointwise wrappers) alongside 5-seed MDN and RQ-NSF neural SBI LOO KDE calibration, dispersion attenuation, and discrete-null SBC.</figcaption>
       </figure>
       <figure>
-        <img src="media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="Three-panel figure showing calibration on California and Italy ETAS banks and rejection rates against known-wrong shifted and over-sharp forecasts.">
-        <figcaption>Calibration and power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs/day, with 95% day-bootstrap intervals in the calibration panel.</figcaption>
+        <img src="media/figures/benchmark_cancellation.png" width="1650" height="827" loading="lazy" alt="10k California ETAS 5% lower-tail rejection decomposition by native removal subset across Native, Reuse, LOO log, LOO Brier, and Split.">
+        <figcaption>10k California ETAS 5% lower-tail rejection decomposition by native removal subset (850 without removal / 130 with removal) and historical multi-detector PyOD baseline comparison.</figcaption>
+      </figure>
+      <figure>
+        <img src="media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="Calibration and power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs per day.">
+        <figcaption>Calibration and known-wrong misspecification power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs/day, with 95% day-bootstrap intervals.</figcaption>
+      </figure>
+      <h3>Video summary (v0.2.0 overview)</h3>
+      <figure class="video" id="video">
+        <video controls preload="metadata" playsinline poster="media/poster.jpg">
+          <source src="media/finiterank_summary.mp4" type="video/mp4">
+          <a href="media/finiterank_summary.mp4">Download the v0.2.0 summary video (MP4)</a>
+        </video>
+        <figcaption>Bilingual 3.6-minute 1080p walkthrough produced for release v0.2.0 (covering the core earthquake forecast mechanisms, proportional limit, and LOO/stratified repairs; see the updated <a href="media/manuscript.pdf">v0.3.0 preprint PDF</a> for fine-grid STPP selection, PyOD 3.6.9 exact 2&times;-duplication controls, and 160-model MDN/RQ-NSF neural SBI results). Also available: <a href="media/finiterank_summary_zh.mp4">中文 MP4</a> · <a href="media/finiterank_summary.srt">English SRT</a> · <a href="media/finiterank_summary_zh.srt">中文 SRT</a>.</figcaption>
       </figure>
       <h3>Scope and caveats</h3>
-      <p>Calibration guarantees require exchangeability under a correct forecast. Pooled LOO Brier avoids the &tau;=1 log-cliff but requires count fidelity or exact-count stratification under sparsity; exact-count LOO enforces per-count calibration at the cost of higher three-valued abstention on sparse days. All findings evaluate statistical test procedures rather than endorsing or ranking any forecasting model.</p>
+      <p>Exact calibration requires exchangeability under a correct model; Theorem 1 assumes independent placement and bounded concentration, Theorem 2(i) requires exchangeability, and real-day rates are descriptive. Post-hoc audits (masked ETAS power loss, Italy equal-realized-null curve, normalized STPP refit) are explicitly labeled post hoc alongside the prespecified &minus;2.64 pp Italian contrast miss. All findings audit statistical evaluation tests rather than ranking forecasting models.</p>
     </section>
 
     <section id="start">
       <h2>Quick start</h2>
-      <p>Python 3.10 or newer. Exact-rational decision rules in <code>finiterank.spatial_rank</code> depend solely on the Python standard library; numerical scoring lazily imports NumPy and accepts dense arrays or SciPy sparse matrices.</p>
+      <p>Python 3.10+. Exact-rational three-valued rules and Proposition 6 feasibility binning in <code>finiterank.spatial_rank</code> depend solely on the Python standard library; numerical array scoring lazily imports NumPy.</p>
       <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>git clone https://github.com/xiaofengShi/finiterank.git
 cd finiterank
 pip install -e .                  # zero-dependency pure-stdlib core
-pip install -e ".[test]"          # NumPy, SciPy &amp; pytest
+pip install -e ".[test]"          # adds NumPy, SciPy &amp; pytest
 python -m pytest -q</code></pre></div>
       <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>import numpy as np
-import finiterank as fr  # re-exports pure-stdlib finiterank.spatial_rank primitives
+import finiterank as fr
 
-# Stack simulated reference catalogs (rows 0..2K-1) and observed catalog (last row)
 catalogs = np.array([[2, 0, 1], [0, 1, 0], [1, 1, 0], [0, 0, 2]], dtype=int)
-
-# 1) Permutation-equivariant LOO scores: smoothed log (tau=1) or bounded Brier (tau=0)
 log_scores, sizes = fr.loo_scores(catalogs, tau=1.0)
 brier_scores, _ = fr.loo_brier_scores(catalogs)
+diag = fr.catalog_singleton_diagnostics(catalogs)
+hbins = fr.feasibility_hybrid_bins(sizes.tolist(), cutoff=0.05)
 
-# 2) Stratified randomized rank (m_min=None pooled, m_min=1 exact-count, hybrid_exact_max=2 &amp; m_min=100 hybrid)
 rank = fr.stratified_rank(log_scores, sizes, uniform=0.37, m_min=1)
-
-# 3) Exact-rational three-valued verdict &amp; abstention attribution (stdlib Fractions)
 verdict = fr.classify_three_valued(rank, cutoff=0.025, two_sided=True, inclusive=True)
 cause = fr.classify_abstention_cause(rank, cutoff=0.025, two_sided=True, inclusive=True)
-# -&gt; verdict='abstain', cause='underpowered_stratum' (min_stratum_for_rejection == 39)
 
-# 4) Conformal anomaly-cutoff calibration (use single-point scoring for transductive ECOD)
-cal_out = fr.split_rank(cal_scores=[0.1, 0.4, 0.9], test_scores=[1.2, 0.2], alpha=0.05)</code></pre></div>
-      <p>For runnable local demos and full offline replay instructions, see the <a href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">reproduction guide</a>. The Zenodo concept DOI covering all releases is <a href="https://doi.org/10.5281/zenodo.23943524">10.5281/zenodo.23943524</a>.</p>
+# Query-batch-invariant pointwise ECOD/COPOD + exact finite-sample conformal cutoffs
+rng = np.random.default_rng(0)
+fit_x, cal_x, test_x = rng.normal(size=(80, 4)), rng.normal(size=(40, 4)), rng.normal(size=(10, 4))
+cal_out = fr.split_rank(fr.ecod_single_point_scores(fit_x, cal_x),
+                        fr.ecod_single_point_scores(fit_x, test_x), alpha=0.05)</code></pre></div>
+      <p>See the <a href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">reproducing guide</a> for local demos, unified offline receipt verification (<code>verify_submission.py</code>), and the Zenodo evidence bundle (<a href="https://doi.org/10.5281/zenodo.23943524">10.5281/zenodo.23943524</a>).</p>
     </section>
 
     <section id="cite">
       <h2>Cite</h2>
-      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>@misc{shi2026reuse,
-  title={How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation},
+      <div class="code"><button class="copy" type="button" data-done="Copied">Copy</button><pre><code>@misc{shi2026auditing,
+  title={Auditing Rank-Based Evaluation with Finite Reference Banks},
   author={Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
   year={2026},
-  note={Preprint; FiniteRank v0.2.0 code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
+  note={Preprint; FiniteRank v0.3.0 code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
 }</code></pre></div>
     </section>
   </main>
 
   <footer>
-    Code: MIT. Manuscript, protocols, tables, and figures: CC BY 4.0. Third-party attributions (INGV ISIDe, USGS ComCat, UCI Statlog Landsat &amp; Shuttle, EarthquakeNPP, ETAS, pyCSEP, PyOD, Bayliss et al. 2022) and the explicit SMASH non-redistribution notice are in the repository's <a href="https://github.com/xiaofengShi/finiterank/blob/main/NOTICE">NOTICE</a> file.
+    Code under MIT License; paper, protocols, tables, and figures under CC BY 4.0. Third-party attributions (INGV ISIDe, USGS ComCat, UCI Statlog Landsat &amp; Shuttle, UCI Bike/Breast Cancer/Wine, EarthquakeNPP, ETAS, pyCSEP, PyOD, sbibm, Bayliss et al. 2022) and the explicit SMASH non-redistribution notice are in <a href="https://github.com/xiaofengShi/finiterank/blob/main/NOTICE">NOTICE</a>.
   </footer>
 </div>
 <script src="assets/copy.js"></script>

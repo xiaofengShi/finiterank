@@ -1,0 +1,31 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Complete neural architectures, training recipes, and arm definitions for the four deep PyOD detectors (\textbf{Panel A}, extracted from fitted PyOD 2.0.5 modules) and the four GPU-trained \texttt{sbibm} Conditional MDN and RQ-NSF NPE tasks (\textbf{Panel B}). The pointwise \texttt{DIF} ablation evaluates identical fitted weights in float64 on CPU with a frozen fit-time \texttt{StandardScaler} to eliminate Bug~1, Bug~2, and float32 GEMM batch-shape drift.}
+\label{tab:v23deepnpespec}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{Panel A: Four deep PyOD 2.0.5 anomaly detectors (contamination $=0.05$, PyTorch 2.6.0+cu124)}} \\
+Detector & Architecture & Optimizer, LR \& schedule & Loss \& preprocessing \\
+\midrule
+\texttt{AutoEncoder} & Encoder $d{\to}64{\to}32$, Decoder $32{\to}64{\to}d$; ReLU, \texttt{BatchNorm1d}, dropout $0.2$ & Adam (\texttt{lr} $10^{-3}$, weight decay $10^{-5}$), 50 epochs, batch 32 & \texttt{MSELoss}; \texttt{preprocessing=False} (external z-score) \\
+\texttt{DeepSVDD} & Bias-free MLP $d{\to}64{\to}32$; ReLU, no AE pretraining (\texttt{use\_ae=False}) & Adam (default \texttt{lr} $10^{-3}$, weight decay $0.1$), 100 epochs, batch 32, val 10\% & Hypersphere dist.\ $+ \lambda\|W\|_2^2$; \texttt{preprocessing=False} \\
+\texttt{LUNAR} & GNN \texttt{WEIGHT\_MODEL} ($k{=}5$ neighbors): $5{\to}256{\to}256{\to}256{\to}5$ ReLU + \texttt{LayerNorm} + \texttt{BatchNorm1d} & Adam (\texttt{lr} $10^{-3}$, weight decay $0.1$), 200 epochs, val 10\%, \texttt{MIXED} neg.\ ($\varepsilon{=}0.1$) & Elementwise \texttt{MSELoss}; internal \texttt{MinMaxScaler()} \\
+\texttt{DIF} & 50 \emph{frozen random} bias-free MLPs $d{\to}500{\to}100{\to}20$ (\texttt{Tanh}) $\times$ 6 isolation trees each (300 trees, \texttt{max\_samples} 256) & \textbf{Zero gradient training} (random projections only; batch 1{,}000) & Tree depth $\times$ split dev.; Bug~1 double \texttt{MinMaxScaler} + Bug~2 per-batch \texttt{StandardScaler} \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Seed-0 MDN NPE specs (3-layer SiLU, Cholesky $+0.01$; 50k/5k; 5-seed NLLs in \cref{tab:sbidecoupled}B)}} \\
+\texttt{sbibm} task & $(d_\theta, d_x)$ & Hidden & Mix $K$ & Params & Steps (c/m) & Val NLL (c/m) & Shift $\Delta\theta$ \\
+\midrule
+Two Moons & (2,2) & 192 & 32 & 111{,}744 & 12{,}000 / 3{,}600 & $-$2.583 / $-$2.306 & $[0.2,-0.2]$ \\
+SLCP & (5,8) & 160 & 24 & 134{,}104 & 4{,}250 / 3{,}000 & 1.702 / 1.827 & $[1.5,-1.2,0.4,0,0]$ \\
+Lin.\ Gauss.\ & (10,10) & 160 & 16 & 223{,}296 & 250 / 250 & 10.907 / 10.938 & $[0.5,-0.5,0,\dots,0]$ \\
+BernGLM & (10,10) & 160 & 16 & 223{,}296 & 2{,}500 / 1{,}750 & 0.622 / 0.726 & $[1.2,0.6,0.6,0,\dots,0]$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize All four MDN NPE models train on standardized $(\theta_s,x_s)$ by MLE with Adam (\texttt{lr} $10^{-3}$, cosine annealing to $10^{-5}$, grad clip 5.0, batch 1{,}024), selecting the best validation step (max 12k steps for 2D/5D, 6k for 10D; misspecified models use 30\% of the step budget on $\theta'=\theta+\Delta\theta$, $x=\mathrm{sim}(\theta')$). \textbf{Arm definitions:} (i)~\emph{exact-exchangeable neural null}: $x^*=\mathrm{sim}(\theta_{\mathrm{true}})$, $\theta^*\sim\hat q_{\mathrm{cal}}(\cdot\mid x^*)$ drawn independently alongside $2K$ references from $\hat q_{\mathrm{cal}}(\cdot\mid x^*)$; (ii)~\emph{well-trained true holdout}: $(\theta^*,x^*)\sim p(\theta)p(x\mid\theta)$, references $\sim\hat q_{\mathrm{cal}}(\cdot\mid x^*)$; (iii)~\emph{shifted NPE} uses the same true pair with references from the shifted fit. Each fit estimates its own input location and scale. The historical compound arm feeds the shifted fit inputs standardized by the unshifted network. The paired replay uses the shifted fit's own transform. Architecture~2 (\textbf{Conditional RQ-NSF}) uses 4 alternating rational-quadratic spline coupling layers (8 bins on $[-5,5]$, $C^1$ identity tails, 2-hidden-layer SiLU width 128, Adam \texttt{lr} $2{\times}10^{-3}$, cosine decay, 3{,}500/3{,}000/2{,}000/2{,}000 full steps and 30\% short steps on identical 50k/5k splits across 5 seeds; analytical float64 quadratic inverse). Full 5-arm MLP activation/scale intervention rows (Breast Cancer ReLU refit $+22.1\,[+21.0,+23.4]$\,pp AUROC) remain archived in the verified receipts.}
+\end{table}

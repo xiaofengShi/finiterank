@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.87}
+\caption{Two-tail ($a{=}0.025$, inclusive) quadtree $0.35^\circ$-shift at 512 catalogs (California 1{,}675 / Italy 896; \cref{tab:clustered,tab:v13italy}); contiguous \cref{prop:feas} has 0.00\% small-stratum abstention.}
+\label{tab:v15core}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Window and stratification & Cutoffs & Null reject & Shift reject & Shift abstain & Contrast (pp) / Active \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Randomized ranks (integrated tie randomness; abstains only on empty strata)}} \\
+Italy quadtree (prespecified) & Matched (primary) & 7.53 / 4.87 & 12.75 / 10.11 & -- & $-2.64\ [-7.54, +2.76]$ \\
+Italy quadtree (secondary) & Common nominal & 5.61 / 4.81 & 9.11 / 10.91 & -- & $+1.81\ [-0.67, +4.40]$ \\
+Italy Contig.\ Hybrid (\cref{prop:feas}) & Common nominal & 4.92 {\tiny[3.97, 5.80]} & 11.62 {\tiny[9.36, 14.00]} & 0.00 (empty) & active $n_o{\ge}3$: \FeasHybItShiftThreeRand{}\% \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Three-valued deployment (pooled / exact; Contiguous \cref{prop:feas} eliminates small-stratum abstention)}} \\
+California quadtree (exploratory) & Common nominal & 2.93 / 1.79 & 23.22 / 19.88 & 12.48 / 54.87 & $-3.34\ [-13.08, +4.92]$ \\
+California Contig.\ Hybrid & Common nominal & \FeasHybCaNullTV{} & \FeasHybCaShiftThreeVal{} & \FeasHybCaShiftAbst{} & active $n_o{\ge}3$: \FeasHybCaActiveTV{}\% \\
+Italy quadtree (secondary) & Common nominal & 1.34 / 0.22 & 1.90 / 1.67 & 13.73 / 27.90 & $-0.22\ [-2.48, +1.72]$ \\
+Italy Contig.\ Hybrid (\cref{prop:feas}) & Common nominal & 0.89 {\tiny[0.34, 1.46]} & 3.68 {\tiny[2.06, 5.37]} & \FeasHybItShiftAbst{} & small-stratum: \FeasHybItSmallAbst{}\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,48 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Multi-family 10{,}000-catalog seismic audit: paired California SMASH--ETAS (9 completed days; day 2793 excluded by SMASH timeout) and dual-grid Open MIT Chronological Neural STPP (\StppDays{} Italian INGV days, $0.5^\circ$ 624-cell and $0.1^\circ$ 15{,}600-cell grids). \textbf{Panel A (top):} Paired SMASH--ETAS 5\% one-tail pseudo-observation contrasts (83 ETAS / 90 SMASH nonempty); only the prespecified RELM Split row reports its 95\% paired day-bootstrap CI ($G{=}9$), while all rows report leave-one-day-out ranges and 9-day EarthquakeNPP real passes (10-day RELM pass-gap bounds: $[-20,-10]$\,pp native vs.\ $[-10,0]$\,pp pooled/exact). \textbf{Panel B (middle):} Original dual-grid neural STPP (floating-point ranks, see \cref{app:refit} for integer ordering and the normalized refit) (\StppTotalCatalogs{} catalogs, exact 10{,}001-item LOO panels [$\max|\Delta|{\le}3.6{\times}10^{-15}$]; GPU sim 0.83\,s [0.031\,s/day], 6/6 structure \& 6/6 inclusive $p$ pyCSEP 0.6.3 parity per grid ($\max|\Delta p|{=}0$), 9.03\% boundary truncation). On $0.5^\circ$, paired Native$-$LOO is $+0.978$\,pp $[+0.558,+1.429]$ ($+0.023$\,pp $[-0.083,+0.106]$ removal CI). On $0.1^\circ$, 250/3{,}988 pseudo-obs.\ (6.27\% pooled; 6.40\% equal-day avg.) are native-invalid and native collapses to 29/3{,}738 (0.78\%) vs.\ paired native-valid LOO 9/3{,}738 (0.24\%, $+0.54$\,pp $[0.00,+1.28]$) and full nonempty LOO 216/3{,}988 (5.42\%; 207/216 inside native-invalid). The Panel~B \emph{Flips} column counts EarthquakeNPP two-tail ($0.05{\le}p{\le}0.95$) pass/non-pass disagreements against native over all 3{,}988 nonempty pseudo-observations (treating native-invalid as non-pass: on $0.1^\circ$ LOO $\tau{=}1$, $120{=}77$ on the 3{,}738 jointly valid cases plus $43$ of the 250 native-invalid cases passing two-tail LOO, while the remaining 207 fail lower-tail LOO as joint non-passes; on $0.5^\circ$, $92{=}92{+}0$); real days diverge (day 266 becomes native-invalid; days 84 \& 112 split across arms, 14/16 four-arm agreement). \textbf{Panel C (bottom):} Complete 10-day SMASH--ETAS roster (ETAS/SMASH verdicts ordered native, reuse, split, pooled, exact; P: pass, R: reject; $^*$day 2793 timed out).}
+\label{tab:smash10k}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: Paired 10k SMASH--ETAS (9 completed days: pseudo-obs.\ 5\% 1-tail \% \& 9-day real passes)}} \\
+Grid & Arm & ETAS / SMASH & $\Delta$ (pp) [CI if prespec.] & Omit-1 range & 9d Real (E/S) \\
+\midrule
+RELM & Native / Reuse & 3.70/4.44 \;|\; 14.46/11.11 & $+0.74$ / $-3.35$ & $[-0.5,+3.6]$ / $[-5.2,+0.3]$ & 8/6 \;|\; 7/6 \\
+RELM & Split (prespec.) & 12.05 / 2.22 & $-9.83\,[-15.96,-3.66]$ & $[-12.1,-8.2]$ & 9/7 ($-22.2$) \\
+RELM & Pooled / Exact & 8.43/4.44 \;|\; 7.23/5.56 & $-3.99$ / $-1.67$ & $[-5.5,-1.9]$ / $[-3.2,+0.8]$ & 8/8 \;|\; 9/9 \\
+$0.5^\circ$ & Native / Reuse & 7.23/4.44 \;|\; 7.23/4.44 & $-2.78$ / $-2.78$ & $[-4.5,-1.8]$ & 9/8 \;|\; 9/8 \\
+$0.5^\circ$ & Split / Pooled / Exact & 7.2/5.6 \;|\; 6.0/3.3 \;|\; 4.8/7.8 & $-1.7$ / $-2.7$ / $+3.0$ & all excl.\ 0 & 9/7 \;|\; 9/8 \;|\; 9/8 \\
+QT & Native / Reuse & 3.61/10.00 \;|\; 6.02/12.22 & $+6.39$ / $+6.20$ & $[+4.6,+7.3]$ / $[+5.7,+7.1]$ & 8/4 \;|\; 9/4 \\
+QT & Split / Pooled / Exact & 4.8/6.7 \;|\; 2.4/7.8 \;|\; 2.4/10.0 & $+1.9$ / $+5.4$ / $+7.6$ & all $>0$ & 9/5 \;|\; 9/4 \;|\; 9/5 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel B: Dual-grid Open MIT Neural STPP at 10k/day (\StppDays{} days, 3{,}988 nonempty)}} \\
+Grid \& arm & 5\% 1-tail null (\%) & Inv./abst. & Thm.\ 2 vs.\ held / counts & Flips & Real (16d) \\
+\midrule
+$0.5^\circ$ Native (pyCSEP 0.6.3) & 6.04 (241) & 0.03 (1) & Rem.\ 0.18 vs.\ 0.15 (+0.02) & -- & 1/15/0 (d266) \\
+$0.5^\circ$ LOO ($\tau{=}1$ pair/full; $\tau{=}J$/Br.) & 5.07 / 5.09; 5.12 / 5.39 & 0.00 & Inv.\ 0.03 vs.\ 0.03 (+0.00) & 92 / 76 / 134 & 1/15/0 (d266) \\
+$0.5^\circ$ Split ($\tau{=}1$) / Exact 3-val. & 5.04 / 4.89 (195) & 0.00 / 0.90 & 195+3{,}757+36 (r.5.15) & 170 / -- & 1/15/0 (d266) \\
+\midrule
+$0.1^\circ$ Native (pyCSEP 0.6.3) & \textbf{0.78 (29)} & \textbf{6.27 (250)} & Rem.\ \textbf{15.3/15.6} (IID 8.0) & -- & \textbf{3/12/1} (d266 inv) \\
+$0.1^\circ$ LOO ($\tau{=}1$; $\tau{=}J$ / Brier) & \textbf{5.42 (216)}; 5.42/5.69 & 0.00 & Inv.\ \textbf{5.8/6.4} (IID 2.8) & 120 / 108 / 165 & 3/13; 4/12 Br. \\
+$0.1^\circ$ Split ($\tau{=}1$) / Exact 3-val. & 5.02 / 2.91 (116) & 0.00 / 6.42 & 116+3{,}616+256 (r.5.62) & 313 / -- & 3/13/0 (14/16) \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}llrcccllrccc@{}}
+\toprule
+Day & Date & $n_o$ & RELM (E/S) & $0.5^\circ$ (E/S) & QT (E/S) & Day & Date & $n_o$ & RELM (E/S) & $0.5^\circ$ (E/S) & QT (E/S) \\
+\midrule
+49 & 07-02-19 & 4 & \texttt{RPPPP/RRPPP} & \texttt{PPPPP/PPRPP} & \texttt{RPPPP/RRRRR} & 2352 & 13-06-10 & 3 & \texttt{PPPPP/RRRPP} & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPP} \\
+490 & 08-05-05 & 3 & \texttt{PRPRP/RRPRP} & \texttt{PPPPP/RRRRP} & \texttt{PPPPP/RRRRP} & 3283 & 15-12-28 & 2 & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/RRRRR} \\
+931 & 09-07-20 & 3 & \texttt{PPPPP/PPRPP} & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPP} & 3773 & 17-05-01 & 1 & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPP} \\
+1372 & 10-10-04 & 9 & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPR} & \texttt{PPPPP/RRRRR} & 4312 & 18-10-22 & 3 & \texttt{PRPPP/PPPPP} & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPP} \\
+1862 & 12-02-06 & 2 & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/PPPPP} & \texttt{PPPPP/RRPRR} & 2793$^*$ & 14-08-25 & 4 & \texttt{RRPPP/-----} & \texttt{PPPPP/-----} & \texttt{RRPRR/-----} \\
+\bottomrule
+\end{tabular}
+\end{table}

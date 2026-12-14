@@ -1,0 +1,518 @@
+% Consolidated verified numeric macros (all bound to frozen empirical receipts)
+% --- from numbers.tex ---
+\newcommand{\NativeSecondsLarge}{3.89}
+\newcommand{\RepairSecondsLarge}{0.49}
+\newcommand{\NativeSecondsSmall}{0.216}
+\newcommand{\RepairSecondsSmall}{0.026}
+\newcommand{\RunWallHours}{1.29}
+\newcommand{\RunPanelCpuHours}{61.6}
+
+% --- from shape_numbers.tex ---
+% Generated from the frozen shape and benchmark scoring results.
+% Est = shape estimate (not a measurement); Meas = measured.
+\newcommand{\ShapeEtasDays}{105}
+\newcommand{\ShapeEtasEstMedian}{5.52}
+\newcommand{\ShapeEtasEstInvalid}{0.13}
+\newcommand{\ShapeEtasMeas}{4.33}
+\newcommand{\ShapeEtasMeasLo}{3.18}
+\newcommand{\ShapeEtasMeasHi}{5.71}
+\newcommand{\ShapeEtasMeasInvalid}{1.12}
+\newcommand{\ShapeEtasMeasReuse}{12.9}
+\newcommand{\ShapeGapEtas}{1.2}
+\newcommand{\ShapeMeanCountEtas}{5.3}
+\newcommand{\ShapeEtasOccupiedMin}{3{,}912}
+\newcommand{\ShapeEtasOccupiedMax}{5{,}240}
+\newcommand{\ShapeSmashBanks}{28}
+\newcommand{\ShapeSmashFiveTwelveEstMedian}{22.7}
+\newcommand{\ShapeSmashRetained}{68.5}
+\newcommand{\ShapeSmashRetainedMin}{64.7}
+\newcommand{\ShapeSmashRetainedMax}{71.1}
+\newcommand{\ShapeBankSmashFiveTwelveRejected}{0}
+\newcommand{\ShapeBankSmashFiveTwelveValid}{524}
+\newcommand{\ShapeBankSmashFiveTwelveInvalid}{47.4}
+\newcommand{\ShapeBankSmashOneTwoEightValid}{173}
+\newcommand{\ShapeBankSmashOneTwoEightInvalid}{82.6}
+\newcommand{\ShapeBankSmashTwoKValid}{880}
+\newcommand{\ShapeBankSmashTwoKInvalid}{11.7}
+\newcommand{\ShapeBankEtasFiveTwelveInvalid}{9.1}
+
+% --- from v12_numbers.tex ---
+\newcommand{\RankNonComplement}{2,292}
+\newcommand{\RankChangedTwo}{3}
+\newcommand{\RankChangedDaily}{3}
+\newcommand{\MissingRELMNative}{-20,-10}
+\newcommand{\MissingRELMExact}{-10,0}
+\newcommand{\BatchDayHalfP}{0.433}
+\newcommand{\BatchDayTenthP}{0.877}
+\newcommand{\BatchDayHalfJS}{0.142}
+\newcommand{\BatchDayTenthJS}{0.804}
+\newcommand{\BatchCountP}{0.979}
+\newcommand{\BatchHalfP}{0.204}
+\newcommand{\BatchTenthP}{0.602}
+
+% --- from v15_numbers.tex ---
+\newcommand{\ItalyMatchedVFourteen}{\(-2.64\ [-7.54, +2.76]\)}
+\newcommand{\ItalyNominalVFourteen}{\(+1.81\ [-0.67, +4.40]\)}
+\newcommand{\CaliforniaNominalVFourteen}{\(+13.68\ [+1.76, +22.11]\)}
+\newcommand{\CaliforniaMatchedVFourteen}{\(+16.31\ [-2.23, +33.29]\)}
+\newcommand{\CaliforniaZeroVFourteen}{162/3,000}
+\newcommand{\CaliforniaHalfVFourteen}{753/3,000}
+\newcommand{\CaliforniaCalCIVFourteen}{\([0.00, 4.91]\)\%}
+\newcommand{\ItalyQuadtreeLeavesVFifteen}{397}
+\newcommand{\LandsatFourBandDupPctVFifteen}{31.4\%}
+\newcommand{\MissingBlockNativeVFifteen}{\([-20, -10]\)}
+\newcommand{\MissingQuadNativeVFifteen}{\([-40, -30]\)}
+\newcommand{\MissingQuadPooledVFifteen}{\([-50, -40]\)}
+\newcommand{\MissingQuadExactVFifteen}{\([-40, -30]\)}
+
+% --- from v21_numbers.tex ---
+\newcommand{\TwoTailNatPass}{874}
+\newcommand{\TwoTailSymPass}{876}
+\newcommand{\TwoTailFlips}{64}
+\newcommand{\TwoTailAddedPass}{69}
+\newcommand{\TwoTailAddedHigh}{4}
+\newcommand{\EtasTenkProcHours}{256.3}
+\newcommand{\ItalyShufNullAll}{9.07}
+\newcommand{\ItalyShufNullOne}{5.20}
+\newcommand{\ItalyShufNullThree}{12.91}
+\newcommand{\CaClusterTExclCount}{2}
+\newcommand{\CaQuadTwoTailClusterT}{[+0.34, +27.03]}
+\newcommand{\KdeLandsatDiffSd}{+49.44\pm3.67}
+\newcommand{\GmmLandsatDiffSd}{+2.87\pm2.23}
+\newcommand{\EcodShuttleMixNat}{1.55}
+\newcommand{\EcodShuttleMixSplit}{1.44}
+\newcommand{\EcodShuttleSingleNat}{4.70}
+\newcommand{\EcodShuttleSingleSplit}{4.96}
+\newcommand{\EcodShuttleSingleDet}{62.52}
+\newcommand{\BrierTenkLowNoRem}{30}
+\newcommand{\BrierTenkLowRem}{23}
+\newcommand{\BrierTenkLowAll}{53}
+\newcommand{\BrierTenkPass}{881}
+\newcommand{\BrierTenkFlips}{51}
+\newcommand{\SynthBrierShiftRand}{17.55}
+\newcommand{\SynthBrierShiftThreeVal}{11.50}
+\newcommand{\SynthLogShiftRand}{8.15}
+\newcommand{\EcodLandsatMixNat}{0.00}
+\newcommand{\EcodLandsatMixSplit}{0.00}
+\newcommand{\EcodLandsatMixDet}{11.82}
+\newcommand{\EcodLandsatMixDetSd}{1.31}
+\newcommand{\EcodLandsatPureNat}{5.26}
+\newcommand{\EcodLandsatPureSplit}{4.50}
+\newcommand{\EcodLandsatPureDiffSd}{+0.76\pm1.34}
+\newcommand{\EcodLandsatSingleNat}{5.26}
+\newcommand{\EcodLandsatSingleSplit}{4.78}
+\newcommand{\EcodLandsatSingleDiffSd}{+0.48\pm1.47}
+\newcommand{\EcodLandsatSingleDet}{51.60}
+\newcommand{\EcodLandsatSingleDetSd}{2.63}
+\newcommand{\LofLandsatNat}{5.52}
+\newcommand{\LofLandsatSplit}{5.42}
+\newcommand{\KnnLandsatNat}{5.38}
+\newcommand{\KnnLandsatSplit}{5.07}
+\newcommand{\TenkTauJFlips}{30}
+\newcommand{\TenkTauJPass}{888}
+\newcommand{\TenkTauJLowNoRem}{19}
+\newcommand{\TenkTauJLowRem}{26}
+\newcommand{\TenkTauJLowAll}{45}
+\newcommand{\TenkBrierWithinCancel}{44}
+\newcommand{\TenkLogVsBrierFlips}{79}
+\newcommand{\TenkLogVsTauJFlips}{40}
+\newcommand{\TenkTauJVsBrierFlips}{41}
+\newcommand{\TenkNatVsSplitFlips}{57}
+\newcommand{\TenkRegTests}{910}
+\newcommand{\TenkRidgeTests}{70}
+\newcommand{\TenkRegLogFlips}{64}
+\newcommand{\TenkRidgeLogFlips}{0}
+\newcommand{\TenkRidgeBrierFlips}{7}
+\newcommand{\SynthExactLogShiftRand}{14.65}
+\newcommand{\SynthExactBrierShiftRand}{14.60}
+\newcommand{\SynthExactBrierShiftThreeVal}{1.30}
+\newcommand{\SynthCountShiftPooledLogRand}{0.95}
+\newcommand{\SynthCountShiftPooledLogThreeVal}{0.00}
+\newcommand{\SynthCountShiftPooledBrierRand}{21.45}
+\newcommand{\SynthCountShiftPooledBrierThreeVal}{17.85}
+\newcommand{\SynthCountShiftExactLogRand}{5.25}
+\newcommand{\SynthCountShiftExactBrierRand}{5.25}
+\newcommand{\SynthCountShiftExactBrierThreeVal}{0.00}
+\newcommand{\SynthNullUniformBrierNFour}{17.6}
+\newcommand{\SynthNullUniformBrierNFive}{62.4}
+\newcommand{\SynthNullUniformBrierNSixPlus}{37.5}
+\newcommand{\ForwardItalyPrimaryDiff}{+3.13}
+\newcommand{\ForwardItalyPrimaryCI}{[-0.80, +9.84]}
+\newcommand{\ItalyNominalThreeValDiff}{-0.22}
+\newcommand{\ItalyNominalThreeValCI}{[-2.48, +1.72]}
+\newcommand{\CaQuadNomThreeValYearCI}{[-13.08, +4.92]}
+\newcommand{\CaQuadMatchThreeValYearCI}{[-9.62, +19.13]}
+
+% --- Verified V21 Phase 1 receipt-backed macros ---
+\newcommand{\TenkFactReuseInter}{-3.98}
+\newcommand{\TenkFactSplitInter}{-0.92}
+\newcommand{\TenkUMargNatVsLog}{64.07}
+\newcommand{\TenkUMargNatVsTauJ}{29.86}
+\newcommand{\TenkUMargNatVsBrier}{51.26}
+\newcommand{\TenkUMargLogVsBrier}{78.81}
+\newcommand{\TenkUMargLogVsTauJ}{40.21}
+\newcommand{\EcodParityChecks}{4{,}350}
+\newcommand{\EcodFullGradNatRange}{5.26\%$\to$0.24\%}
+\newcommand{\EcodFullGradPointRange}{4.77--4.79\%}
+\newcommand{\SbiKdeReuseNullRange}{15.20--99.95\%}
+\newcommand{\SbiKdeRecalPowRange}{4.85--21.45\%}
+\newcommand{\SbiKdeRepPowRange}{31.45--50.60\%}
+\newcommand{\SbiSbcInclRange}{21.75--44.25\%}
+\newcommand{\SbiSbcRandRange}{4.60--6.60\%}
+\newcommand{\SbiSbcAbstRange}{44.90--85.30\%}
+
+% --- from v27_numbers.tex ---
+% Verified receipt-derived numeric macros (0 placeholders).
+% Derived from frozen audit receipts (Theorem 2, Contiguous Prop. 6, Open STPP, DIF mixed-batch ablation, Exact SBC, V27 parity & zero-pad).
+
+\newcommand{\ThmTwoSynthMaxErrPP}{0.51}
+\newcommand{\ThmTwoSynthRemMaxErrPP}{0.54}
+\newcommand{\ThmTwoSmashFiveTwelvePred}{45.40}
+\newcommand{\ThmTwoSmashFiveTwelveMeas}{47.44}
+\newcommand{\ThmTwoSmashFiveTwelveRho}{76.59}
+\newcommand{\ThmTwoSmashDailyPred}{42.96}
+\newcommand{\ThmTwoSmashDailyReal}{53.85}
+\newcommand{\ThmTwoEtasTenkPred}{0.90}
+\newcommand{\ThmTwoEtasTenkMeas}{1.12}
+\newcommand{\ThmTwoEtasTenkRho}{4.41}
+\newcommand{\ThmTwoItThreeSixFourPred}{7.80}
+\newcommand{\ThmTwoItThreeSixFourMeas}{7.94}
+\newcommand{\ThmTwoStppTenkPred}{0.03}
+\newcommand{\ThmTwoStppTenkRemPred}{0.17}
+\newcommand{\ThmTwoStppTenkRemMeas}{0.14}
+\newcommand{\ThmTwoStppSingleInv}{0.07}
+\newcommand{\ThmTwoStppTenkMeas}{0.03}
+\newcommand{\ThmTwoStppTenkRho}{0.24}
+\newcommand{\ThmTwoStppInvDiffPP}{+0.0057}
+\newcommand{\ThmTwoStppInvCI}{[-0.0488, +0.0361]}
+\newcommand{\ThmTwoNsFiveTwelvePred}{67.39}
+\newcommand{\ThmTwoNsFiveTwelveMeas}{67.84}
+\newcommand{\ThmTwoNsTwoKPred}{23.53}
+\newcommand{\ThmTwoNsTwoKMeas}{23.46}
+
+% Contiguous Proposition 6 (contiguous_hybrid_v24.json / contiguous_hybrid_v25.json)
+\newcommand{\FeasHybItNullRand}{4.92}
+\newcommand{\FeasHybItNullThree}{4.19}
+\newcommand{\FeasHybItShiftRand}{11.62}
+\newcommand{\FeasHybItShiftThreeRand}{14.10}
+\newcommand{\FeasHybItShiftThreeTV}{8.91}
+\newcommand{\FeasHybItNullThreeVal}{0.89}
+\newcommand{\FeasHybItNullThreeValN}{8}
+\newcommand{\FeasHybItNullAbst}{12.95}
+\newcommand{\FeasHybItShiftThreeVal}{3.68}
+\newcommand{\FeasHybItShiftThreeValN}{33}
+\newcommand{\FeasHybItShiftAbst}{23.33}
+\newcommand{\FeasHybItShiftCov}{76.67}
+\newcommand{\FeasHybItSmallAbst}{0.00}
+\newcommand{\FeasHybCaNullCov}{90.81}
+\newcommand{\FeasHybCaNullTV}{2.81}
+\newcommand{\FeasHybCaNullRisk}{3.09}
+\newcommand{\FeasHybCaNullRand}{4.99}
+\newcommand{\FeasHybCaCountUpLogRand}{5.38}
+\newcommand{\FeasHybCaCountUpBrierRand}{4.65}
+\newcommand{\FeasHybCaShiftCov}{61.55}
+\newcommand{\FeasHybCaShiftRisk}{56.55}
+\newcommand{\FeasHybCaShiftThreeVal}{34.81}
+\newcommand{\FeasHybCaShiftRand}{50.46}
+\newcommand{\FeasHybCaShiftAbst}{38.45}
+\newcommand{\FeasHybCaActiveTV}{49.17}
+\newcommand{\FeasHybCaActiveRand}{63.77}
+\newcommand{\FeasHybCountShiftLogRand}{4.14}
+\newcommand{\FeasHybCountShiftLogTV}{0.00}
+\newcommand{\FeasHybCountShiftBrierRand}{7.96}
+\newcommand{\FeasHybCountShiftBrierTV}{2.75}
+\newcommand{\PooledCountShiftBrierRand}{21.85}
+\newcommand{\PooledCountShiftBrierTV}{17.85}
+\newcommand{\FixedCountShiftBrierRand}{14.99}
+\newcommand{\FixedCountShiftBrierTV}{10.00}
+
+% Open MIT Chronological Neural STPP exact denominators & paired bootstrap
+\newcommand{\StppDays}{27}
+\newcommand{\StppCatalogsPerDay}{10{,}000}
+\newcommand{\StppTotalCatalogs}{275{,}400}
+\newcommand{\StppPseudoTests}{3{,}988}
+\newcommand{\StppPseudoUsable}{3{,}987}
+\newcommand{\StppSimMaxTime}{0.079\,s}
+\newcommand{\StppSimTotalTime}{0.83\,s}
+\newcommand{\StppSimMeanTime}{0.031\,s/day}
+\newcommand{\StppWallTime}{145.2\,s}
+\newcommand{\StppBoundaryPct}{9.03}
+\newcommand{\StppNatOneTail}{6.04}
+\newcommand{\StppNatInv}{0.03}
+\newcommand{\StppLooLogPairedPct}{5.07}
+\newcommand{\StppLooLogOneTail}{5.09}
+\newcommand{\StppLooTauJOneTail}{5.12}
+\newcommand{\StppLooBrierOneTail}{5.39}
+\newcommand{\StppSplitOneTail}{5.04}
+\newcommand{\StppExactOneTail}{4.89}
+\newcommand{\StppExactAbst}{0.90}
+\newcommand{\StppFlipsPooled}{92}
+\newcommand{\StppFlipsSplit}{170}
+\newcommand{\StppFlipsBrier}{134}
+\newcommand{\StppRealNonempty}{16}
+\newcommand{\StppEmptyStratumN}{4}
+\newcommand{\StppEmptyStratumPct}{0.10}
+\newcommand{\StppEvaluableN}{3{,}984}
+\newcommand{\StppExactThreeValRejN}{195}
+\newcommand{\StppExactThreeValPassN}{3{,}757}
+\newcommand{\StppExactThreeValAbstN}{36}
+\newcommand{\StppExactRankAbstN}{32}
+\newcommand{\StppExactUnderpowN}{10}
+\newcommand{\StppExactTieStraddleN}{22}
+\newcommand{\StppExactRandRejN}{205}
+\newcommand{\StppExactRandPct}{5.15}
+\newcommand{\StppNatMinusLooPP}{+0.978}
+\newcommand{\StppNatMinusLooCINinetyFive}{[+0.558, +1.429]}
+\newcommand{\StppNatMinusLooCINinetyNine}{[+0.433, +1.576]}
+
+% GPU NPE & Exact-Exchangeable SBC
+\newcommand{\NpeWallTime}{295.5\,s}
+\newcommand{\NpeKdeReuseRange}{5.0--90.1\%}
+\newcommand{\NpeKdeSplitRange}{3.0--5.8\%}
+\newcommand{\NpeKdeLooRange}{4.3--5.8\%}
+\newcommand{\NpeKdeRecalLgRange}{5.5--9.1\%}
+\newcommand{\NpeKdeMisSplitRange}{12.7--99.9\%}
+\newcommand{\NpeKdeMisLooRange}{23.7--100.0\%}
+\newcommand{\NpeLcstReuseRange}{4.1--9.3\%}
+\newcommand{\NpeLcstSplitRange}{2.5--5.6\%}
+\newcommand{\NpeLcstMisSplitRange}{28.5--90.9\%}
+\newcommand{\NpeTarpInclRange}{4.5--6.1\%}
+\newcommand{\NpeTarpRandRange}{4.5--6.4\%}
+\newcommand{\NpeSbcInclRange}{0.0\%}
+\newcommand{\NpeSbcRandRange}{3.4--5.6\%}
+\newcommand{\NpeSbcAbstRange}{17.6--24.0\%}
+
+% PyOD 12-detector, dual ECOD/COPOD, and two-bug DIF mixed-batch ablation
+\newcommand{\PyodWallTime}{173.4\,s}
+\renewcommand{\EcodParityChecks}{21{,}060}
+\newcommand{\CopodParityChecks}{21{,}060}
+\newcommand{\CopodUnitChecks}{1{,}400}
+\newcommand{\DeepNeuralNatRange}{0.2--20.8\%}
+\newcommand{\DeepNeuralNatAllSixRange}{0.2--26.0\%}
+\newcommand{\DeepNeuralSplitRange}{3.6--5.3\%}
+\renewcommand{\EcodFullGradNatRange}{5.26\%$\to$0.24\%}
+\newcommand{\CopodFullGradNatRange}{5.35\%$\to$0.00\%}
+\renewcommand{\EcodFullGradPointRange}{4.77--4.79\%}
+\newcommand{\CopodFullGradPointRange}{5.12--5.16\%}
+
+\newcommand{\DifShNatNullMean}{0.25}
+\newcommand{\DifShNatNullSd}{0.02}
+\newcommand{\DifShNatDetMean}{2.02}
+\newcommand{\DifShNatDetSd}{2.06}
+\newcommand{\DifShSplitNullMean}{5.35}
+\newcommand{\DifShSplitNullSd}{0.21}
+\newcommand{\DifShBatchShiftMean}{0.0631}
+\newcommand{\DifShBatchShiftSd}{0.0032}
+\newcommand{\DifPwShSplitNull}{3.6}
+\newcommand{\DifPwShSplitDet}{83.3}
+\newcommand{\DifPwShCohortDet}{83.8}
+\newcommand{\DifPwLsSplitNull}{4.9}
+\newcommand{\DifPwLsSplitDet}{84.7}
+\newcommand{\DifPwLsNativeNull}{11.2}
+\newcommand{\DifPwBcNativeNull}{24.1}
+\newcommand{\DifPwBcSplitNull}{4.0}
+\newcommand{\DifPwWineDet}{27.0}
+\newcommand{\DifPwMaxDelta}{2.78{\times}10^{-16}}
+\newcommand{\LunarShNatNullMean}{15.97}
+\newcommand{\LunarShNatNullSd}{13.00}
+\newcommand{\LunarShSplitNullMean}{5.22}
+\newcommand{\LunarShSplitDetMean}{96.84}
+\newcommand{\AeShNatNullMean}{5.39}
+\newcommand{\AeShSplitNullMean}{5.40}
+\newcommand{\AeShSplitDetMean}{78.99}
+\newcommand{\SvddShNatNullMean}{5.30}
+\newcommand{\SvddShSplitNullMean}{5.22}
+\newcommand{\SvddShSplitDetMean}{58.00}
+
+% Italy 364d date-equal Theorem 2 reconciliation
+\newcommand{\ThmTwoItDateEqPred}{8.04}
+\newcommand{\ThmTwoItDateEqMeas}{7.87}
+
+% --- Authoritative packaged receipt SHA-256 macros (Table M.1) ---
+\newcommand{\ShaTheoryAudit}{c4259242b4b13456a94955dfd105a1e4842be575787eb7d6d0d850cc883fcc39}
+\newcommand{\ShaNeuralStpp}{c575fb5a95ebc360281e98bca3818e4ad09cdbb0907c9973e0a03c208d6fce55}
+\newcommand{\ShaPyodTwelve}{ec11e933dad061cf932541f4506ee9d4b1bb957d9f00f8d47f91e338cf389234}
+\newcommand{\ShaNeuralSbi}{1d56956272c3ef0b64daa3f8b72c78d869505d8b317e9b94061676cc42adb8ab}
+\newcommand{\ShaTheoryVTwoThree}{3528fa84558905b40175b6e4339d691dd5ab23ad807a836be552d4058a442627}
+\newcommand{\ShaSbcUnifiedVTwoThree}{55f82a84c1557ed75baf731c5ace799becd9e6ced798cdbbb1952da163517c50}
+\newcommand{\ShaStppDetailsVTwoThree}{5a3f2fd5819239cdbddbc2fc9df9de57fcfecee79bdecba7aae701474f0e3032}
+\newcommand{\ShaDifDiagnosisVTwoThree}{f9e5cbd25d858ee7dd7e494828a7d29f9107026e91a17b4603e8505f9a9b161f}
+\newcommand{\ShaContiguousHybridVTwoFour}{50993aa37d721ba73ee52f135add3a4803850bb9f729a487b0a551c6159ee033}
+\newcommand{\ShaSbcExactVTwoFour}{9f7859a72d3a61d850ee1246da765e801c22b7ef318d5e8294d7b272ab2e5585}
+\newcommand{\ShaDifMixedAblationVTwoFour}{31b9757a82e2b800a82176a4252bdc1dd730439c4d5ef34cb4585200405764ab}
+
+% --- Dual-grid Open MIT Chronological Neural STPP (stpp_fine_grid_v25.json) ---
+\newcommand{\StppCoarseRemPred}{0.175}
+\newcommand{\StppCoarseRemHeld}{0.152}
+\newcommand{\StppCoarseRemDiffPP}{+0.023}
+\newcommand{\StppCoarseRemCI}{[-0.083, +0.106]}
+\newcommand{\StppCoarseInvPred}{0.031}
+\newcommand{\StppCoarseInvHeld}{0.028}
+\newcommand{\StppCoarseInvDiffPP}{+0.003}
+\newcommand{\StppCoarseInvCI}{[-0.057, +0.036]}
+\newcommand{\StppCoarseThmOneRem}{0.166}
+\newcommand{\StppCoarseThmOneInv}{0.056}
+
+\newcommand{\StppFineSupport}{6{,}257.0}
+\newcommand{\StppFineInvN}{250}
+\newcommand{\StppFineInvPct}{6.27}
+\newcommand{\StppFineUsableN}{3{,}738}
+\newcommand{\StppFineNatRejN}{29}
+\newcommand{\StppFineNatRejPct}{0.78}
+\newcommand{\StppFineLooRejN}{216}
+\newcommand{\StppFineLooRejPct}{5.42}
+\newcommand{\StppFineBrierRejN}{227}
+\newcommand{\StppFineBrierRejPct}{5.69}
+\newcommand{\StppFineSplitRejN}{200}
+\newcommand{\StppFineSplitRejPct}{5.02}
+\newcommand{\StppFineExactRejN}{116}
+\newcommand{\StppFineExactRejPct}{2.91}
+\newcommand{\StppFineExactAbstPct}{6.42}
+\newcommand{\StppFineRemPred}{15.29}
+\newcommand{\StppFineRemHeld}{15.65}
+\newcommand{\StppFineRemDiffPP}{-0.36}
+\newcommand{\StppFineRemCI}{[-1.33, +0.55]}
+\newcommand{\StppFineEvtPred}{17.48}
+\newcommand{\StppFineEvtHeld}{17.49}
+\newcommand{\StppFineEvtCI}{[-0.87, +0.81]}
+\newcommand{\StppFineInvPred}{5.77}
+\newcommand{\StppFineInvHeld}{6.40}
+\newcommand{\StppFineInvDiffPP}{-0.63}
+\newcommand{\StppFineInvCI}{[-1.55, +0.24]}
+\newcommand{\StppFineThmOneRem}{7.96}
+\newcommand{\StppFineThmOneInv}{2.79}
+\newcommand{\StppFineFlipsLoo}{120}
+\newcommand{\StppFineFlipsTauJ}{108}
+\newcommand{\StppFineFlipsSplit}{313}
+\newcommand{\StppFineFlipsBrier}{165}
+
+% Full-test-set matched DIF & Breast Cancer saturation (dif_full_test_v25.json)
+\newcommand{\DifFullShPwSplitNull}{5.42}
+\newcommand{\DifFullShPwSplitDet}{85.01}
+\newcommand{\DifFullShPwHeldNull}{5.45}
+\newcommand{\DifFullShPwAuroc}{96.6}
+\newcommand{\DifFullShRawMixNull}{14.22}
+\newcommand{\DifFullShRawMixDet}{70.94}
+\newcommand{\DifFullLsPwSplitNull}{4.97}
+\newcommand{\DifFullLsPwSplitDet}{85.67}
+\newcommand{\DifFullLsPwNatNull}{11.27}
+\newcommand{\DifFullLsPwAuroc}{97.8}
+\newcommand{\DifFullLsRawPureDet}{20.82}
+\newcommand{\DifFullBcPwSplitNull}{3.96}
+\newcommand{\DifFullBcPwSplitDet}{8.35}
+\newcommand{\DifFullBcPwNatNull}{24.11}
+\newcommand{\DifFullBcPwAuroc}{73.3}
+\newcommand{\DifFullBcHOneAuroc}{98.3}
+\newcommand{\DifFullBcHTwoAuroc}{88.9}
+\newcommand{\DifFullBcReprAuroc}{71.2}
+\newcommand{\DifFullBcSatHTwoRef}{82.9}
+\newcommand{\DifFullWnPwRandNull}{4.56}
+\newcommand{\DifFullWnPwRandDet}{27.60}
+\newcommand{\DifFullWnPwAuroc}{82.8}
+
+% Delivered receipt SHA-256 macros (synced to delivered bundle bytes)
+\newcommand{\ShaClusteredAuditProtoPublic}{d0b615a4811e5897c100aff4bf7a535eb68911e79f1fda22a3ee7c957a217e84}
+\newcommand{\ShaPairedBenchProtoPublic}{3585030a9c9e4290a04f2871f76f75448fc5450d7d14406efcc13c59391cb0f8}
+\newcommand{\ShaClusteredAuditReceiptPublic}{e26e6176f3c8f371cf953711fc58e48a881c7ba4c92a4d0859cb10c532d74fb9}
+\newcommand{\ShaContiguousHybridVTwoFive}{0b5431108374bb64545a74be3c55539bbf72bff296fbe1f1bacd9601a88e81dd}
+\newcommand{\ShaStppFineGridVTwoFive}{bad6024a592e2171fb9f41bd09fd2c750a0d32865c676f7a3a8ddb43f11bce0d}
+\newcommand{\ShaDifFullTestVTwoFive}{5a36eeeea753cf34cdfbbf57cc45127f809945752feba3e2fc96b37e5ab1a713}
+
+% STPP paired usable, API parity, Controlled 5-arm DIF intervention
+\newcommand{\StppFineUsableLooRejN}{9}
+\newcommand{\StppFineUsableLooRejPct}{0.24}
+\newcommand{\StppFineNatMinusLooPP}{+0.54}
+\newcommand{\StppFineNatMinusLooCI}{[0.00, +1.28]}
+\newcommand{\StppFineInvPooledPred}{5.68}
+\newcommand{\StppFineInvPooledHeld}{6.27}
+
+\newcommand{\DifFullBcPwRandDet}{9.89}
+\newcommand{\DifFullBcPwMatchDet}{11.7}
+\newcommand{\DifIntBcTanhQuarterAuroc}{81.2}
+\newcommand{\DifIntBcTanhQuarterDet}{28.3}
+\newcommand{\DifIntBcTanhTenthAuroc}{92.0}
+\newcommand{\DifIntBcTanhTenthDet}{60.3}
+\newcommand{\DifIntBcReluAuroc}{95.4}
+\newcommand{\DifIntBcReluDet}{77.7}
+\newcommand{\DifIntBcLinAuroc}{95.0}
+\newcommand{\DifIntBcLinDet}{75.7}
+\newcommand{\DifIntLsTanhTenthAuroc}{99.0}
+\newcommand{\DifIntLsTanhTenthDet}{97.8}
+\newcommand{\DifIntShTanhTenthAuroc}{98.7}
+\newcommand{\DifIntShTanhTenthDet}{93.8}
+\newcommand{\DifIntWallTime}{484.9\,s}
+
+\newcommand{\ShaApiParityVTwoSix}{f885586c9f6ac70fed5733449c11b2cc45e7ffa815fd0755c31d4a6de213dab0}
+\newcommand{\ShaDifInterventionVTwoSix}{f052f6b207cdf42ee345bbb591dfabed5f9164a8411ba908de26a9e90de6035f}
+
+% --- V27 Verified Macros (API parity accepted + Dual-grid STPP parity & Thm. 2 zero-padding) ---
+\newcommand{\StppParityWallTime}{143.4\,s}
+\newcommand{\StppParityScores}{119{,}006{,}348}
+\newcommand{\StppCoarseZeroPadRemPred}{0.127}
+\newcommand{\StppCoarseZeroPadRemHeld}{0.105}
+\newcommand{\StppCoarseZeroPadRemDiffPP}{+0.022}
+\newcommand{\StppCoarseZeroPadRemCI}{[-0.048, +0.078]}
+\newcommand{\StppFineZeroPadRemPred}{11.219}
+\newcommand{\StppFineZeroPadRemHeld}{11.477}
+\newcommand{\StppFineZeroPadRemDiffPP}{-0.257}
+\newcommand{\StppFineZeroPadRemCI}{[-0.978, +0.421]}
+\newcommand{\StppFineZeroPadInvPred}{4.200}
+\newcommand{\StppFineZeroPadInvHeld}{4.630}
+\newcommand{\StppFineZeroPadInvDiffPP}{-0.430}
+\newcommand{\StppFineZeroPadInvCI}{[-1.062, +0.184]}
+
+\newcommand{\ShaApiParityVTwoSeven}{fadee7cf2a0591632ee4c7ab6b97bebd653df50682a3d63d913de8f34a54c0d2}
+\newcommand{\ShaStppParityZeropadVTwoSeven}{fe988a374edb203568a73fb8b0aa3edacbfcaa45509fc899936bf7522ca41e8b}
+
+% --- Decoupled SBI factorial, paired inference, and discrete-null SBC ---
+% Two-decimal displays use decimal ROUND_HALF_UP on the frozen receipt values.
+\newcommand{\SbiPureBudgetPP}{-0.14}
+\newcommand{\SbiPureBudgetCI}{[-0.40{,}+0.13]}
+\newcommand{\SbiPureBudgetP}{0.32}
+\newcommand{\SbiPureShiftPP}{+5.25}
+\newcommand{\SbiPureShiftCI}{[+4.73{,}+5.77]}
+\newcommand{\SbiShiftBudgetPP}{-2.23}
+\newcommand{\SbiShiftBudgetCI}{[-2.69{,}-1.76]}
+\newcommand{\SbiCrossFitPP}{+10.37}
+\newcommand{\SbiCrossFitCI}{[+9.35{,}+11.38]}
+\newcommand{\SbiCrossCalPP}{+39.33}
+\newcommand{\SbiCrossCalCI}{[+38.47{,}+40.25]}
+\newcommand{\SbiCrossMisPP}{+49.70}
+\newcommand{\SbiCrossMisCI}{[+48.78{,}+50.62]}
+\newcommand{\SbiTwoKEqualChi}{43.80}
+\newcommand{\SbiTwoKDiscreteChi}{9.01}
+\newcommand{\SbiTwoKDiscreteP}{0.436}
+\newcommand{\SbiPooledEqualChi}{26.11}
+\newcommand{\SbiPooledDiscreteChi}{10.20}
+\newcommand{\SbiPooledDiscreteP}{0.335}
+\newcommand{\SbiShiftChi}{3{,}822.86}
+\newcommand{\SbiHistChi}{19.375}
+\newcommand{\SbiHistP}{0.0222}
+\newcommand{\SbiHistSLCPChi}{35.4}
+\newcommand{\SbiDeltaBound}{0.001238072117}
+\newcommand{\SbiTailLower}{0.33386}
+\newcommand{\SbiTailUpper}{0.33486}
+
+% --- V32 5-seed decoupled SBI & equal-batch PyOD 3.6.9 macros ---
+\newcommand{\SbiFiveCalFullMean}{3.92}
+\newcommand{\SbiFiveCalFullSD}{0.12}
+\newcommand{\SbiFiveCalShortMean}{3.96}
+\newcommand{\SbiFiveShiftFullMean}{9.26}
+\newcommand{\SbiFiveMisShortMean}{6.81}
+\newcommand{\SbiFivePureBudgetPP}{+0.03}
+\newcommand{\SbiFivePureBudgetTCI}{[-0.10{,}+0.17]}
+\newcommand{\SbiFivePureShiftPP}{+5.34}
+\newcommand{\SbiFivePureShiftTCI}{[+4.97{,}+5.71]}
+\newcommand{\SbiFiveShiftBudgetPP}{-2.48}
+\newcommand{\SbiFiveShiftBudgetTCI}{[-2.79{,}-2.17]}
+\newcommand{\SbiFiveCrossCalPP}{+40.14}
+\newcommand{\SbiFiveCrossMisPP}{+49.80}
+\newcommand{\SbiFiveCrossFitPP}{+9.66}
+\newcommand{\SbiFiveCrossFitTCI}{[+8.90{,}+10.42]}
+\newcommand{\SbiFiveTwoKEqChi}{180.70}
+\newcommand{\SbiFiveTwoKDiscChi}{22.03}
+\newcommand{\SbiFiveStratEqChi}{233.59}
+\newcommand{\SbiFiveStratDiscChi}{63.34}
+\newcommand{\SbiFiveStratShiftChi}{18{,}478.60}
+\newcommand{\SbiExactLambdaMax}{0.0011885033}
+

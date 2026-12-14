@@ -1,0 +1,49 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Clustered real-model ETAS and SMASH evaluation at $\alpha=0.05$. \textbf{Panel A (top):} Pre-registered long windows (256 catalogs/bank; CA: 681 weekly + 28 aftershock days = 705 unique; IT: 679 weekly + 42 aftershock days = 715 unique; 95\% day-bootstrap CIs; native invalid \% in parentheses; real days are descriptive). \textbf{Panel B (middle):} Single-day clustered pseudo-observations (1~Jan 2007; 932 nonempty ETAS / 997 SMASH conditional on one bank pair $A,B$) plus 100 independent ETAS bank pairs (95\% bank-pair bootstrap CIs). \textbf{Panel C (bottom):} Fourteen real forecast days (13 applicable, 256 catalogs/bank; rejections/valid days, native invalid days in parentheses).}
+\label{tab:long}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Correct-model pseudo-observations} & \multicolumn{2}{c}{Real observations (descriptive)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Arm (Panel A) & All days & Aftershock windows & All days & Most active third \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{California, 705 days, 2007--2020 (6{,}570 / 280 / 644 / 225 applicable tests)}} \\
+Native (invalid) & 1.2 {\footnotesize[0.9, 1.5]} (8.7) & 1.1 {\footnotesize[0.0, 2.5]} (0.0) & 1.9 {\footnotesize[0.9, 3.1]} (12.0) & 4.7 {\footnotesize[1.9, 7.8]} (6.2) \\
+Reuse $A\cup B$ & 54.2 {\footnotesize[52.9, 55.7]} & 23.2 {\footnotesize[20.0, 26.4]} & 55.3 {\footnotesize[51.4, 59.0]} & 40.9 {\footnotesize[34.2, 47.1]} \\
+Split & 4.9 {\footnotesize[4.3, 5.4]} & 2.9 {\footnotesize[1.1, 4.6]} & 7.5 {\footnotesize[5.5, 9.5]} & 8.0 {\footnotesize[4.5, 11.7]} \\
+Symmetric & 5.1 {\footnotesize[4.6, 5.7]} & 4.3 {\footnotesize[2.1, 6.8]} & 6.8 {\footnotesize[4.9, 8.8]} & 10.2 {\footnotesize[6.3, 14.3]} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Italy, 715 days, 2012--2024 (5{,}794 / 420 / 560 / 211 applicable tests)}} \\
+Native (invalid) & 0.3 {\footnotesize[0.2, 0.5]} (25.4) & 1.0 {\footnotesize[0.2, 1.9]} (0.0) & 0.0 {\footnotesize[0.0, 0.0]} (27.5) & 0.0 {\footnotesize[0.0, 0.0]} (15.2) \\
+Reuse $A\cup B$ & 62.0 {\footnotesize[60.4, 63.6]} & 26.4 {\footnotesize[22.6, 30.5]} & 59.1 {\footnotesize[55.2, 63.0]} & 43.6 {\footnotesize[36.9, 49.8]} \\
+Split & 4.8 {\footnotesize[4.3, 5.4]} & 4.0 {\footnotesize[2.4, 5.7]} & 4.1 {\footnotesize[2.5, 5.8]} & 2.4 {\footnotesize[0.5, 4.7]} \\
+Symmetric & 5.5 {\footnotesize[4.9, 6.0]} & 4.3 {\footnotesize[2.9, 6.0]} & 5.0 {\footnotesize[3.2, 6.9]} & 6.2 {\footnotesize[3.0, 9.8]} \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model (Panel B) & Catalogs & Native (inv.) & Reuse $A\cup B$ & Split & Symmetric \\
+\midrule
+ETAS (1~Jan 2007) & 128 & 0.0 (21.4) & 79.7 & 4.1 & 2.9 \\
+ETAS (1~Jan 2007) & 512 & 0.0 (9.1) & 58.8 & 4.6 & 3.1 \\
+ETAS (1~Jan 2007) & 2{,}048 & 3.6 (3.6) & 34.8 & 3.9 & 4.3 \\
+SMASH (1~Jan 2007) & 128 & 0.0 (82.6) & 99.1 & 5.7 & 4.7 \\
+SMASH (1~Jan 2007) & 512 & 0.0 (47.4) & 96.0 & 6.7 & 5.2 \\
+SMASH (1~Jan 2007) & 2{,}048 & 0.0 (11.7) & 76.7 & 4.5 & 4.9 \\
+ETAS, 100 indep.\ pairs & 512 & 0.0 (10.4) & 60.1 {\footnotesize[57.1, 62.9]} & 3.2 {\footnotesize[2.0, 4.5]} & 4.8 {\footnotesize[3.4, 6.4]} \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model (Panel C: 13 real days) & Native (inv.) & Reuse $A$ & Reuse $A\cup B$ & Split & Symmetric \\
+\midrule
+ETAS & 0/11 (2) & 11/13 & 8/13 & 1/13 & 1/13 \\
+SMASH & 0/6 (7) & 13/13 & 12/13 & 0/13 & 0/13 \\
+\bottomrule
+\end{tabular}
+\end{table}

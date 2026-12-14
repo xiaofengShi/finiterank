@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.87}
+\caption{Operational audit and \texttt{spatial\_rank} selection guide (prefer nominal cutoffs).}
+\label{tab:ruleguide}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+Audit target & Recommended rule / \texttt{spatial\_rank} API & Required logs and scope guarantees \\
+\midrule
+Pre-deployment & \texttt{catalog\_singleton\_diagnostics(ref)} (\cref{thm:singleton}) & Use a separate pilot bank for tuning. On the test bank, report support loss descriptively. \\
+Marginal location & Pooled LOO log ($\tau{=}1, J$) or Brier ($\tau{=}0$) & Guarantees the mixed population only; fixed-count targets use exact-count LOO (\cref{prop:cond}), and merged strata keep range restrictions. Log unsampled mass, ties, $\tau$/Brier sensitivity; stratify Brier under count shift. \\
+Location given $n_o$ & Exact-count LOO + count test (\cref{prop:cond}) & With $m_n\ge1$, within-count exchangeability and independent $U$ give exact per-count level. Inclusive certain rejection needs $m_n{\ge}m_{\mathrm{req}}{=}\max(1,\lceil 1/a\rceil{-}1)$. \\
+Small-stratum-free & \texttt{feasibility\_hybrid\_bins} (\cref{prop:feas}) & $N_{\mathrm{pos}}\ge s^*$ rules out small-stratum abstention. Ties and boundary crossings remain (log coverage 61.6\% CA, 76.7\% IT). Under count drift only isolated frequent counts retain per-count level. \\
+Continuous / SBI & \texttt{split\_rank} computes ranks. Pointwise wrappers change the score map. & Neither ensures input exchangeability. Exact randomized level also needs a common map, symmetric selection, $n_{\mathrm{cal}}\ge1$ and independent $U$ (\cref{prop:valid}). Deterministic ranks start at $1/(n_{\mathrm{cal}}+1)$. \\
+\bottomrule
+\end{tabular}
+\end{table}

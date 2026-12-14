@@ -1,0 +1,25 @@
+\begin{table}[tb]
+\centering\small
+\caption{Paired decisions at 10{,}000 reference catalogs. \textbf{A:} California ETAS, EarthquakeNPP two-tail rule. The off-diagonal cells sum to 64 changes. All 11 invalid native cases are in the joint non-pass cell. \textbf{B:} Neural STPP on the $0.1^\circ$ grid, 5\% lower-tail test. The native total counts rejections among valid cases only. Full audit and real-day outcomes are in \cref{tab:decomp,tab:v18twotail,tab:smash10k}.}
+\label{tab:v19benchmark}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{A. California ETAS}} \\
+Native decision & LOO pass & LOO non-pass & Total \\
+\midrule
+Pass & 843 & \textbf{31} & 874 \\
+Non-pass & \textbf{33} & 73 & 106 \\
+Total & 876 & 104 & 980 \\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\multicolumn{3}{@{}l}{\textbf{B. Fine-grid Neural STPP}} \\
+Eligible cases & Native rejects & LOO rejects \\
+\midrule
+Native valid (3{,}738) & 29 & 9 \\
+Native invalid (250) & --- & \textbf{207} \\
+All eligible (3{,}988) & 29 & 216 \\
+\bottomrule
+\end{tabular}
+\end{table}

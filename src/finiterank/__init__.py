@@ -1,8 +1,12 @@
-"""FiniteRank: calibrated finite-sample rank tests and conformal cutoffs."""
+"""FiniteRank: calibrated finite-sample rank tests, support diagnostics, and conformal cutoffs."""
 
 from .spatial_rank import (
+    catalog_singleton_diagnostics,
     classify_abstention_cause,
     classify_three_valued,
+    copod_single_point_scores,
+    ecod_single_point_scores,
+    feasibility_hybrid_bins,
     loo_brier_scores,
     loo_scores,
     min_stratum_for_rejection,
@@ -17,6 +21,10 @@ __all__ = [
     "size_bins",
     "stratified_rank",
     "split_rank",
+    "ecod_single_point_scores",
+    "copod_single_point_scores",
+    "catalog_singleton_diagnostics",
+    "feasibility_hybrid_bins",
     "classify_three_valued",
     "classify_abstention_cause",
     "min_stratum_for_rejection",

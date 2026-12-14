@@ -1,0 +1,45 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.95}
+\caption{PyOD~3.6.9 release audit at a 5\% upper \texttt{split\_rank} cutoff (5 cohorts $\times$ 10 splits $\times$ 3 detectors $=$ 150 fits; SHA-256 verified wheels; 176.0\,s on 25 CPU workers). All 50 \texttt{DIF} fits reproduce training scores exactly ($\max|\Delta_{\mathrm{fit}}|=0$). \textbf{Panel A:} 4{,}450 fixed normal anchors per detector under equal-size 50\% mixed vs.\ pure batches (100\% of raw anchor scores shift by $>10^{-10}$), showing directional Pure$\to$Mix rejection rates (Landsat collapse vs.\ Shuttle/Bike/Digits inflation for \texttt{DIF}) and flip counts. \textbf{Panel B:} Pooled anomaly anchor contrasts (4{,}350/detector) separating (i)~pure $O(1)$ peer-composition swaps at fixed size $2n_{\mathrm{anom}}$ (\texttt{pure\_eq} vs.\ \texttt{mixed\_eq}), (ii)~\emph{exact $2\times$ query-row duplication} (\texttt{half\_pure} vs.\ \texttt{dup2x\_half}: identical query distribution, $0$ score shifts for \texttt{DIF} because it standardizes only over query rows vs.\ $4{,}350/4{,}350$ shifted scores and $173/254$ flips for \texttt{ECOD}/\texttt{COPOD} because concatenating training and query rows shifts query-to-training mixture weight in the empirical CDF), and (iii)~independent-peer halving at fixed 100\% pure or 50\% mixed share. \textbf{Panel C:} Per-cohort directional anomaly rates (\texttt{DIF} Pure-eq$\to$Mix-eq\%) and flip counts across all three detectors. Pointwise wrappers produce \textbf{0/4{,}450 normal} and \textbf{0/4{,}350 anomaly flips} across all 6 contexts ($\max|\Delta|\le 3.33{\times}10^{-16}$ for \texttt{DIF}, $0$ for \texttt{ECOD}/\texttt{COPOD}). Brackets show 10{,}000-draw cohort-stratified whole-split bootstrap 95\% CIs (fixed 5 cohorts and 3 detectors; Shuttle reuses its official split with distinct seeds and disjoint query blocks).}
+\label{tab:pyod369}
+\textbf{Panel A: Normal anchors (4{,}450/detector; directional Pure$\to$Mix\% for \texttt{DIF}, raw mixed-batch flips, pointwise null).}\\
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Cohort (modelled dims) & Anc. & \texttt{DIF} Pure$\to$Mix\% & Raw \texttt{DIF} flips & Raw \texttt{ECOD} flips & Raw \texttt{COPOD} flips & PW null (D/E/C) \\
+\midrule
+Landsat (36D) & 1,000 & 5.0$\to$0.0 & 50 (5.00\%) & 36 (3.60\%) & 46 (4.60\%) & 5.0/4.4/4.7\% \\
+Shuttle (8D) & 1,000 & 5.6$\to$10.4 & 64 (6.40\%) & 18 (1.80\%) & 19 (1.90\%) & 4.9/4.9/3.7\% \\
+Bike Sharing (12D) & 1,000 & 5.1$\to$13.9 & 88 (8.80\%) & 1 (0.10\%) & 3 (0.30\%) & 4.9/3.3/4.3\% \\
+Breast Cancer (30D) & 450 & 3.6$\to$3.1 & 8 (1.78\%) & 8 (1.78\%) & 14 (3.11\%) & 3.1/3.3/4.0\% \\
+Digits (58--61D) & 1,000 & 4.8$\to$14.8 & 110 (11.00\%) & 7 (0.70\%) & 13 (1.30\%) & 4.6/3.5/3.0\% \\
+\midrule
+\textbf{Pooled (50 splits)} & \textbf{4{,}450} & --- & \textbf{320 (7.19\,[6.45,7.91])} & \textbf{70 (1.57\,[1.26,1.89])} & \textbf{95 (2.13\,[1.75,2.52])} & \textbf{4.67/3.96/3.93\%} \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{Panel B: Held-out anomaly anchors (4{,}350/detector; pooled composition vs.\ exact $2\times$-duplication vs.\ peer-halving flips, \%).}\\
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Detector & Comp.\ ($2n$ swap) & Exact $2\times$ dup. & Half pure (100\%) & Half mixed (50\%) & PW flips & PW 5\% det.\ (\%) \\
+\midrule
+DIF & 757 (17.40\,[16.21,18.60]) & 0 (0.00\,[0.00,0.00]) & 187 (4.30\,[3.52,5.22]) & 54 (1.24\,[0.92,1.59]) & \textbf{0} & 42.34\,[41.24,43.29] \\
+ECOD & 173 (3.98\,[3.40,4.62]) & 173 (3.98\,[3.43,4.60]) & 144 (3.31\,[2.74,3.93]) & 159 (3.66\,[3.13,4.16]) & \textbf{0} & 35.03\,[34.02,35.98] \\
+COPOD & 322 (7.40\,[6.46,8.37]) & 254 (5.84\,[4.97,6.76]) & 249 (5.72\,[4.90,6.57]) & 228 (5.24\,[4.60,5.89]) & \textbf{0} & 37.36\,[36.00,38.67] \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{Panel C: Per-cohort anomaly directional rates (\texttt{DIF} Pure-eq$\to$Mix-eq\%), flip counts (\texttt{DIF}/\texttt{ECOD}/\texttt{COPOD}), and pointwise det.}\\
+\begin{tabular}{@{}lrcclccc@{}}
+\toprule
+Cohort & Anom. & \texttt{DIF} P-eq$\to$M-eq\% & Comp.\ swap & Exact $2\times$ dup. & Half pure & Half mixed & PW 5\% det.\ (D/E/C) \\
+\midrule
+Landsat (36D) & 1,000 & 21.1$\to$35.8 & 147/106/128 & 0/89/101 & 26/84/98 & 19/85/120 & 86.8/54.2/56.1\% \\
+Shuttle (8D) & 1,000 & 99.5$\to$71.6 & 279/56/101 & 0/67/81 & 17/54/96 & 8/41/34 & 85.3/63.6/55.3\% \\
+Bike Sharing (12D) & 1,000 & 9.7$\to$0.6 & 91/1/8 & 0/4/7 & 53/2/5 & 2/2/6 & 0.1/3.1/13.5\% \\
+Breast Cancer (30D) & 450 & 7.6$\to$3.6 & 18/10/78 & 0/12/48 & 6/4/43 & 5/31/65 & 8.4/61.1/73.8\% \\
+Digits (58--61D) & 900 & 28.8$\to$4.1 & 222/0/7 & 0/1/17 & 85/0/7 & 20/0/3 & 9.1/4.4/4.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}

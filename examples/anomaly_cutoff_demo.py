@@ -1,15 +1,17 @@
 """Continuous fixed-alpha anomaly cutoff audit on bundled UCI Statlog Landsat (36D).
 
-Reproduces two continuous counterparts of reference-bank evaluation failure using only
+Reproduces Mode I and Mode IIIa counterparts of rank-symmetry failure using only
 NumPy and SciPy on the verbatim bundled archive ``data/attributed/statlog_landsat.zip``:
 
-1. KDE self-kernel reuse: scoring training rows against an in-sample KDE inflates
-   their density relative to unseen test points, driving false rejection past 50%.
-   Calibrating with ``finiterank.split_rank`` restores nominal 5% false rejection.
-2. Transductive ECOD batch leakage (cf. yzhao062/pyod#426): concatenating X_train
-   with a mixed test batch leaks anomalies into empirical column CDFs and collapses
-   both normal false rejection and anomaly detection. Single-point inductive scoring
-   paired with ``finiterank.split_rank`` restores both calibration and detection.
+1. Mode I (KDE self-kernel reuse): scoring training rows against an in-sample KDE
+   inflates their density relative to unseen test points, driving false rejection
+   past 50%. Calibrating with ``finiterank.split_rank`` restores nominal 5% false rejection.
+2. Mode IIIa (transductive ECOD & COPOD batch leakage, cf. yzhao062/pyod#426):
+   concatenating X_train with a mixed test batch leaks query composition and
+   query-to-training batch ratio into empirical CDFs. Built-in pointwise wrappers
+   ``finiterank.ecod_single_point_scores`` and ``finiterank.copod_single_point_scores``
+   paired with ``finiterank.split_rank`` restore exact query-batch invariance, calibration,
+   and detection.
 """
 
 from __future__ import annotations
@@ -44,7 +46,7 @@ def kde_neg_log_density(x_fit: np.ndarray, x_eval: np.ndarray, bandwidth: float)
 
 
 def _ecod_batch_scores(x_fit: np.ndarray, x_eval: np.ndarray) -> np.ndarray:
-    """Transductive ECOD score matching PyOD 2.0.5 (concatenates X_fit with X_eval)."""
+    """Transductive ECOD score matching PyOD (concatenates X_fit with X_eval)."""
     x_all = np.vstack([x_fit, x_eval])
     n = x_all.shape[0]
     sk = skew(x_all, axis=0, bias=True)
@@ -62,26 +64,8 @@ def _ecod_batch_scores(x_fit: np.ndarray, x_eval: np.ndarray) -> np.ndarray:
     return scores
 
 
-def _ecod_single_point_scores(x_fit: np.ndarray, x_eval: np.ndarray) -> np.ndarray:
-    """Inductive single-point ECOD: scores each point individually against X_fit only."""
-    n_fit = x_fit.shape[0]
-    n_plus = n_fit + 1
-    sk_fit = skew(x_fit, axis=0, bias=True)
-    scores = np.zeros(x_eval.shape[0], dtype=float)
-    for col in range(x_fit.shape[1]):
-        col_sorted = np.sort(x_fit[:, col])
-        q = x_eval[:, col]
-        u_left = (np.searchsorted(col_sorted, q, side="right") + 1) / n_plus
-        u_right = (n_fit - np.searchsorted(col_sorted, q, side="left") + 1) / n_plus
-        o_left = -np.log(np.clip(u_left, 1e-12, 1.0))
-        o_right = -np.log(np.clip(u_right, 1e-12, 1.0))
-        o_auto = o_left if sk_fit[col] < 0 else o_right
-        scores += np.maximum.reduce([o_left, o_right, o_auto])
-    return scores
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="UCI Landsat 36D KDE & ECOD fixed-alpha cutoff demo.")
+    parser = argparse.ArgumentParser(description="UCI Landsat 36D KDE, ECOD & COPOD fixed-alpha cutoff demo.")
     parser.add_argument("--alpha", type=float, default=0.05, help="Nominal false-rejection level (default: 0.05)")
     parser.add_argument("--bandwidth", type=float, default=1.0, help="Gaussian KDE bandwidth (default: 1.0)")
     parser.add_argument("--seed", type=int, default=0, help="Random seed")
@@ -112,34 +96,41 @@ def main() -> None:
     kde_fit = kde_neg_log_density(x_fit, x_fit, args.bandwidth)
     kde_cal = kde_neg_log_density(x_fit, x_cal, args.bandwidth)
     kde_test = kde_neg_log_density(x_fit, test_mix, args.bandwidth)
-
-    native_kde_thr = float(np.quantile(kde_fit, 1.0 - args.alpha))
-    kde_nat_fpr = 100.0 * float(np.mean(kde_test[is_norm] > native_kde_thr))
-    kde_nat_det = 100.0 * float(np.mean(kde_test[~is_norm] > native_kde_thr))
-    kde_split = fr.split_rank(kde_cal, kde_test, alpha=args.alpha, lower_is_extreme=False)
-    kde_rep_fpr = 100.0 * float(np.mean(kde_split["rejected"][is_norm]))
-    kde_rep_det = 100.0 * float(np.mean(kde_split["rejected"][~is_norm]))
+    kde_nat_thr = float(np.quantile(kde_fit, 1.0 - args.alpha))
+    kde_nat_fpr = 100.0 * float(np.mean(kde_test[is_norm] > kde_nat_thr))
+    kde_nat_det = 100.0 * float(np.mean(kde_test[~is_norm] > kde_nat_thr))
+    kde_rep = fr.split_rank(kde_cal, kde_test, alpha=args.alpha, lower_is_extreme=False)
+    kde_rep_fpr = 100.0 * float(np.mean(kde_rep["rejected"][is_norm]))
+    kde_rep_det = 100.0 * float(np.mean(kde_rep["rejected"][~is_norm]))
 
     ecod_cal_mix = _ecod_batch_scores(x_fit, x_cal)
     ecod_test_mix = _ecod_batch_scores(x_fit, test_mix)
     mix_out = fr.split_rank(ecod_cal_mix, ecod_test_mix, alpha=args.alpha, lower_is_extreme=False)
 
-    ecod_cal_ind = _ecod_single_point_scores(x_fit, x_cal)
-    ecod_test_ind = _ecod_single_point_scores(x_fit, test_mix)
-    ind_out = fr.split_rank(ecod_cal_ind, ecod_test_ind, alpha=args.alpha, lower_is_extreme=False)
+    ecod_cal_ind = fr.ecod_single_point_scores(x_fit, x_cal)
+    ecod_test_ind = fr.ecod_single_point_scores(x_fit, test_mix)
+    ecod_ind = fr.split_rank(ecod_cal_ind, ecod_test_ind, alpha=args.alpha, lower_is_extreme=False)
+
+    copod_cal_ind = fr.copod_single_point_scores(x_fit, x_cal)
+    copod_test_ind = fr.copod_single_point_scores(x_fit, test_mix)
+    copod_ind = fr.split_rank(copod_cal_ind, copod_test_ind, alpha=args.alpha, lower_is_extreme=False)
 
     print(f"UCI Statlog Landsat 36D (nominal alpha={100*args.alpha:.1f}%, 500 fit / 280 cal / 400 norm + 1,000 anom)")
-    print(f"{'Method':<36} | {'Normal FPR':>10} | {'Anomaly Det':>11}")
-    print("-" * 64)
-    print(f"{'KDE in-sample quantile (bw=1.0)':<36} | {kde_nat_fpr:>9.2f}% | {kde_nat_det:>10.2f}%")
-    print(f"{'KDE + finiterank.split_rank':<36} | {kde_rep_fpr:>9.2f}% | {kde_rep_det:>10.2f}%")
+    print(f"{'Method':<38} | {'Normal FPR':>10} | {'Anomaly Det':>11}")
+    print("-" * 66)
+    print(f"{'KDE in-sample quantile (bw=1.0)':<38} | {kde_nat_fpr:>9.2f}% | {kde_nat_det:>10.2f}%")
+    print(f"{'KDE + finiterank.split_rank':<38} | {kde_rep_fpr:>9.2f}% | {kde_rep_det:>10.2f}%")
     print(
-        f"{'Transductive ECOD (mixed batch)':<36} | "
+        f"{'Transductive ECOD (mixed batch)':<38} | "
         f"{100*np.mean(mix_out['rejected'][is_norm]):>9.2f}% | {100*np.mean(mix_out['rejected'][~is_norm]):>10.2f}%"
     )
     print(
-        f"{'Single-point ECOD + split_rank':<36} | "
-        f"{100*np.mean(ind_out['rejected'][is_norm]):>9.2f}% | {100*np.mean(ind_out['rejected'][~is_norm]):>10.2f}%"
+        f"{'Pointwise ECOD + split_rank':<38} | "
+        f"{100*np.mean(ecod_ind['rejected'][is_norm]):>9.2f}% | {100*np.mean(ecod_ind['rejected'][~is_norm]):>10.2f}%"
+    )
+    print(
+        f"{'Pointwise COPOD + split_rank':<38} | "
+        f"{100*np.mean(copod_ind['rejected'][is_norm]):>9.2f}% | {100*np.mean(copod_ind['rejected'][~is_norm]):>10.2f}%"
     )
 
 

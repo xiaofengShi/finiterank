@@ -1,0 +1,46 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.7pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Two-bug PyOD 2.0.5 \texttt{DIF} mixed-batch, batch-size, and single-row ablation (nominal $\alpha=5\%$; Shuttle 10 seeds, Breast 30D \& Landsat 36D 30 splits; mean $\pm$ SD in \%). \textbf{Panel A (top):} Six-arm mixed-batch sweep holding the normal cohort fixed ($n=200$ Shuttle/Landsat, $n=90$ Breast) while varying anomaly contamination ($0$--$50\%$ and pure-anomaly). Raw \texttt{DIF} + \texttt{split\_rank} retains Bug~2 (per-batch \texttt{StandardScaler} at L276), causing Shuttle null drift ($4.6{\to}13.8\%$), Landsat null collapse ($4.5{\to}0.1\%$), and Shuttle detection collapse from pure-batch $100.0\%$ to $68.8\%$ at 50\% mix and $0.0\%$ single-row; Pointwise \texttt{DIF} (in-sample cutoff) fixes batch leakage ($|\Delta|{\le}2.78{\times}10^{-16}$) yet still inflates nulls to $24.1\%$ (Breast) and $11.2\%$ (Landsat); Pointwise \texttt{DIF} paired with held-out calibration (e.g., \texttt{split\_rank} or held-out quantile) achieves simultaneous invariance, calibrated nulls ($3.6/4.0/4.9\%$), and honest inductive detection ($83.3/6.7/84.7\%$). \textbf{Panel B (middle):} Fixed-cohort batch-size sweep ($20{\to}400$ anomaly rows): raw \texttt{DIF} climbs $89.7{\to}100.0\%$ on Shuttle (spread $10.3$\,pp) while Pointwise \texttt{DIF} stays flat ($83.8\%$, spread $0.0$\,pp; Landsat $85.2\%$ vs.\ $20.9\%$). \textbf{Panel C (bottom):} Single-row online queries (\texttt{batch\_size}$=1$, 20 normal / 20 anomaly probes): raw and Bug-1-only \texttt{DIF} return a constant score ($0.0\%$ null/det.), while Pointwise \texttt{DIF} matches 40-row batch scores to ${\le}2.1{\times}10^{-16}$.}
+\label{tab:v24difablation}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\multicolumn{10}{@{}l}{\textbf{Panel A: Mixed-batch contamination sweep (null rejection at 0/10/20/50\% mix; detection at 10/50\% mix \& pure-anomaly)}} \\
+Cohort & Arm & N 0\% & N 10\% & N 20\% & N 50\% & D 10\% & D 50\% & D anom. & 1-row N/D \\
+\midrule
+Shuttle & Raw \texttt{DIF}, native & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 26.4$\pm$10.5 & 10.5$\pm$6.4 & 2.6$\pm$3.0 & 0.0 / 0.0 \\
+ & Raw \texttt{DIF} + split & 4.6$\pm$0.7 & 3.1$\pm$0.5 & 4.7$\pm$1.3 & 13.8$\pm$2.8 & 69.5$\pm$2.2 & 68.8$\pm$1.7 & 100.0$\pm$0.0 & 0.0 / 0.0 \\
+ & Bug-1-fixed, native & 5.6$\pm$0.7 & 3.6$\pm$0.7 & 5.6$\pm$1.0 & 15.4$\pm$3.0 & 70.5$\pm$2.4 & 69.4$\pm$2.1 & 100.0$\pm$0.0 & 0.0 / 0.0 \\
+ & Pointwise, native & 4.6$\pm$0.5 & 4.6$\pm$0.5 & 4.6$\pm$0.5 & 4.6$\pm$0.5 & 76.4$\pm$4.7 & 83.9$\pm$1.8 & 83.9$\pm$1.8 & 5.5 / 74.0 \\
+ & \textbf{Pointwise + split} & \textbf{3.6$\pm$0.6} & \textbf{3.6$\pm$0.6} & \textbf{3.6$\pm$0.6} & \textbf{3.6$\pm$0.6} & \textbf{75.9$\pm$4.3} & \textbf{83.3$\pm$2.2} & \textbf{83.3$\pm$2.2} & \textbf{5.0 / 73.5} \\
+\midrule
+Breast & Raw \texttt{DIF}, native & 0.7$\pm$0.7 & 0.5$\pm$0.6 & 0.6$\pm$0.8 & 0.7$\pm$0.8 & 0.0$\pm$0.0 & 0.2$\pm$0.4 & 0.9$\pm$0.9 & 0.0 / 0.0 \\
+30D & Raw \texttt{DIF} + split & 3.6$\pm$2.0 & 3.1$\pm$1.6 & 3.0$\pm$1.5 & 5.0$\pm$2.1 & 5.3$\pm$9.0 & 1.9$\pm$1.6 & 5.0$\pm$1.9 & 0.0 / 0.0 \\
+ & Bug-1-fixed, native & 23.4$\pm$2.9 & 21.7$\pm$3.4 & 21.6$\pm$3.1 & 27.2$\pm$4.1 & 56.0$\pm$9.3 & 22.8$\pm$4.8 & 32.8$\pm$4.8 & 0.0 / 0.0 \\
+ & Pointwise, native & 24.1$\pm$5.3 & 24.1$\pm$5.3 & 24.1$\pm$5.3 & 24.1$\pm$5.3 & 62.7$\pm$9.4 & 50.3$\pm$6.7 & 50.3$\pm$6.7 & 24.8 / 49.7 \\
+ & \textbf{Pointwise + split} & \textbf{4.0$\pm$1.9} & \textbf{4.0$\pm$1.9} & \textbf{4.0$\pm$1.9} & \textbf{4.0$\pm$1.9} & \textbf{10.7$\pm$15.1} & \textbf{6.7$\pm$6.6} & \textbf{6.7$\pm$6.6} & \textbf{4.3 / 7.3} \\
+\midrule
+Landsat & Raw \texttt{DIF}, native & 2.4$\pm$1.0 & 0.8$\pm$0.7 & 0.3$\pm$0.3 & 0.0$\pm$0.0 & 58.5$\pm$12.8 & 28.4$\pm$4.1 & 16.1$\pm$2.4 & 0.0 / 0.0 \\
+36D & Raw \texttt{DIF} + split & 4.5$\pm$1.6 & 1.6$\pm$1.0 & 0.7$\pm$0.7 & 0.1$\pm$0.2 & 65.3$\pm$11.3 & 33.9$\pm$4.0 & 20.6$\pm$2.9 & 0.0 / 0.0 \\
+ & Bug-1-fixed, native & 10.6$\pm$1.6 & 3.7$\pm$1.3 & 1.7$\pm$1.0 & 0.4$\pm$0.4 & 75.3$\pm$11.5 & 42.0$\pm$3.4 & 27.1$\pm$3.0 & 0.0 / 0.0 \\
+ & Pointwise, native & 11.2$\pm$2.8 & 11.2$\pm$2.8 & 11.2$\pm$2.8 & 11.2$\pm$2.8 & 94.7$\pm$5.1 & 94.4$\pm$3.1 & 94.4$\pm$3.1 & 11.5 / 94.7 \\
+ & \textbf{Pointwise + split} & \textbf{4.9$\pm$1.9} & \textbf{4.9$\pm$1.9} & \textbf{4.9$\pm$1.9} & \textbf{4.9$\pm$1.9} & \textbf{83.6$\pm$9.8} & \textbf{84.7$\pm$6.5} & \textbf{84.7$\pm$6.5} & \textbf{5.0 / 84.2} \\
+\bottomrule
+\end{tabular}
+\par\vspace{1pt}{\footnotesize In Panel~A, \emph{D 10\%} vs.\ \emph{D 50\%} evaluates nested anomaly subset sizes ($n_{\mathrm{anom}}{=}22$ vs.\ $200$ on Shuttle/Landsat; $10$ vs.\ $90$ on Breast) to achieve each target contamination share while holding the normal cohort fixed, accounting for small finite-sample differences between D 10\% and D 50\% on batch-invariant Pointwise \texttt{DIF}. Pointwise held-out quantile closely tracks Pointwise + split (Shuttle $3.6/83.3\%$, Breast $5.7/10.7\%$, Landsat $5.3/85.4\%$; full 6-arm, 6-level arrays in receipt). Diagnostic 50\% batch-matched transductive calibration restores raw \texttt{DIF} null to $5.0/4.2/4.9\%$ but requires knowing the query mixture.}
+\par\medskip
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Fixed-cohort batch-size sensitivity (same anomaly rows scored in batches of 20--400; \texttt{split\_rank} \%)}} \\
+Cohort & Arm & Batch 20 & Batch 100 & Batch 200 & Batch 400 & Spread (pp) & 1-row $\max|\Delta|$ \\
+\midrule
+Shuttle & Raw \texttt{DIF} & 89.7$\pm$2.7 & 98.1$\pm$2.8 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 10.3 & $2.5{\times}10^{-1}$ \\
+ & \textbf{Pointwise \texttt{DIF}} & \textbf{83.8$\pm$1.9} & \textbf{83.8$\pm$1.9} & \textbf{83.8$\pm$1.9} & \textbf{83.8$\pm$1.9} & \textbf{0.0} & $2.1{\times}10^{-16}$ \\
+Breast 30D & Raw \texttt{DIF} & 7.3$\pm$2.4 & 6.1$\pm$1.9 & 6.1$\pm$1.6 & 5.5$\pm$1.5 & 2.0 & $1.7{\times}10^{-1}$ \\
+ & \textbf{Pointwise \texttt{DIF}} & \textbf{8.3$\pm$6.2} & \textbf{8.3$\pm$6.2} & \textbf{8.3$\pm$6.2} & \textbf{8.3$\pm$6.2} & \textbf{0.0} & $1.7{\times}10^{-16}$ \\
+Landsat 36D & Raw \texttt{DIF} & 20.9$\pm$2.4 & 20.6$\pm$2.5 & 20.9$\pm$2.2 & 20.9$\pm$2.4 & 1.8 & $2.1{\times}10^{-1}$ \\
+ & \textbf{Pointwise \texttt{DIF}} & \textbf{85.2$\pm$6.2} & \textbf{85.2$\pm$6.2} & \textbf{85.2$\pm$6.2} & \textbf{85.2$\pm$6.2} & \textbf{0.0} & $2.0{\times}10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

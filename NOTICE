@@ -1,6 +1,6 @@
 # Notices and Third-Party Attribution
 
-## This release (FiniteRank v0.2.0)
+## This release (FiniteRank v0.3.0)
 - Authors' original code (`src/`, `examples/`, `tests/`): MIT License (see `LICENSE`).
 - Authors' original manuscript, protocols, derived tables, and figures (`paper/`):
   Creative Commons Attribution 4.0 International License (CC BY 4.0; see `LICENSE-paper`,
@@ -33,18 +33,25 @@ and terms, and are never relicensed by the clauses above.
 ## Referenced upstream projects and external archives (obtain separately; not redistributed)
 - **EarthquakeNPP** — https://github.com/ss15859/EarthquakeNPP — MIT License,
   Copyright (c) 2024 Sam Stockman (Stockman, Lawson & Werner, TMLR 2026). Supplies
-  the California ETAS benchmark interface and ComCat catalog setup.
+  the California ETAS benchmark interface, open neural STPP setup, and ComCat catalog setup.
 - **etas** — https://github.com/lmizrahi/etas — MIT License, Copyright (c) 2024
   ETH Zurich, Leila Mizrahi. Published ETAS package used for historical ETAS banks.
 - **pyCSEP** — https://github.com/cseptesting/pycsep — version 0.6.3 (pinned for
   native S-test verification; static source comparison also checked against 0.8.0),
   supplied by the user and not vendored here; see the upstream repository for its
   license.
-- **PyOD** — https://github.com/yzhao062/pyod — version 2.0.5, BSD-2-Clause License
-  (Zhao, Nasrullah & Li, JMLR 2019). Used in the seven-detector fixed-alpha anomaly
-  cutoff audit; upstream issue `yzhao062/pyod#426`
+- **PyOD** — https://github.com/yzhao062/pyod — versions 2.0.5 and 3.6.9, BSD-2-Clause
+  License (Zhao, Nasrullah & Li, JMLR 2019). Audited across classical and deep detectors
+  (including DIF, ECOD, and COPOD); upstream issue `yzhao062/pyod#426`
   (https://github.com/yzhao062/pyod/issues/426) documents transductive test-batch
-  dependence in `ECOD.decision_function`.
+  dependence in `ECOD.decision_function`, and PR #675 addresses DIF fit-time scaling.
+- **Additional tabular UCI/OpenML cohorts (PyOD 3.6.9 multi-cohort audit)** —
+  Breast Cancer Wisconsin (Diagnostic) and Wine Quality via `scikit-learn` / UCI
+  (CC BY 4.0) and UCI Bike Sharing (CC BY 4.0); obtained from upstream sources and
+  summarized as derived receipts in the companion evidence archive.
+- **sbibm & Neural Posterior Estimation benchmarks** — Lueckmann et al. (AISTATS 2021)
+  benchmark tasks (`two_moons`, `slcp`, `bernoulli_glm_10d`, `gaussian_linear_10d`)
+  and Rational-Quadratic Neural Spline Flows (Durkan et al., NeurIPS 2019).
 - **Bayliss et al. (2022) inlabru companion archive** — Bayliss, Naylor, Kamranzad
   & Main (2022), *Pseudo-prospective testing of 5-year earthquake forecasts for
   California using inlabru*, NHESS 22(10):3231–3246, companion Zenodo deposit

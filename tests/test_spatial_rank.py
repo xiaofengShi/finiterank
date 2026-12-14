@@ -160,10 +160,10 @@ def test_stratified_rank_list_sizes_hybrid_and_validation():
     out_hybrid_small = sr.stratified_rank(scores[:-1] + [-1.5], [1, 1, 3, 4, 1], 0.5, m_min=None, hybrid_exact_max=2)
     assert out_hybrid_small["stratum_n"] == 2
 
-    with pytest.raises(ValueError):
-        sr.stratified_rank(scores, sizes, 1.0, m_min=None)
-    with pytest.raises(ValueError):
-        sr.stratified_rank(scores, sizes, -0.01, m_min=None)
+    assert sr.stratified_rank(scores, sizes, 1.0, m_min=None)["p"] == 0.6
+    for uniform in (-0.01, 1.01):
+        with pytest.raises(ValueError, match="uniform"):
+            sr.stratified_rank(scores, sizes, uniform, m_min=None)
     with pytest.raises(ValueError):
         sr.stratified_rank(scores, sizes[:-1], 0.5, m_min=None)
     with pytest.raises(ValueError):
@@ -200,8 +200,8 @@ def test_empty_stratum_abstains_with_none_p_and_intervals():
     assert out["empty_stratum"] is True
     assert out["stratum_n"] == 0
     assert out["p"] is None
-    assert out["low_interval"] is None
-    assert out["high_interval"] is None
+    assert out["low_interval"] == (0.0, 1.0)
+    assert out["high_interval"] == (0.0, 1.0)
     assert out["low_interval_exact"] is None
     assert out["high_interval_exact"] is None
     assert sr.classify_three_valued(out, 0.05) == "abstain"

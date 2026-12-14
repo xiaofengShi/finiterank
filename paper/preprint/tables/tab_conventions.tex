@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.91}
+\caption{Conventions and estimands (\cref{tab:v15studymap}). We count nonempty references overall ($m$), at size $n$ ($m_n$) or in bin $\mathcal B$ ($m_{\mathcal B}$). The bank contains $M_{\mathrm{cat}}=2K$ catalogs and $M$ events. Adding the target gives $M_{\mathrm{tot}}=M+n_o$ events.}
+\label{tab:conventions}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
+\toprule
+Dimension & Operational options & Scope and interpretation \\
+\midrule
+Tail rule & One-sided 5\%; two-sided 2.5\%/tail; EarthquakeNPP ($0.05{\le}\pnat^-{\le}0.95$) & \Cref{sec:mechanisms}--\ref{sec:benchmarkscale}, \cref{app:bayliss} (one-sided); \cref{sec:real} (2.5\%/tail); \cref{sec:benchmarkscale}, \cref{app:smash} ($\pnat^-$). \\
+Boundary & Inclusive ($\le a$) vs.\ strict ($<a$) on closed $u\in[0,1]$ & Differ only at equality (Italy day 5019, $[0,1/40]$); \cref{app:rules} strict, \cref{sec:real} inclusive. \\
+Decision & Randomized $p(U)$ or three-valued verdict & Under \cref{prop:valid}, independent $U$ gives exact level for a symmetrically selected target with at least one reference. Certain rejection needs $m_{\mathrm{req}}$ references. A pass is possible below that floor. \\
+Guarantee & Independent-fit split vs.\ pooled LOO vs.\ exact-count stratum & Split uses exchangeability given the fit; pooled LOO uses joint exchangeability with permutation-equivariant scores; exact-count adds within-stratum exchangeability (\cref{prop:cond}). \\
+Stratification & Pooled vs.\ count bins vs.\ contiguous \cref{prop:feas} & Contiguous bins remove small-stratum abstention when $N_{\mathrm{pos}}{\ge}m_{\mathrm{req}}{+}1$ and keep per-count exact level only on unmerged isolated frequent counts; merged strata mix counts. \\
+Estimand & Correct-model pseudo-observations vs.\ real days & Pseudo-observations calibrate Type~I error; real days are descriptive on dependent histories. \\
+Failure mode & Mode~I (reuse) vs.\ II (filtering) vs.\ IIIa/b (equivariance / exchangeability) & Mode~I decays as $O(J/M)$ at fixed $(J,\tau)$ (\cref{approx:rate}); Mode~II persists for dispersed $J{=}\Omega(M_{\mathrm{cat}})$ (\cref{thm:limit}); Mode~IIIa (\texttt{PyOD} batch coupling) breaks cal--query label-swap/peer invariance and IIIb (\texttt{SBI} cross-std.) breaks exchangeability (\cref{sec:threshold}). \\
+\bottomrule
+\end{tabular}
+\end{table}

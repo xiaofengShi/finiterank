@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Training and simulation of the chronological neural point process. Both fits use the same history approximation. The normalized sensitivity changes only the offspring log density (\cref{app:refit}).}
+\label{tab:v23stppspec}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+\toprule
+Component & Exact specification and fitted parameters \\
+\midrule
+Training split \& grid & Strictly causal pre-2024 Italian INGV catalog ($m_0{=}2.5$, 17{,}838 in-domain training events on $[6,19)^\circ\times[35.5,47.5)^\circ$); scored on both regular $0.5^\circ$ ($26\times 24{=}624$ cells) and fine $0.1^\circ$ ($130\times 120{=}15{,}600$ cells) grids; 27 fixed-stride 2024 test days (every 14th UTC day) conditioned only on strictly earlier real events. \\
+Temporal Hawkes + history MLP & $\lambda(t)=\mu+\sum_{t_j<t}K_0\exp(a(m_j-m_0)+f_\phi(e_j))(1+(t-t_j)/c)^{-p}$ with $f_\phi$: \texttt{Linear(4$\to$16)-Tanh-Linear(16$\to$16)-Tanh-Linear(16$\to$1)} scaled by $0.8\tanh(\cdot)$ (zero-initialized output); event features $e_j=[\log(1{+}N_{24\text{h}}),\,\log(1{+}N_{7\text{d}}),\,\log\max(t{-}t_{\mathrm{prev}},10^{-6}),\,m_{\max,7\text{d}}]$. The first gap is one day. The rolling maximum starts at the first event's own magnitude. It includes the previous magnitude even after a gap longer than seven days (one training gap, 30 March to 7 April 2022). Truncated-history 10-day block log-likelihood (30-day history, 684 blocks); Adam (\texttt{lr} $10^{-2}$ global / $10^{-3}$ MLP, 600 steps, 4 blocks/step, grad clip 10, branching projection $\le 0.95$; 9.15\,s). Fitted: $\mu{=}1.161$, $K_0{=}1.217$, $a{=}1.429$, $c{=}0.0481$, $p{=}1.290$, branching ratio $0.6158$. \\
+Declustering (not EM) & Single seeded stochastic hard assignment (\texttt{seed 2212119}; no EM or soft responsibilities): within a 10-day lag window, $P(\text{bg})=\mu/(\mu+\sum_j w_j)$, offspring parent $=\arg\max_j w_j$; splits 17{,}838 events into 8{,}456 background (47.4\%) and 9{,}382 offspring (52.6\%). \\
+Background spatial MDN & 24-component full-covariance 2D Gaussian mixture on $(\text{lon},\text{lat})$ (softplus diagonal $+0.05$ floor; initialized at 24 random background events); MLE via Adam (\texttt{lr} $10^{-3}$, 2{,}500 steps, batch 2{,}048). \\
+Offspring spatial MDN & Eight-component isotropic bivariate Gaussian mixture for child offsets. The input is the parent's standardized four-vector $e_j$ above. The network uses \texttt{Linear(4$\to$64)-SiLU-Linear(64$\to$64)-SiLU-Linear(64$\to$32)}. For scale $\sigma=\exp(\mathrm{clamp}(\cdot,-4,1))$, each component contributes $-\|\delta-\mu\|^2/(2\sigma^2)-b_\sigma\log\sigma-\log(2\pi)$ before weighting and log-sum-exp. Original surrogate $b_\sigma=1$, normalized refit $b_\sigma=2$. Both use Adam ($10^{-3}$, 2{,}500 steps, batch 2{,}048). \\
+Magnitudes and simulation & Truncated Gutenberg--Richter ($m_{\max}=7$, $b=1.1668$). Historical triggers use their standardized features. Simulated background events start with zero features and descendants inherit the triggering vector without updating the history. Limits are 40 generations, 4{,}096 events per catalog, 512 history events and 10 days. Each batch has 10{,}000 references and 200 targets. Events outside the domain are discarded. \\
+\bottomrule
+\end{tabular}
+\end{table}

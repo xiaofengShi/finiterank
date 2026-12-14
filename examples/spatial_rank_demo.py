@@ -1,9 +1,10 @@
-"""End-to-end walkthrough of the FiniteRank core spatial rank API.
+"""End-to-end walkthrough of the FiniteRank v0.3.0 core spatial rank API.
 
 Demonstrates:
 1. Permutation-equivariant leave-one-catalog-out (LOO) log and bounded Brier scores.
-2. Pooled, exact-count, Mondrian size-binned, and hybrid stratified randomized ranks.
-3. Exact-rational three-valued verdicts (reject / pass / abstain) and abstention causes.
+2. Theorem 2 catalog-singleton missing-mass and invalidity diagnostics.
+3. Proposition 6 feasibility-driven hybrid bins, stratified randomized ranks, and
+   exact-rational three-valued verdicts (reject / pass / abstain) with abstention causes.
 4. Synthetic pure count-shift control on a sparse 7,682-cell grid (Proposition 5):
    pooled LOO Brier false spatial rejection vs. exact-count LOO calibration.
 """
@@ -33,9 +34,19 @@ def run_minimal_walkthrough() -> None:
     )
     log_scores, sizes = fr.loo_scores(catalogs, tau=1.0)
     brier_scores, _ = fr.loo_brier_scores(catalogs)
+    diag = fr.catalog_singleton_diagnostics(catalogs)
     print(f"Catalog sizes:      {sizes.tolist()}")
     print(f"LOO log scores:     {[round(s, 4) for s in log_scores]}")
     print(f"LOO Brier scores:   {[round(s, 4) for s in brier_scores]}")
+    print(
+        f"Singleton diag:     invalidity={100*diag['invalidity_rate']:.1f}%, "
+        f"event_removal={100*diag['rho_catalog']:.1f}%, "
+        f"any_removal={100*diag['any_unsampled_rate']:.1f}%"
+    )
+
+    sample_sizes = [1] * 45 + [2] * 12 + [3] * 30 + [4] * 45
+    hbins = fr.feasibility_hybrid_bins(sample_sizes, cutoff=0.05)
+    print(f"Hybrid feasible bins (alpha=0.05): {len(set(hbins.values()))} contiguous strata for sizes 1..4")
 
     rank_exact = fr.stratified_rank(log_scores, sizes, uniform=0.37, m_min=1)
     verdict = fr.classify_three_valued(rank_exact, cutoff=0.025, two_sided=True, inclusive=True)

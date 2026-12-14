@@ -1,0 +1,75 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.94}
+\caption{Five-seed multi-architecture neural SBI audit across 80 Conditional MDNs and 80 Conditional RQ-NSFs (160 models, 4 \texttt{sbibm} tasks $\times$ 3 budgets $\times$ 5 independent seeds $=$ 840{,}000 paired evaluations incl.\ 60k-trial 5-seed matched neural nulls per family; SHA-256 archived per-trial \texttt{.npz}). \textbf{Panel A:} Pooled 5\% LOO KDE rejection (\%) and paired contrasts (pp; 5-seed Student-$t_4$ 95\% CIs across replicates; 60-stratum paired bootstrap 95\% CIs conditional on fixed fits; MDN own minus null exact $-1.125$\,pp). \textbf{Panel B:} Posterior dispersion diagnostics (\texttt{cal\_full\_own} vs.\ matched neural null): validation NLL, standardized squared-error ratio $\bar z^2_{\mathrm{t}}/\bar z^2_{\mathrm{n}}$, coordinate-0 SBC rank-variance ratio $\rho_{\mathrm{var}}$, and decile edge-mass ratio ($<1$ consistent with $\cap$-shaped over-dispersion; architecture, optimizer, and step budgets co-vary across families). \textbf{Panel C:} Strict-rank Population Talts SBC (60k trials/arm; asymptotic $\chi^2_{27}$ stratified sum across budgets; exact float32 ties: 25/420k MDN, 19/420k RQ-NSF). \textbf{Panel D:} Per-task 5-seed paired contrasts (15k trials/task, pp; 15-stratum paired bootstrap 95\% CIs for shift$\times$budget interaction).}
+\label{tab:sbidecoupled}
+\textbf{Panel A: Five-seed LOO KDE arm rates (\%) and paired contrasts (pp) for MDN vs.\ Conditional RQ-NSF (60k trials/arm).}\\
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm or paired contrast & MDN 5-seed $t_4$ CI & MDN boot & RQ-NSF 5-seed $t_4$ CI & RQ-NSF boot \\
+\midrule
+Exact matched neural null ($q_\phi$) & 5.05$\pm$0.13 [4.89,5.21] & --- & 5.09$\pm$0.09 [4.98,5.20] & --- \\
+\texttt{cal\_full\_own} (simulator holdout) & 3.92$\pm$0.12 [3.77,4.07] & --- & 4.67$\pm$0.33 [4.26,5.08] & --- \\
+\texttt{cal\_short\_own} (30\% steps) & 3.96$\pm$0.11 [3.82,4.09] & --- & 3.88$\pm$0.20 [3.62,4.13] & --- \\
+\texttt{shift\_full\_own} (prior shift) & 9.26$\pm$0.23 [8.97,9.55] & --- & 8.82$\pm$0.52 [8.18,9.46] & --- \\
+\texttt{mis\_short\_own} (shift + 30\%) & 6.81$\pm$0.28 [6.47,7.16] & --- & 7.74$\pm$0.40 [7.24,8.23] & --- \\
+\texttt{cal\_full\_cross} (swapped std.) & 44.06$\pm$0.46 [43.49,44.63] & --- & 47.91$\pm$0.27 [47.57,48.25] & --- \\
+\texttt{mis\_short\_cross} (swapped std.) & 56.61$\pm$0.49 [56.00,57.22] & --- & 52.52$\pm$0.70 [51.65,53.39] & --- \\
+\midrule
+Own minus neural null & $-$1.13$\pm$0.09 [$-$1.23,$-$1.02] & [$-$1.36,$-$0.89] & $-$0.42$\pm$0.27 [$-$0.75,$-$0.09] & [$-$0.68,$-$0.18] \\
+Pure budget (\texttt{cal\_short$-$cal\_full}) & +0.03$\pm$0.11 [$-$0.10,+0.17] & [$-$0.09,+0.15] & $-$0.79$\pm$0.26 [$-$1.12,$-$0.46] & [$-$0.91,$-$0.68] \\
+Pure shift (\texttt{shift\_full$-$cal\_full}) & +5.34$\pm$0.30 [+4.97,+5.71] & [+5.11,+5.57] & +4.15$\pm$0.42 [+3.63,+4.67] & [+3.93,+4.37] \\
+Shift$\times$budget masking & $-$2.48$\pm$0.25 [$-$2.79,$-$2.17] & [$-$2.69,$-$2.27] & $-$0.29$\pm$0.39 [$-$0.78,+0.20] & [$-$0.47,$-$0.12] \\
+Cross-std.\ on nominal fit & +40.14$\pm$0.49 [+39.53,+40.75] & [+39.84,+40.45] & +43.24$\pm$0.45 [+42.68,+43.80] & [+42.93,+43.55] \\
+Cross-std.\ on shifted fit & +49.80$\pm$0.47 [+49.21,+50.39] & [+49.45,+50.15] & +44.78$\pm$1.06 [+43.47,+46.09] & [+44.44,+45.13] \\
+Cross$\times$fit interaction $D$ & +9.66$\pm$0.61 [+8.90,+10.42] & [+9.19,+10.11] & +1.54$\pm$0.91 [+0.41,+2.67] & [+1.07,+2.01] \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{Panel B: Posterior dispersion diagnostics (\texttt{cal\_full\_own} vs.\ matched neural null; 60k trials/architecture).}\\
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Conditional MDN (Val NLL / disp.)} & \multicolumn{4}{c}{Conditional RQ-NSF (Val NLL / disp.)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Task & Val NLL & $\bar z^2_{\mathrm{t}}/\bar z^2_{\mathrm{n}}$ & $\rho_{\mathrm{var}}$ & Edge & Val NLL & $\bar z^2_{\mathrm{t}}/\bar z^2_{\mathrm{n}}$ & $\rho_{\mathrm{var}}$ & Edge \\
+\midrule
+Two Moons & $-$2.430 & 1.000 & 0.996 & 1.006 & $-$2.430 & 0.959 & 0.962 & 0.906 \\
+SLCP & 1.677 & 0.883 & 0.949 & 0.868 & 1.399 & 0.948 & 1.022 & 1.002 \\
+Lin.\ Gauss.\ 10D & 10.915 & 0.970 & 1.001 & 0.999 & 10.810 & 1.007 & 1.005 & 1.007 \\
+BernGLM 10D & 0.576 & 0.982 & 0.975 & 0.947 & 0.444 & 1.004 & 1.010 & 1.011 \\
+\midrule
+\textbf{Pooled (60k)} & --- & \textbf{0.958} & \textbf{0.980} & \textbf{0.955} & --- & \textbf{0.979} & \textbf{1.000} & \textbf{0.982} \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{Panel C: Strict-rank Population Talts SBC (asymptotic $\chi^2_9$ at $2K{=}64$ and stratified $\chi^2_{27}$ over 60k trials).}\\
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Architecture & Arm & $2K{=}64$ equal & $2K{=}64$ disc. ($p$) & Strat.\ $\chi^2_{27}$ equal & Strat.\ $\chi^2_{27}$ disc. ($p$) \\
+\midrule
+MDN & Exact neural null & 109.18 & 4.61 (0.867) & 129.75 & 15.64 (0.959) \\
+MDN & Nominal holdout & 180.70 & 22.03 (0.009) & 233.59 & 63.34 ($9.5{\times}10^{-5}$) \\
+MDN & Prior shift & 6{,}532.57 & 5{,}696.19 ($<10^{-300}$) & 19{,}556.55 & 18{,}478.60 ($<10^{-300}$) \\
+\midrule
+RQ-NSF & Exact neural null & 160.42 & 13.63 (0.136) & 191.44 & 37.37 (0.088) \\
+RQ-NSF & Nominal holdout & 198.66 & 32.64 ($1.5{\times}10^{-4}$) & 246.37 & 69.86 ($1.2{\times}10^{-5}$) \\
+RQ-NSF & Prior shift & 7{,}128.03 & 6{,}167.89 ($<10^{-300}$) & 21{,}286.80 & 20{,}073.21 ($<10^{-300}$) \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{Panel D: Per-task five-seed paired LOO KDE contrasts (15k trials/task, pp; MDN vs.\ RQ-NSF).}\\
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Conditional MDN (pp)} & \multicolumn{3}{c}{Conditional RQ-NSF (pp)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Task & Pure shift & Shift$\times$budget [95\% boot] & Cross$\times$fit $D$ & Pure shift & Shift$\times$budget [95\% boot] & Cross$\times$fit $D$ \\
+\midrule
+Two Moons & +12.15 & $-$9.95 [$-$10.59,$-$9.27] & +0.45 & +0.41 & +0.47 [+0.08,+0.86] & $-$4.75 \\
+SLCP & +3.42 & $-$0.39 [$-$0.78,$-$0.01] & +9.02 & +6.74 & $-$1.27 [$-$1.71,$-$0.83] & +0.45 \\
+Lin.\ Gauss.\ 10D & +5.37 & +0.25 [+0.04,+0.46] & +26.85 & +8.85 & $-$0.44 [$-$0.69,$-$0.18] & +26.33 \\
+BernGLM 10D & +0.42 & +0.16 [$-$0.11,+0.44] & +2.31 & +0.59 & +0.08 [$-$0.21,+0.37] & $-$15.87 \\
+\bottomrule
+\end{tabular}
+\par\vspace{1pt}{\footnotesize Per-task nominal $\chi^2_{27}$ (discrete null): MDN SLCP 86.97, Two Moons 46.94, BernGLM 25.92 ($p{=}0.523$), Lin.\ Gauss.\ 25.53 ($p{=}0.545$); RQ-NSF Two Moons 96.79 ($p{=}8.6{\times}10^{-10}$), SLCP 63.18 ($p{=}1.0{\times}10^{-4}$), BernGLM 24.16 ($p{=}0.621$), Lin.\ Gauss.\ 24.10 ($p{=}0.625$). Pooled RQ-NSF $\rho_{\mathrm{var}}{=}1.000$ reflects cancellation between Two Moons ($0.962$) and SLCP ($1.022$).}
+\end{table}

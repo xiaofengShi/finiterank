@@ -1,0 +1,40 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Contiguous \cref{prop:feas} stratum partition and unimodal contiguity stress test. \textbf{Panel A (top):} Isolated frequent vs.\ anchor-merged vs.\ deficient-merged strata across synthetic, California 180-day, and Italy 126-day audits (observation share \% [count] and randomized / three-valued rejection \% for log L and Brier B). Count-shift invariance holds \emph{strictly on unmerged isolated frequent strata} ($\mu(n)\ge s^*$ not absorbing a short run): on $J=2$ with forty $[1,0]$ references and $a=1/40$, pure-count-shift $o=[5,0]$ joins anchor $n=1$ and rejects at $[0,1/41]$; under synthetic $\lambda=2\to 4$, 1{,}185 isolated observations stay calibrated ($5.74\%$ fixed-$U$, $4.93\%$ $U$-int., $0.00\%$ 3-val.) while 387 anchor-merged and 428 deficient-merged observations carry empirical Brier shift risk ($11.89\%$ and $13.32\%$). \textbf{Panel B (bottom):} Unimodal Poisson stress test (500 paired 513-item panels per $\lambda$, $a=1/40$): sweeping deficient sizes across intervening frequent counts creates non-contiguous cross-peak strata in $52$--$79\%$ of panels, whereas contiguous \cref{prop:feas} achieves $0/500$ ($0.00\%$) non-contiguous panels and $0$ undersized feasible panels everywhere ($1{,}000/1{,}000$ permutation-invariance checks passed).}
+\label{tab:v23partition}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{Panel A: Contiguous \cref{prop:feas} stratum partition across synthetic, California 180d, and Italy 126d}} \\
+Benchmark & Condition & Isolated exact & Anchor-merged & Deficient-merged \\
+\midrule
+Synthetic & Uniform null, $\lambda=2$ & \shortstack[r]{92.90\% (1{,}858) \\ L 5.01/0.00; B 5.01/0.00} & \shortstack[r]{3.85\% (77) \\ L 5.19/0.00; B 3.90/3.90} & \shortstack[r]{3.25\% (65) \\ L 7.69/0.00; B 4.62/1.54} \\
+Synthetic & Uniform null, $\lambda=20$ & \shortstack[r]{81.65\% (1{,}633) \\ L 4.96/3.49; B 5.63/3.37} & \shortstack[r]{1.70\% (34) \\ L 0.00/0.00; B 0.00/0.00} & \shortstack[r]{16.65\% (333) \\ L 4.80/4.20; B 5.71/4.20} \\
+Synthetic & Hotspot null, $\lambda=2$ & \shortstack[r]{93.05\% (1{,}861) \\ L 5.86/0.27; B 5.86/0.27} & \shortstack[r]{3.70\% (74) \\ L 13.51/9.46; B 9.46/8.11} & \shortstack[r]{3.25\% (65) \\ L 1.54/1.54; B 3.08/3.08} \\
+Synthetic & Hotspot null, $\lambda=20$ & \shortstack[r]{79.95\% (1{,}599) \\ L 5.63/4.25; B 5.13/4.07} & \shortstack[r]{1.55\% (31) \\ L 9.68/9.68; B 3.23/3.23} & \shortstack[r]{18.50\% (370) \\ L 5.68/3.78; B 5.41/4.86} \\
+Synthetic & Hotspot shift, $\lambda=2$ & \shortstack[r]{94.10\% (1{,}882) \\ L 14.51/1.01; B 14.45/1.01} & \shortstack[r]{2.90\% (58) \\ L 20.69/12.07; B 17.24/12.07} & \shortstack[r]{3.00\% (60) \\ L 16.67/10.00; B 16.67/11.67} \\
+Synthetic & Hotspot shift, $\lambda=20$ & \shortstack[r]{79.40\% (1{,}588) \\ L 91.37/88.60; B 93.20/90.87} & \shortstack[r]{2.45\% (49) \\ L 97.96/91.84; B 97.96/91.84} & \shortstack[r]{18.15\% (363) \\ L 90.08/87.05; B 90.08/87.60} \\
+Synthetic & Count shift, $\lambda=2\to 4$ & \shortstack[r]{59.25\% (1{,}185) \\ L 5.74/0.00; B 5.74/0.00} & \shortstack[r]{19.35\% (387) \\ L 4.91/0.00; B 11.89/5.17} & \shortstack[r]{21.40\% (428) \\ L 1.87/0.00; B 13.32/8.18} \\
+\midrule
+CA eval (180d) & Null & \shortstack[r]{74.57\% (1{,}249) \\ L 4.67/2.40; B 4.28/2.24} & \shortstack[r]{1.85\% (31) \\ L 0.88/0.00; B 0.00/0.00} & \shortstack[r]{23.58\% (395) \\ L 6.31/4.30; B 5.68/3.80} \\
+CA eval (180d) & Count up & \shortstack[r]{67.16\% (1{,}125) \\ L 4.74/2.13; B 4.53/2.58} & \shortstack[r]{13.85\% (232) \\ L 6.79/1.29; B 3.84/1.29} & \shortstack[r]{18.99\% (318) \\ L 6.61/4.72; B 5.69/3.77} \\
+CA eval (180d) & Spatial shift & \shortstack[r]{74.57\% (1{,}249) \\ L 44.75/26.26; B 50.49/37.71} & \shortstack[r]{1.85\% (31) \\ L 36.55/12.90; B 44.38/29.03} & \shortstack[r]{23.58\% (395) \\ L 69.60/63.54; B 78.04/73.42} \\
+\midrule
+Italy eval (126d) & Null & \shortstack[r]{81.70\% (732) \\ L 4.89/0.27; B 5.24/0.96} & \shortstack[r]{1.45\% (13) \\ L 7.69/7.69; B 7.69/7.69} & \shortstack[r]{16.85\% (151) \\ L 4.83/3.31; B 5.60/3.97} \\
+Italy eval (126d) & Spatial shift & \shortstack[r]{81.70\% (732) \\ L 10.81/2.05; B 11.81/4.23} & \shortstack[r]{1.45\% (13) \\ L 30.77/30.77; B 26.35/15.38} & \shortstack[r]{16.85\% (151) \\ L 13.90/9.27; B 16.01/9.93} \\
+Italy eval (126d) & Real (descriptive) & \shortstack[r]{90.00\% (81) \\ L 5.81/0.00; B 7.37/1.23} & 0.00\% (0) & \shortstack[r]{10.00\% (9) \\ L 11.39/0.00; B 6.67/0.00} \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel B: Paired Poisson contiguity stress test (500 panels of 513 items each; per-tail cutoff $a=1/40$)}} \\
+Poisson mean $\lambda$ & Non-contig.\ rule (panels) & Non-contig.\ (\%) & Contiguous \cref{prop:feas} (panels) & Contiguous (\%) & Undersized feasible \\
+\midrule
+5 & 395/500 & 79.00 & 0/500 & 0.00 & 0 \\
+10 & 262/500 & 52.40 & 0/500 & 0.00 & 0 \\
+20 & 389/500 & 77.80 & 0/500 & 0.00 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

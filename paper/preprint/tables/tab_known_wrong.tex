@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Known-wrong forecasts on clustered ETAS banks (6{,}570 CA / 5{,}794 IT tests at 512 catalogs) and post hoc native power conventions / rejection localization. \textbf{Panel A (top):} Rejections per applicable test (\%); Native (inv.\ \%) counts undefined as pass; Valid restricts to defined native; U$\to$R counts undefined as reject; Cell rejects on any empty cell; Match ($t$) uses post hoc oracle 5\% threshold; Split, Sym., and Sym.\ $0.5^\circ$ use $\tau=1$. Diffuse rows (Scattered $0.2^\circ$/$0.5^\circ$, Uniform) escape lower tails (\cref{tab:tails} gives upper tail). \textbf{Panel B (bottom):} Share of 512-catalog repaired rejections falling on tests where native removed $\ge 1$ event or returned no result (evaluated on the base long-window tie stream, separate from Panel~A's wrong-forecast perturbation tie stream, which explains minor randomized-tie differences such as Italy symmetric $5.1\%$ in Panel~A vs.\ $318/5{,}794=5.49\%$ in Panel~B).}
+\label{tab:wrong}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Panel & Forecast & Nat.\ (inv.) & Valid & U$\to$R & Cell & Match ($t$) & Split & Sym. & Sym.$0.5^\circ$ \\
+\midrule
+CA & ETAS (correct) & 1.1 (9) & 1.2 & 9.7 & 63.1 & 5.0 (0.106) & 5.0 & 5.1 & 5.3 \\
+ & Shift $0.2^\circ$ & 19.7 (49) & 38.7 & 68.8 & 96.1 & 31.8 (0.106) & 37.3 & 30.7 & 18.1 \\
+ & Shift $0.5^\circ$ & 16.5 (59) & 40.7 & 75.9 & 97.2 & 25.9 (0.106) & 42.2 & 34.6 & 62.6 \\
+ & Sharp (banks) & 26.1 (29) & 36.9 & 55.4 & 90.7 & 31.6 (0.106) & 85.8 & 89.5 & 53.2 \\
+ & Scat.\ $0.2^\circ$/$0.5^\circ$/Unif. & 0.7/0.8/5.6 & -- & -- & -- & -- & 4.4/4.8/5.9 & 4.5/4.4/5.2 & 4.0/3.6/4.0 \\
+\addlinespace
+IT & ETAS (correct) & 0.2 (25) & 0.3 & 25.6 & 66.5 & 5.0 (0.219) & 5.2 & 5.1 & 5.2 \\
+ & Shift $0.2^\circ$ & 11.9 (56) & 26.9 & 67.6 & 90.6 & 23.2 (0.219) & 21.6 & 17.2 & 11.1 \\
+ & Shift $0.5^\circ$ & 9.4 (67) & 28.5 & 76.5 & 94.2 & 17.2 (0.219) & 24.8 & 21.2 & 31.9 \\
+ & Sharp (banks) & 18.8 (50) & 37.5 & 68.7 & 88.9 & 26.4 (0.219) & 72.5 & 84.8 & 46.6 \\
+ & Scat.\ $0.2^\circ$/$0.5^\circ$/Unif. & 0.2/0.2/4.6 & -- & -- & -- & -- & 4.9/5.1/5.9 & 4.6/4.7/6.0 & 4.7/4.3/5.3 \\
+\addlinespace
+S.\ 512 & Hotspot ($\lambda{=}20$/$2$) & 36.8/0.1 & 36.8/0.2 & 36.8/51.2 & 100/88.5 & 70.4/3.8 & 95.7/7.8 & 94.7/7.7 & -- \\
+S.\ 10k & Hotspot ($\lambda{=}20$/$2$) & 98.6/15.6 & 98.6/18.4 & 98.6/31.1 & 3.9/57.0 & 97.8/26.3 & 92.7/20.9 & 97.5/24.4 & -- \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Region (Panel B) & Tests & With removal (\%) & Arm & Rejections & On removal (\%) & On no result (\%) \\
+\midrule
+California & Pseudo (6{,}570) / Real (644) & 63.1 / 60.9 & Split & 320 / 48 & 84.1 / 83.3 & 57.8 / 52.1 \\
+ &  &  & Symmetric & 337 / 44 & 100.0 / 100.0 & 81.3 / 79.5 \\
+Italy & Pseudo (5{,}794) / Real (560) & 66.5 / 65.4 & Split & 280 / 23 & 95.4 / 91.3 & 71.1 / 82.6 \\
+ &  &  & Symmetric & 318 / 28 & 100.0 / 100.0 & 91.2 / 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,62 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Benchmark-scale 10{,}000-catalog California ETAS audit (105 ComCat days, 980 nonempty correct-model pseudo-observations, 97 real days with events; shared 2{,}000-draw day-bootstrap 95\% CIs, seed 261102002). \textbf{Panel A:} One-factor-at-a-time 5\% lower-tail rejection among valid tests (\%, split by native event removal) and real-day rejections (out of 97; direct pyCSEP 0.6.3 matches 42/969 usable tests and all 980 verdicts; Independent split gives 5.1\% [3.9, 6.5] and 4/97 real days). \textbf{Panel B:} Complete 8-row unified-denominator ($n=980$) factorial crossing reference mode (reuse vs.\ split), density (raw vs.\ smoothed $\tau=1$), and unsupported events (keep as $-\infty$/smoothed vs.\ drop yielding 11 pooled / 18 split invalid sentinels); smoothing$\times$deletion interaction on passes is $-39/980$ ($-3.98$\,pp) under reuse and $-9/980$ ($-0.92$\,pp) under split. \textbf{Panel C:} Lower-tail calibration by event count $n_o$ (three-valued rates in parentheses). \textbf{Panel D:} Paired real-day verdicts on the 90 regular dates (every 49th day, excluding Ridgecrest) under EarthquakeNPP's two-sided rule ($0.05\le p\le 0.95$) and one-sided three-valued verdicts.}
+\label{tab:decomp}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{Panel A: One-factor-at-a-time 10k decomposition (valid-test 5\% lower-tail \%) and 97 real days}} \\
+Arm & All (980) & No rem.\ (850) & Rem.\ (130) & Real (97 d) \\
+\midrule
+Native (inclusive ties, removal, raw density) & 4.3 {\scriptsize[3.2, 5.7]} & 4.1 {\scriptsize[2.9, 5.4]} & 5.9 {\scriptsize[1.8, 10.9]} & 5/97 \\
+\quad Randomised ties & 4.3 {\scriptsize[3.2, 5.7]} & 4.1 {\scriptsize[2.9, 5.4]} & 5.9 {\scriptsize[1.8, 10.9]} & -- \\
+\quad And smoothed density ($\tau=1$) & 4.3 {\scriptsize[3.2, 5.7]} & 4.1 {\scriptsize[2.9, 5.4]} & 5.9 {\scriptsize[1.8, 10.9]} & -- \\
+\quad And no removal (reuse control) & 12.9 {\scriptsize[10.7, 15.3]} & 4.1 {\scriptsize[2.9, 5.4]} & 70.0 {\scriptsize[61.4, 78.1]} & 12/97 \\
+Independent split ($\tau=1$) & 5.1 {\scriptsize[3.9, 6.5]} & -- & -- & 4/97 \\
+Symmetric LOO (no reuse, $\tau=1$) & 5.8 {\scriptsize[4.5, 7.3]} & 0.6 {\scriptsize[0.1, 1.3]} & 40.0 {\scriptsize[31.7, 48.1]} & 3/97 \\
+Count-matched, native grid & 5.1 {\scriptsize[3.8, 6.4]} & 0.4 {\scriptsize[0.0, 0.8]} & 36.2 {\scriptsize[28.6, 43.5]} & -- \\
+Size-binned & 4.4 {\scriptsize[3.2, 5.6]} & 1.3 {\scriptsize[0.6, 2.2]} & 24.6 {\scriptsize[18.3, 31.2]} & -- \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel B: Unified-denominator ($n=980$) 10k CA ETAS factorial (reuse/split $\times$ raw/smooth $\times$ keep/drop)}} \\
+Reference & Score / events & Low reject & Pass & High reject & Invalid \\
+\midrule
+Reuse & raw keep & 165 & 767 & 48 & 0 \\
+Reuse & raw drop & 42 & 874 & 53 & 11 \\
+Reuse & smooth keep & 126 & 806 & 48 & 0 \\
+Reuse & smooth drop & 42 & 874 & 53 & 11 \\
+Split & raw keep & 56 & 875 & 49 & 0 \\
+Split & raw drop & 0 & 899 & 63 & 18 \\
+Split & smooth keep & 50 & 881 & 49 & 0 \\
+Split & smooth drop & 3 & 896 & 63 & 18 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{Panel C: Post hoc 10k calibration by event count $n_o$ (\%, three-valued in parentheses)}} \\
+Arm & $n_o=1$ (119) & $n_o=2$ (159) & $n_o\ge 3$ (702) & All (980) \\
+\midrule
+Native & 11.9 {\scriptsize[6.4, 18.3]} (10.9) & 5.7 {\scriptsize[2.4, 9.3]} (5.7) & 2.8 {\scriptsize[1.7, 4.2]} (2.8) & 4.3 {\scriptsize[3.2, 5.7]} (4.3) \\
+Symmetric, pooled & 8.4 {\scriptsize[4.3, 13.4]} (8.4) & 8.8 {\scriptsize[4.3, 14.5]} (8.8) & 4.7 {\scriptsize[3.1, 6.4]} (4.7) & 5.8 {\scriptsize[4.5, 7.3]} (5.8) \\
+$R_{\mathrm{pool}}$ & 12.6 {\scriptsize[7.1, 18.6]} (12.6) & 5.7 {\scriptsize[2.4, 9.4]} (5.7) & 3.7 {\scriptsize[2.4, 5.1]} (3.7) & 5.1 {\scriptsize[3.7, 6.6]} (5.1) \\
+$R_{\mathrm{cond}}$ & 6.7 {\scriptsize[2.7, 11.6]} (6.7) & 3.8 {\scriptsize[1.2, 6.9]} (3.8) & 4.1 {\scriptsize[2.8, 5.4]} (4.1) & 4.4 {\scriptsize[3.2, 5.6]} (4.4) \\
+Count-matched, native grid & 8.4 {\scriptsize[4.3, 13.4]} (2.5) & 4.4 {\scriptsize[1.3, 8.3]} (4.4) & 4.7 {\scriptsize[3.2, 6.4]} (4.7) & 5.1 {\scriptsize[3.8, 6.4]} (4.4) \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textbf{Panel D: 90 regular 10k real days (two-sided $0.05\le p\le 0.95$ and one-sided three-valued; comp./rule)}} \\
+Rule & Compared with & Comp. & Rule & Chg. & Up tail & By $U$ & 3-val.\ pass & Chg. \\
+\midrule
+$R_{\mathrm{cond}}$: count-matched, $0.5^\circ$ & native, native grid & 80 & 84 & 2 / 6 & 5 & 2 & 86 / 87 & 3 \\
+ & native, $0.5^\circ$ & 83 & 84 & 0 / 1 & 1 & 1 & 87 / 87 & 0 \\
+$R_{\mathrm{pool}}$: symmetric, quadtree & native, native grid & 80 & 80 & 2 / 2 & 2 & 1 & 86 / 84 & 2 \\
+ & native, quadtree & 77 & 80 & 0 / 3 & 1 & 0 & 82 / 84 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}

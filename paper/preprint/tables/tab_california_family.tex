@@ -1,0 +1,69 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Unified California 280-day integrated-rank family (1{,}675 held-out tests across 180 evaluation days; exact-count minus pooled in pp). \textbf{Panel A:} All 16 randomized contrasts integrating rank randomness across 14 calendar years and 13 balanced years (merging the single 2020 evaluation day into 2019; 30{,}000 draws, Bonferroni $0.05/32$ per-tail endpoints). Under small-cluster Taylor-linearized $t_{12}$ 16-contrast Bonferroni bounds (13 years), only 2/8 fixed-nominal contrasts exclude zero: $0.5^\circ$ blocks 1-tail $0.50^\circ$ ($[-9.58,-1.52]$\,pp) and quadtree 2-tail $0.35^\circ$ ($[+0.34,+27.03]$\,pp). \textbf{Panel B:} Deduplicated per-tail Null and Shift integrated-rank rates (\%, lower/upper when two-sided). \textbf{Panel C:} Locked 2.5\%/tail paired Risk--Coverage and date-equal-weight sensitivity across evaluation (180d, 1{,}675 paired / 1{,}149 active) and full windows (280d, 2{,}615 / 1{,}785), including Contiguous \cref{prop:feas}. \textbf{Panel D:} Direct comparison of Pooled, Exact-count, Fixed hybrid ($m_{\min}{=}100$), and Contiguous \cref{prop:feas} across Log ($\tau{=}1$) and Brier ($\tau{=}0$) on Null, Count-up, and $0.35^\circ$ Spatial shift (180 evaluation days), with three-way abstention (small stratum, tied boundary, tie-free boundary; Exact-count additionally abstains on empty strata: 0.72\% on Null and Spatial shift, 0.42\% on Count up, so Cov.\ + Small + Tie + Bnd.\ + Empty = 100.00\%).}
+\label{tab:v15family}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{Panel A: All 16 integrated-rank California shift contrasts (exact $-$ pooled, pp; 16-contrast Bonferroni CIs)}} \\
+Grid, tail, shift & Nominal (14y) & Matched (14y) & Nominal (13y) & Matched (13y)\\
+\midrule
+$0.5^\circ$, 1t, $0.35^\circ$ & \(-3.41\,[-6.77,-0.31]\) & \(-4.13\,[-12.31,+4.50]\) & \(-3.41\,[-6.71,-0.28]\) & \(-4.13\,[-12.38,+4.41]\)\\
+$0.5^\circ$, 1t, $0.50^\circ$ & \(-5.55\,[-8.49,-2.17]\) & \(-7.38\,[-17.62,+3.29]\) & \(-5.55\,[-8.36,-2.28]\) & \(-7.38\,[-17.59,+3.14]\)\\
+$0.5^\circ$, 2t, $0.35^\circ$ & \(-2.72\,[-5.19,-0.09]\) & \(-6.17\,[-14.69,+8.00]\) & \(-2.72\,[-5.20,-0.10]\) & \(-6.17\,[-14.77,+7.66]\)\\
+$0.5^\circ$, 2t, $0.50^\circ$ & \(-5.78\,[-10.59,-0.82]\) & \(-10.44\,[-22.21,+8.67]\) & \(-5.78\,[-10.57,-0.77]\) & \(-10.44\,[-22.37,+8.22]\)\\
+QT, 1t, $0.35^\circ$ & \(+2.92\,[-5.53,+10.65]\) & \(+15.41\,[-10.03,+31.51]\) & \(+2.92\,[-5.51,+10.84]\) & \(+15.41\,[-9.63,+31.85]\)\\
+QT, 1t, $0.50^\circ$ & \(-0.36\,[-7.80,+8.36]\) & \(+12.05\,[-13.42,+28.88]\) & \(-0.36\,[-7.65,+8.41]\) & \(+12.05\,[-13.72,+28.83]\)\\
+QT, 2t, $0.35^\circ$ & \(+13.68\,[+1.76,+22.11]\) & \(+16.31\,[-2.23,+33.29]\) & \(+13.68\,[+2.18,+22.02]\) & \(+16.31\,[-2.39,+32.84]\)\\
+QT, 2t, $0.50^\circ$ & \(+10.26\,[-3.88,+21.44]\) & \(+15.76\,[-3.77,+33.23]\) & \(+10.26\,[-3.33,+21.52]\) & \(+15.76\,[-4.31,+32.89]\)\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Deduplicated per-tail Null and Shift integrated-rank rates (\%, lower/upper when two-sided)}} \\
+Grid, tail & Cutoff & Null Pool & Null Exact & $0.35^\circ$ Pool & $0.35^\circ$ Exact & $0.50^\circ$ Pool & $0.50^\circ$ Exact \\
+\midrule
+$0.5^\circ$, 1t & Nom./Match & 5.36 / 4.42 & 5.20 / 3.90 & 40.50 / 36.00 & 37.10 / 31.87 & 58.70 / 53.78 & 53.14 / 46.40 \\
+$0.5^\circ$, 2t & Nom. & 2.94/2.83 & 2.41/2.74 & 25.65/0.12 & 22.99/0.06 & 41.32/0.00 & 35.53/0.00 \\
+$0.5^\circ$, 2t & Match & 2.87/2.72 & 1.93/2.41 & 25.27/0.12 & 19.17/0.05 & 40.72/0.00 & 30.28/0.00 \\
+QT, 1t & Nom./Match & 4.58 / 3.51 & 4.47 / 4.24 & 58.69 / 45.06 & 61.60 / 60.47 & 69.88 / 56.21 & 69.52 / 68.27 \\
+QT, 2t & Nom. & 2.40/2.46 & 2.22/2.58 & 29.76/0.06 & 43.47/0.03 & 39.90/0.06 & 50.20/0.02 \\
+QT, 2t & Match & 1.83/2.75 & 1.95/2.34 & 23.20/0.06 & 39.55/0.02 & 30.29/0.06 & 46.09/0.02 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel C: Locked 2.5\%/tail paired risk--coverage (test-weighted / date-equal-weighted \%, California quadtree)}} \\
+Window & Rule & Stratum & Null cov. & Null risk & Shift cov. & Shift sel.\ det. & Active det. \\
+\midrule
+Eval (180d) & Rand. & Pooled / Exact & 100.0 / 99.3 & 4.87 / 4.84 & 100.0 / 99.3 & 29.82 / 43.82 & 26.66 / 53.65 \\
+Eval (180d) & Three-val. & Pooled & 96.06 / 96.01 & 3.05 / 2.99 & 87.52 / 87.37 & 26.53 / 23.51 & 24.89 / 18.68 \\
+Eval (180d) & Three-val. & Exact & 86.93 / 86.74 & 2.06 / 2.10 & 45.13 / 44.99 & 44.05 / 40.19 & 27.59 / 25.88 \\
+Eval (180d) & Three-val. & Contig.\ Hybrid (\cref{prop:feas}) & 90.81 / 90.65 & 3.09 / 3.08 & 61.55 / 61.04 & 56.55 / 55.64 & 49.17 / 45.86 \\
+Full (280d) & Three-val. & Contig.\ Hybrid (\cref{prop:feas}) & 89.79 / 89.65 & 3.11 / 3.10 & 61.26 / 60.81 & 57.24 / 56.29 & 50.08 / 46.04 \\
+Full (280d) & Three-val. & Pooled / Exact & 95.26 / 86.08 & 2.81 / 2.13 & 87.15 / 45.12 & 26.46 / 44.92 & 25.27 / 28.35 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lllrrrrrrrr@{}}
+\toprule
+\multicolumn{11}{@{}l}{\textbf{Panel D: California 180-day quadtree --- Pooled, Exact, Fixed hybrid ($m_{\min}{=}100$), Contiguous \cref{prop:feas} (\%, Log \& Brier)}} \\
+Condition & Score & Rule & Rand. & 3-val. & 3v Cov. & Act.\ rand. & Act.\ 3v & Small & Tie & Bnd. \\
+\midrule
+Null & Log & Pooled / Exact & 4.87 / 4.80 & 2.93 / 1.79 & 96.1 / 86.9 & 1.39 / 4.71 & 1.39 / 1.91 & 0.00 / 4.12 & 3.82 / 7.22 & 0.12 / 1.01 \\
+Null & Log & Fixed / Contig. & 4.78 / 4.99 & 2.93 / 2.81 & 92.1 / 90.8 & 4.68 / 5.16 & 3.57 / 3.39 & 0.24 / 0.00 & 6.69 / 7.34 & 0.96 / 1.85 \\
+Null & Brier & Fixed / Contig. & 4.89 / 4.53 & 3.22 / 2.57 & 92.8 / 91.8 & 4.96 / 4.56 & 4.00 / 3.05 & 0.18 / 0.00 & 6.15 / 6.33 & 0.84 / 1.91 \\
+Count up & Log & Pooled / Exact & 8.48 / 5.02 & 7.46 / 1.85 & 98.4 / 89.3 & 3.12 / 4.85 & 2.70 / 1.91 & 0.00 / 4.78 & 1.07 / 3.70 & 0.54 / 1.85 \\
+Count up & Log & Fixed / Contig. & 5.39 / 5.38 & 3.46 / 2.51 & 92.7 / 92.1 & 5.39 / 5.01 & 4.26 / 2.87 & 2.69 / 0.00 & 3.40 / 5.43 & 1.19 / 2.51 \\
+Count up & Brier & Pooled / Exact & 6.81 / 4.74 & 5.73 / 2.03 & 97.9 / 90.5 & 3.56 / 4.58 & 3.39 / 2.35 & 0.00 / 4.66 & 2.03 / 3.10 & 0.12 / 1.37 \\
+Count up & Brier & Fixed / Contig. & 4.78 / 4.65 & 2.99 / 2.63 & 93.0 / 94.3 & 4.64 / 4.65 & 3.74 / 3.22 & 2.69 / 0.00 & 2.93 / 3.76 & 1.37 / 1.91 \\
+Spatial shift & Log & Pooled / Exact & 29.82 / 43.49 & 23.22 / 19.88 & 87.5 / 45.1 & 26.66 / 53.63 & 24.89 / 27.59 & 0.00 / 19.34 & 10.33 / 30.87 & 2.15 / 3.94 \\
+Spatial shift & Log & Fixed / Contig. & 53.28 / 50.46 & 42.45 / 34.81 & 70.8 / 61.6 & 67.90 / 63.77 & 60.49 / 49.17 & 1.25 / 0.00 & 24.84 / 32.00 & 3.16 / 6.45 \\
+Spatial shift & Brier & Pooled / Exact & 53.02 / 48.52 & 48.84 / 28.48 & 90.7 / 52.4 & 56.25 / 58.79 & 55.79 / 37.51 & 0.00 / 20.18 & 8.48 / 21.91 & 0.84 / 4.84 \\
+Spatial shift & Brier & Fixed / Contig. & 58.24 / 56.87 & 50.27 / 45.97 & 76.4 / 70.2 & 72.97 / 70.74 & 69.28 / 62.40 & 1.25 / 0.00 & 19.88 / 22.45 & 2.51 / 7.34 \\
+\bottomrule
+\end{tabular}
+\end{table}

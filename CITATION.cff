@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use FiniteRank or the evaluation protocols in this repository, please cite the paper."
 title: "FiniteRank"
-version: "0.2.0"
+version: "0.3.0"
 type: software
 license: MIT
 repository-code: "https://github.com/xiaofengShi/finiterank"
@@ -22,7 +22,7 @@ authors:
     affiliation: "Beijing Academy of Artificial Intelligence"
 preferred-citation:
   type: unpublished
-  title: "How Reference Reuse and Event Removal Shape Earthquake Forecast Evaluation"
+  title: "Auditing Rank-Based Evaluation with Finite Reference Banks"
   authors:
     - family-names: Shi
       given-names: Xiaofeng

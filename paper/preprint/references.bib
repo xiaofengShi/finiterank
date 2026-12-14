@@ -1,6 +1,6 @@
 @article{stockman2026,
   author = {Stockman, Samuel and Lawson, Daniel John and Werner, Maximilian J.},
-  title = {{EarthquakeNPP: A Benchmark for Earthquake Forecasting with Neural Point Processes}},
+  title = {{A Benchmark for Earthquake Forecasting with Neural Point Processes}},
   journal = {Transactions on Machine Learning Research},
   year = {2026},
   url = {https://openreview.net/forum?id=dIcNAg6ZuZ}
@@ -56,8 +56,7 @@
   year = {2026},
   doi = {10.1029/2025jh001110},
   volume = {3},
-  number = {5},
-  pages = {e2025JH001110}
+  number = {5}
 }
 
 @article{brehmer2024,
@@ -65,7 +64,6 @@
   title = {{Comparative evaluation of point process forecasts}},
   journal = {Annals of the Institute of Statistical Mathematics},
   volume = {76},
-  number = {1},
   pages = {47--71},
   year = {2024},
   doi = {10.1007/s10463-023-00875-5}
@@ -76,7 +74,7 @@
   title = {{Catalog forecasts and catalog evaluation interfaces}},
   year = {2026},
   note = {Accessed 26 October 2026},
-  url = {https://docs.cseptesting.org/concepts/evaluations.html}
+  url = {https://docs.cseptesting.org/concepts/forecasts.html}
 }
 
 @inproceedings{gurevich2019,
@@ -99,11 +97,10 @@
 }
 
 @article{han2025,
-  author = {Han, Marta and Mizrahi, Leila and Wiemer, Stefan},
+  author = {Han, M. and Mizrahi, Leila and Wiemer, Stefan},
   title = {{Towards a harmonized operational earthquake forecasting model for Europe}},
   journal = {Natural Hazards and Earth System Sciences},
   volume = {25},
-  number = {3},
   pages = {991--1012},
   year = {2025},
   doi = {10.5194/nhess-25-991-2025}
@@ -121,11 +118,9 @@
   author = {Serafini, F. and Mizrahi, L. and Han, M. and Bayliss, K. and Iturrieta, P. and Bayona, J. A. and Naylor, M. and Werner, M. J.},
   title = {{Exploring new statistical metrics to evaluate the magnitude distribution of earthquake forecasting models}},
   journal = {Geophysical Journal International},
-  volume = {247},
-  number = {3},
-  pages = {ggag419},
   year = {2026},
-  doi = {10.1093/gji/ggag419}
+  doi = {10.1093/gji/ggag419},
+  note = {Accepted manuscript published online 7 October 2026}
 }
 
 @misc{pycsep063,
@@ -238,17 +233,6 @@
   doi = {10.1785/0220200231}
 }
 
-@article{schorlemmer2010italy,
-  author = {Schorlemmer, Danijel and Christophersen, Annemarie and Rovida, Andrea and Mele, Francesco and Stucchi, Massimiliano and Marzocchi, Warner},
-  title = {Setting up an earthquake forecast experiment in {Italy}},
-  journal = {Annals of Geophysics},
-  volume = {53},
-  number = {3},
-  pages = {1--9},
-  year = {2010},
-  doi = {10.4401/ag-4844}
-}
-
 @misc{comcat2017,
   author = {{U.S. Geological Survey}},
   title = {{Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products}},
@@ -342,7 +326,7 @@
 }
 
 @article{bayliss2022,
-  author = {Bayliss, Kirsty and Naylor, Mark and Kamranzad, Farnaz and Main, Ian},
+  author = {Bayliss, Kyle and Naylor, Mark and Kamranzad, Farnaz and Main, Ian},
   title = {Pseudo-prospective testing of 5-year earthquake forecasts for {California} using inlabru},
   journal = {Natural Hazards and Earth System Sciences},
   volume = {22},
@@ -433,8 +417,160 @@
 @misc{pyod426,
   author = {{PyOD contributors}},
   title = {{ECOD test-batch dependence in \texttt{decision\_function}: issue 426}},
-  year = {2022},
   howpublished = {GitHub issue \texttt{yzhao062/pyod\#426}},
+  year = {2022},
   url = {https://github.com/yzhao062/pyod/issues/426},
   note = {Upstream issue noting test-batch dependence in PyOD ECOD}
+}
+
+@inproceedings{li2020copod,
+  title={{COPOD}: Copula-Based Outlier Detection},
+  author={Li, Zheng and Zhao, Yue and Botta, Nicola and Ionescu, Cezar and Hu, Xiyang},
+  booktitle={Proceedings of the IEEE International Conference on Data Mining (ICDM)},
+  pages={1118--1123},
+  year={2020},
+  publisher={IEEE}
+}
+
+@article{li2022ecod,
+  title={{ECOD}: Unsupervised Outlier Detection Using Empirical Cumulative Distribution Functions},
+  author={Li, Zheng and Zhao, Yue and Hu, Xiyang and Botta, Nicola and Ionescu, Cezar and Chen, George H.},
+  journal={IEEE Transactions on Knowledge and Data Engineering},
+  volume={35},
+  number={12},
+  pages={12181--12193},
+  year={2023}
+}
+
+@inproceedings{lueckmann2021sbibm,
+  title={Benchmarking Simulation-Based Inference},
+  author={Lueckmann, Jan-Matthis and Boelts, Jan and Greenberg, David S. and Gon{\c{c}}alves, Pedro J. and Macke, Jakob H.},
+  booktitle={Proceedings of the 24th International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  series={Proceedings of Machine Learning Research},
+  volume={130},
+  pages={343--351},
+  year={2021}
+}
+
+@inproceedings{greenberg2019apt,
+  title={Automatic Posterior Transformation for Likelihood-Free Inference},
+  author={Greenberg, David and Nonnenmacher, Marcel and Macke, Jakob},
+  booktitle={Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  series={Proceedings of Machine Learning Research},
+  volume={97},
+  pages={2404--2414},
+  year={2019}
+}
+
+@inproceedings{ruff2018deepsvdd,
+  title={Deep One-Class Classification},
+  author={Ruff, Lukas and Vandermeulen, Robert and Goernitz, Nico and Deecke, Lucas and Siddiqui, Shoaib Ahmed and Binder, Alexander and M{\"u}ller, Emmanuel and Kloft, Marius},
+  booktitle={Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series={Proceedings of Machine Learning Research},
+  volume={80},
+  pages={4393--4402},
+  year={2018}
+}
+
+@inproceedings{goodge2022lunar,
+  title={{LUNAR}: Unifying Local Outlier Detection Methods via Graph Neural Networks},
+  author={Goodge, Adam and Hooi, Bryan and Ng, See-Kiong and Ng, Wee Siong},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={36},
+  number={6},
+  pages={6737--6745},
+  year={2022}
+}
+
+@article{xu2023dif,
+  title={Deep Isolation Forest for Anomaly Detection},
+  author={Xu, Hongzuo and Pang, Guansong and Wang, Yijie and Wang, Yongjun},
+  journal={IEEE Transactions on Knowledge and Data Engineering},
+  volume={35},
+  number={12},
+  pages={12591--12604},
+  year={2023}
+}
+
+@book{aggarwal2017outlier,
+  title={Outlier Analysis},
+  author={Aggarwal, Charu C.},
+  edition={2nd},
+  year={2017},
+  publisher={Springer}
+}
+
+@article{good1953,
+  title={The Population Frequencies of Species and the Estimation of Population Parameters},
+  author={Good, I. J.},
+  journal={Biometrika},
+  volume={40},
+  number={3--4},
+  pages={237--264},
+  year={1953}
+}
+
+@article{mcallester2003,
+  title={Concentration Inequalities for the Missing Mass and for Histogram Rule Error},
+  author={McAllester, David and Ortiz, Luis},
+  journal={Journal of Machine Learning Research},
+  volume={4},
+  pages={895--911},
+  year={2003}
+}
+
+@article{fanaee2014bike,
+  title={Event Labeling Combining Ensemble Detectors and Background Knowledge},
+  author={Fanaee-T, Hadi and Gama, Jo{\~a}o},
+  journal={Progress in Artificial Intelligence},
+  volume={2},
+  number={2--3},
+  pages={113--127},
+  year={2014}
+}
+
+@article{barbour1984,
+  title={On the Rate of Poisson Convergence},
+  author={Barbour, A. D. and Hall, Peter},
+  journal={Mathematical Proceedings of the Cambridge Philosophical Society},
+  volume={95},
+  number={3},
+  pages={473--480},
+  year={1984}
+}
+
+@article{ayed2019features,
+  author = {Ayed, Fadhel and Battiston, Marco and Camerlenghi, Federico and Favaro, Stefano},
+  title = {A {Good--Turing} Estimator for Feature Allocation Models},
+  journal = {Electronic Journal of Statistics},
+  year = {2019},
+  volume = {13},
+  number = {2},
+  pages = {3775--3804},
+  doi = {10.1214/19-EJS1614}
+}
+
+
+@misc{pyod675,
+  author = {{PyOD Contributors}},
+  title = {Fix double {MinMax} scaling in {DIF} fit},
+  year = {2026},
+  howpublished = {Pull request 675, PyOD},
+  url = {https://github.com/yzhao062/pyod/pull/675}
+}
+
+@misc{pyoddif369,
+  author = {{PyOD Contributors}},
+  title = {{Deep Isolation Forest} implementation in {PyOD} 3.6.9},
+  year = {2026},
+  howpublished = {Tagged source, PyOD},
+  url = {https://github.com/yzhao062/pyod/blob/v3.6.9/pyod/models/dif.py}
+}
+
+@inproceedings{durkan2019,
+  title={Neural Spline Flows},
+  author={Durkan, Conor and Bekasov, Artur and Murray, Iain and Papamakarios, George},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={32},
+  year={2019}
 }

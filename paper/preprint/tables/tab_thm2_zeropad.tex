@@ -1,0 +1,43 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.96}
+\caption{Exact unbiased zero-padded Theorem~2(i) expectations versus nonempty conditional plug-in ratios and dual-grid Neural STPP exact-ratio scorer parity (\cref{app:shape}). \textbf{Panel A (top):} Dual-grid Open MIT Chronological Neural STPP (27 days, $M_{\mathrm{cat}}{=}10{,}000$ references and $200$ held-outs per day; day means in \% and paired 27-day bootstrap 95\% CIs in percentage points). Zero-padded bank estimators ($\widehat\rho_{\mathrm{cat}}$, $\widehat\iota_{\mathrm{inv}}$) are finite-sample unbiased at budget $M_{\mathrm{cat}}{-}1$ (\cref{thm:singleton}(i)); the $M_{\mathrm{cat}}{-}1$ versus $M_{\mathrm{cat}}$ budget shift is $0.0000$\,pp on $0.5^\circ$ and $+0.0062$\,pp $[0, +0.0185]$ on $0.1^\circ$ ($\rho_{\mathrm{cat}}$; $0.0000$\,pp for $\iota_{\mathrm{inv}}$). Both zero-padded and nonempty 95\% CIs cover zero on both grids. On the identical 8{,}008 panels (3{,}988 nonempty pseudo-observations and 16 nonempty real INGV days per grid; \StppParityScores{} compared scores; \StppParityWallTime{} on one A100 GPU), the legacy scorer and live exact-ratio \texttt{loo\_scores} produce \textbf{zero two-tail verdict changes} and identical rejection totals ($203/204$ coarse, $216/216$ fine; $\max|\Delta|{=}3.55{\times}10^{-15}$ coarse, $7.11{\times}10^{-15}$ fine; 297 rank-count changes confined to exact tie blocks at $\tau{=}J$ with 148 preserving below-plus-ties, plus 2 exact-count three-valued abstention-boundary changes). \textbf{Panel B (bottom):} Identical comparison across all sixteen frozen synthetic Theorem~2 banks ($J{=}7{,}682$ cells, $\mathrm{Poisson}(6)$ sizes, 512 panels, 64 held-outs/panel, exact constant $p_+{=}1{-}e^{-6}$). Every zero-padded and nonempty 95\% CI covers zero, and the realized ratio bias $C{-}Z/p_+$ stays strictly below both the predicted $1/(M_{\mathrm{cat}}p_+)$ scale (both $\times 10^4$) and the sampling noise $1/\sqrt{M_{\mathrm{cat}}p_+}$ in all 16/16 cells (on the 27-day STPP banks, coarse bank ratio bias $3.5{\times}10^{-5}$ lies below $1/(M_{\mathrm{cat}}p_+){=}1.35{\times}10^{-4}$, while fine bank $9.9{\times}10^{-4}$ lies within $0.52$\,SE [$\mathrm{SE}{=}1.90{\times}10^{-3}$] due to day-to-day $p_+$ variation $0.685$--$0.928$).}
+\label{tab:v27zeropad}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Dual-grid Open MIT Neural STPP (27 days, zero-padded unbiased vs.\ nonempty plug-in)}} \\
+Grid & Convention & $\widehat\rho_{\mathrm{cat}}$ & Held-out & $\Delta\rho$ [95\% CI] & $\widehat\iota_{\mathrm{inv}}$ & Held-out & $\Delta\iota$ [95\% CI] \\
+\midrule
+$0.5^\circ$ & Zero-padded & 0.127 & 0.105 & +0.022 [$-$0.048, +0.078] & 0.022 & 0.019 & +0.004 [$-$0.037, +0.026] \\
+$0.5^\circ$ & Nonempty & 0.175 & 0.152 & +0.023 [$-$0.083, +0.106] & 0.031 & 0.028 & +0.003 [$-$0.057, +0.036] \\
+$0.1^\circ$ & Zero-padded & 11.219 & 11.477 & $-$0.257 [$-$0.978, +0.421] & 4.200 & 4.630 & $-$0.430 [$-$1.062, +0.184] \\
+$0.1^\circ$ & Nonempty & 15.286 & 15.649 & $-$0.363 [$-$1.335, +0.546] & 5.771 & 6.403 & $-$0.632 [$-$1.548, +0.241] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel B: Sixteen frozen synthetic Theorem~2 banks (512 panels/cell; bias and $1/(M_{\mathrm{cat}}p_+)$ both $\times 10^4$)}} \\
+Regime & $M$ & $\Delta\rho_{\mathrm{cat}}$ zero-padded & $\Delta\rho_{\mathrm{cat}}$ nonempty & $\Delta\iota_{\mathrm{inv}}$ zero-padded & Ratio bias / $1/(M_{\mathrm{cat}}p_+)$ \\
+\midrule
+Uniform i.i.d. & 64 & +0.063 [$-$0.13, +0.25] & +0.047 [$-$0.13, +0.22] & +0.113 [$-$0.71, +0.93] & $-$0.02 / 156.64 \\
+Uniform i.i.d. & 256 & +0.037 [$-$0.20, +0.27] & +0.065 [$-$0.16, +0.29] & +0.183 [$-$0.40, +0.77] & $-$0.10 / 39.16 \\
+Uniform i.i.d. & 512 & +0.109 [$-$0.14, +0.36] & +0.121 [$-$0.13, +0.37] & $-$0.154 [$-$0.53, +0.23] & +0.38 / 19.58 \\
+Uniform i.i.d. & 2{,}048 & $-$0.029 [$-$0.23, +0.17] & $-$0.029 [$-$0.23, +0.17] & $-$0.004 [$-$0.09, +0.08] & $-$0.08 / 4.89 \\
+Neyman--Scott & 64 & $-$0.089 [$-$0.33, +0.15] & $-$0.118 [$-$0.34, +0.11] & $-$0.052 [$-$0.48, +0.37] & $-$2.39 / 156.64 \\
+Neyman--Scott & 256 & $-$0.004 [$-$0.30, +0.29] & $-$0.003 [$-$0.30, +0.28] & +0.230 [$-$0.27, +0.73] & $-$0.97 / 39.16 \\
+Neyman--Scott & 512 & $-$0.170 [$-$0.52, +0.18] & $-$0.208 [$-$0.55, +0.14] & $-$0.418 [$-$0.97, +0.13] & $-$1.81 / 19.58 \\
+Neyman--Scott & 2{,}048 & $-$0.102 [$-$0.57, +0.35] & $-$0.109 [$-$0.58, +0.34] & +0.072 [$-$0.41, +0.54] & $-$0.13 / 4.89 \\
+Zipf i.i.d. & 64 & +0.176 [$-$0.14, +0.50] & +0.193 [$-$0.13, +0.52] & +0.067 [$-$0.08, +0.22] & +1.52 / 156.64 \\
+Zipf i.i.d. & 256 & +0.024 [$-$0.19, +0.24] & +0.020 [$-$0.19, +0.24] & $-$0.030 [$-$0.11, +0.05] & $-$0.19 / 39.16 \\
+Zipf i.i.d. & 512 & $-$0.024 [$-$0.21, +0.16] & $-$0.022 [$-$0.21, +0.16] & +0.004 [$-$0.06, +0.07] & $-$0.22 / 19.58 \\
+Zipf i.i.d. & 2{,}048 & $-$0.055 [$-$0.19, +0.08] & $-$0.055 [$-$0.19, +0.08] & +0.009 [$-$0.04, +0.05] & +0.08 / 4.89 \\
+Zipf--Neyman--Scott & 64 & +0.523 [$-$0.18, +1.24] & +0.532 [$-$0.17, +1.25] & +0.497 [$-$0.27, +1.26] & $-$0.26 / 156.64 \\
+Zipf--Neyman--Scott & 256 & +0.008 [$-$0.49, +0.48] & +0.008 [$-$0.49, +0.49] & +0.048 [$-$0.46, +0.55] & +0.10 / 39.16 \\
+Zipf--Neyman--Scott & 512 & $-$0.039 [$-$0.49, +0.40] & $-$0.049 [$-$0.50, +0.39] & $-$0.075 [$-$0.51, +0.35] & $-$0.15 / 19.58 \\
+Zipf--Neyman--Scott & 2{,}048 & +0.115 [$-$0.20, +0.43] & +0.114 [$-$0.20, +0.43] & +0.085 [$-$0.19, +0.36] & +0.07 / 4.89 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,8 +1,8 @@
-FiniteRank signed preprint — Licensing and third-party attribution
+Anonymous review artifact — Licensing and third-party attribution
 
 1. Authors' original code (src/, scripts/, tests/) — MIT License
 
-Copyright (c) 2026 Xiaofeng Shi and Hua Zhou
+Copyright (c) 2026 Anonymous Authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -32,8 +32,12 @@ Licensed under the Creative Commons Attribution 4.0 International License
 
 Third-party inputs retain their original licenses and terms (and are never
 relicensed by the clauses above):
-- UCI Statlog (Shuttle) and Statlog (Landsat Satellite): CC BY 4.0
-  (see data/attributed/SHUTTLE.md and LANDSAT.md).
+- UCI Statlog (Shuttle), Statlog (Landsat Satellite), and Bike Sharing
+  (Fanaee-T & Gama, 2014): CC BY 4.0
+  (see data/attributed/SHUTTLE.md, LANDSAT.md, and BIKE.md).
+- scikit-learn bundled datasets (Breast Cancer Wisconsin, Digits, and Wine,
+  Pedregosa et al., 2011): BSD-3-Clause via scikit-learn (underlying UCI
+  datasets CC BY 4.0).
 - INGV ISIDe earthquake observations: CC BY 4.0
   (https://doi.org/10.13127/ISIDE; see data/attributed/ISIDE.md).
 - USGS ComCat observations: U.S. Public Domain. Credit: U.S. Geological Survey,
