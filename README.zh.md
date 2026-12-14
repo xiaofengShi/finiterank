@@ -14,7 +14,7 @@
 **[论文（英文 PDF）](paper/preprint/manuscript.pdf)** ·
 **[运行示例](examples/README.md)** ·
 **[复现指南（英文）](docs/reproducing.md)** ·
-**[视频简介（v0.2.0）](#视频简介)** ·
+**[视频简介](#视频简介)** ·
 **[English](README.md)**
 
 *Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi、Qian Kou、Hua Zhou，北京智源人工智能研究院（BAAI）。
@@ -111,9 +111,9 @@ python examples/anomaly_cutoff_demo.py
 
 ## 视频简介
 
-> **说明：** 以下中英双语 1080p 简介视频录制于 `v0.2.0` 发布期，覆盖地震预测目录秩检验的核心机制、比例极限与 LOO/分层修复；`v0.3.0` 新增的 STPP 细网格选择偏差、PyOD 3.6.9 精确 $2\times$ 复制对照及 160 模型多架构神经 SBI 结果请直接查阅最新 [署名预印本 PDF](paper/preprint/manuscript.pdf)。
+[![FiniteRank v0.3.0 (V33) 论文视频简介无声预览，点击打开带解说的完整视频](paper/video/teaser_zh.gif)](paper/video/finiterank_summary_zh.mp4)
 
-[![FiniteRank v0.2.0 论文视频简介无声预览，点击打开带解说的完整视频](paper/video/teaser_zh.gif)](paper/video/finiterank_summary_zh.mp4)
+约 6.1 分钟 1080p V33 全篇核心发现视频导览的无声预览（涵盖秩对称模式 I–IIIb、定理 1–2、命题 6、10k 加州 ETAS、细网格神经 STPP、掩码 ETAS 功效、PyOD 3.6.9 精确 $2\times$ 复制对照与 160 模型 MDN/RQ-NSF 神经 SBI；采用 `qwen-audio-3.0-tts-plus` / `longanzhi` 48 kHz 语音合成）。打开带声音的完整视频：
 
 **[中文 MP4](paper/video/finiterank_summary_zh.mp4)** ·
 **[English MP4](paper/video/finiterank_summary.mp4)** ·
@@ -129,7 +129,7 @@ python examples/anomaly_cutoff_demo.py
 | `examples/` | [三个轻量自包含可运行示例](examples/README.md)（`spatial_rank_demo.py`、`budget_sweep_demo.py`、`anomaly_cutoff_demo.py`） |
 | `tests/` | 单元测试（77 项常规单测 + 3 项可选原生 pyCSEP 单测），覆盖纯标准库 `-S` 隔离、精确有理数边界、LOO/Brier/Mondrian/可行性混合秩、单例诊断、逐点 ECOD/COPOD 批不变性与 `split_rank` |
 | `data/attributed/` | 原始 UCI Statlog Landsat 与 Shuttle 数据压缩包及第三方数据致谢文档（`ISIDE.md`、`LANDSAT.md`、`SHUTTLE.md`） |
-| `paper/` | [V33 署名预印本（`paper/preprint/`：57 页 PDF、LaTeX 源码、11 张图、36 张表、`claims.csv`、`PROVENANCE.md`、`REPRODUCE.md`）及 v0.2.0 双语简介视频（`paper/video/`）](paper/README.md) |
+| `paper/` | [V33 署名预印本（`paper/preprint/`：57 页 PDF、LaTeX 源码、11 张图、36 张表、`claims.csv`、`PROVENANCE.md`、`REPRODUCE.md`）及 V33 双语 1080p 简介视频（`paper/video/`）](paper/README.md) |
 | `docs/` | [复现指南（英文）](docs/reproducing.md)，区分本仓库直接运行项、统一离线验真脚本（`verify_submission.py`）与完整 Zenodo 证据包重放 |
 | `site/` | 中英双语 GitHub Pages 主页源码（运行 `sh site/build.sh` 生成至 `_site/`） |
 | `.github/workflows/` | 自动化单元测试与示例冒烟检查（`tests.yml`）及 GitHub Pages 部署（`pages.yml`） |
