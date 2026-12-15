@@ -8,6 +8,13 @@
 <meta property="og:title" content="Auditing Rank-Based Evaluation with Finite Reference Banks">
 <meta property="og:description" content="统一刻画地震预测、PyOD 3.6.9 异常检测与 160 模型神经 SBI 中的参考重用、支持过滤、查询批耦合与输入标准化失配。">
 <meta property="og:image" content="https://xiaofengshi.github.io/finiterank/media/poster_zh.jpg">
+<meta name="citation_title" content="Auditing Rank-Based Evaluation with Finite Reference Banks">
+<meta name="citation_author" content="Shi, Xiaofeng">
+<meta name="citation_author" content="Kou, Qian">
+<meta name="citation_author" content="Zhou, Hua">
+<meta name="citation_date" content="2026/12/14">
+<meta name="citation_arxiv_id" content="2612.21959">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.21959">
 <link rel="alternate" hreflang="en" href="../">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=http://www.w3.org/2000/svg viewBox=0 0 32 32%3E%3Cpath d=M2 17h7l3-10 6 18 4-12 2 4h6 fill=none stroke=%23b23a26 stroke-width=3/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
@@ -31,10 +38,11 @@
     <div class="hero">
       <h1>Auditing Rank-Based Evaluation with Finite Reference Banks</h1>
       <p class="subtitle">以统一秩对称性准则诊断并修复有限参考库下的拟合重用、支持过滤、查询批耦合与输入标准化失配——横跨地震目录检验、PyOD 3.6.9 与多架构神经 SBI。</p>
-      <p class="authors">Xiaofeng Shi · Qian Kou · Hua Zhou · 北京智源人工智能研究院（BAAI）</p>
+      <p class="authors">Xiaofeng Shi · Qian Kou · Hua Zhou · 北京智源人工智能研究院（BAAI）· <a href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a>（cs.LG，2026 年 12 月）</p>
       <div class="actions">
-        <a class="btn primary" href="../media/manuscript.pdf">阅读论文（PDF）</a>
-        <a class="btn" href="#video">观看导览视频（6.1 分钟）</a>
+        <a class="btn primary" href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a>
+        <a class="btn" href="https://arxiv.org/pdf/2612.21959">阅读论文（PDF）</a>
+        <a class="btn" href="#video">导览视频（6.1 分钟）</a>
         <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub 代码</a>
         <a class="btn" href="https://github.com/xiaofengShi/finiterank/blob/main/docs/reproducing.md">复现指南</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.23943524">Zenodo DOI</a>
@@ -48,7 +56,7 @@
           <source src="../media/finiterank_summary_zh.mp4" type="video/mp4">
           <a href="../media/finiterank_summary_zh.mp4">下载 v0.3.0 中文简介视频（MP4）</a>
         </video>
-        <figcaption>6.1 分钟 1080p 全篇核心发现双语导览（14 组动画场景，采用 <code>qwen-audio-3.0-tts-plus</code> / <code>longanzhi</code> 48 kHz 语音合成）。全部数据与随附<a href="../media/manuscript.pdf">署名预印本 PDF</a>严格一致。同时提供：<a href="../media/finiterank_summary.mp4">English MP4</a> · <a href="../media/finiterank_summary_zh.srt">中文字幕 SRT</a> · <a href="../media/finiterank_summary.srt">English SRT</a>。</figcaption>
+        <figcaption>6.1 分钟 1080p 全篇核心发现双语导览（14 组动画场景，采用 <code>qwen-audio-3.0-tts-plus</code> / <code>longanzhi</code> 48 kHz 语音合成）。全部数据与 <a href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a>（<a href="https://arxiv.org/pdf/2612.21959">arXiv PDF</a> · <a href="../media/manuscript.pdf">站内 PDF</a>）严格一致。同时提供：<a href="../media/finiterank_summary.mp4">English MP4</a> · <a href="../media/finiterank_summary_zh.srt">中文字幕 SRT</a> · <a href="../media/finiterank_summary.srt">English SRT</a>。</figcaption>
       </figure>
     </section>
 
@@ -197,11 +205,15 @@ cal_out = fr.split_rank(fr.ecod_single_point_scores(fit_x, cal_x),
 
     <section id="cite">
       <h2>引用</h2>
+      <p>Xiaofeng Shi、Qian Kou、Hua Zhou。<em>Auditing Rank-Based Evaluation with Finite Reference Banks</em>，<a href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a>，2026（<a href="https://arxiv.org/pdf/2612.21959">PDF</a> · <a href="https://github.com/xiaofengShi/finiterank/blob/main/CITATION.cff">CITATION.cff</a>）。</p>
       <div class="code"><button class="copy" type="button" data-done="已复制">复制</button><pre><code>@misc{shi2026auditing,
-  title={Auditing Rank-Based Evaluation with Finite Reference Banks},
-  author={Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
-  year={2026},
-  note={Preprint; FiniteRank v0.3.0 code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
+  title         = {Auditing Rank-Based Evaluation with Finite Reference Banks},
+  author        = {Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
+  year          = {2026},
+  eprint        = {2612.21959},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.21959}
 }</code></pre></div>
     </section>
   </main>

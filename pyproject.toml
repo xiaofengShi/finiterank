@@ -13,6 +13,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://xiaofengshi.github.io/finiterank/"
+Paper = "https://arxiv.org/abs/2612.21959"
 Repository = "https://github.com/xiaofengShi/finiterank"
 
 [project.optional-dependencies]

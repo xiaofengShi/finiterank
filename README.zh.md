@@ -4,20 +4,22 @@
 
 [English](README.md) · **简体中文**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.21959-b31b1b)](https://arxiv.org/abs/2612.21959)
 [![代码许可：MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![论文许可：CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey)](LICENSE-paper)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![纯标准库核心](https://img.shields.io/badge/core-pure%20stdlib-teal)](src/finiterank/spatial_rank.py)
 [![Zenodo 概念 DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.23943524-blue)](https://doi.org/10.5281/zenodo.23943524)
 
+**[arXiv:2612.21959](https://arxiv.org/abs/2612.21959)** ·
+**[论文（PDF）](https://arxiv.org/pdf/2612.21959)** ·
 **[项目主页](https://xiaofengshi.github.io/finiterank/zh/)** ·
 **[视频简介（6.1 分钟）](#视频简介)** ·
-**[论文（英文 PDF）](paper/preprint/manuscript.pdf)** ·
 **[运行示例](examples/README.md)** ·
 **[复现指南（英文）](docs/reproducing.md)** ·
 **[English](README.md)**
 
-*Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi、Qian Kou、Hua Zhou，北京智源人工智能研究院（BAAI）。
+*Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi、Qian Kou、Hua Zhou，北京智源人工智能研究院（BAAI）。[arXiv:2612.21959](https://arxiv.org/abs/2612.21959)（`cs.LG`，2026 年 12 月）· [PDF](https://arxiv.org/pdf/2612.21959)。
 
 ## 视频简介
 
@@ -136,12 +138,17 @@ python examples/anomaly_cutoff_demo.py
 
 ## 引用
 
+Xiaofeng Shi、Qian Kou、Hua Zhou。*Auditing Rank-Based Evaluation with Finite Reference Banks*，[arXiv:2612.21959](https://arxiv.org/abs/2612.21959)，2026。（[PDF](https://arxiv.org/pdf/2612.21959) · [CITATION.cff](CITATION.cff)）
+
 ```bibtex
 @misc{shi2026auditing,
-  title={Auditing Rank-Based Evaluation with Finite Reference Banks},
-  author={Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
-  year={2026},
-  note={Preprint; FiniteRank v0.3.0 code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
+  title         = {Auditing Rank-Based Evaluation with Finite Reference Banks},
+  author        = {Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
+  year          = {2026},
+  eprint        = {2612.21959},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.21959}
 }
 ```
 

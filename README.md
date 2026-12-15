@@ -4,20 +4,22 @@ Auditing rank-based evaluation with finite reference banks: calibrated finite-sa
 
 **English** · [简体中文](README.zh.md)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.21959-b31b1b)](https://arxiv.org/abs/2612.21959)
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![Paper license: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey)](LICENSE-paper)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![Pure-stdlib core](https://img.shields.io/badge/core-pure%20stdlib-teal)](src/finiterank/spatial_rank.py)
 [![Zenodo concept DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.23943524-blue)](https://doi.org/10.5281/zenodo.23943524)
 
+**[arXiv:2612.21959](https://arxiv.org/abs/2612.21959)** ·
+**[Paper (PDF)](https://arxiv.org/pdf/2612.21959)** ·
 **[Homepage](https://xiaofengshi.github.io/finiterank/)** ·
 **[Video Summary (6.1 min)](#video-summary)** ·
-**[Paper (PDF)](paper/preprint/manuscript.pdf)** ·
 **[Examples](examples/README.md)** ·
 **[Reproduction Guide](docs/reproducing.md)** ·
 **[简体中文](README.zh.md)**
 
-*Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi, Qian Kou, and Hua Zhou, Beijing Academy of Artificial Intelligence (BAAI).
+*Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi, Qian Kou, and Hua Zhou, Beijing Academy of Artificial Intelligence (BAAI). [arXiv:2612.21959](https://arxiv.org/abs/2612.21959) (`cs.LG`, Dec 2026) · [PDF](https://arxiv.org/pdf/2612.21959).
 
 ## Video summary
 
@@ -136,12 +138,17 @@ All rates below match [`paper/preprint/manuscript.pdf`](paper/preprint/manuscrip
 
 ## Citation
 
+Xiaofeng Shi, Qian Kou, and Hua Zhou. *Auditing Rank-Based Evaluation with Finite Reference Banks*. [arXiv:2612.21959](https://arxiv.org/abs/2612.21959), 2026. ([PDF](https://arxiv.org/pdf/2612.21959) · [CITATION.cff](CITATION.cff))
+
 ```bibtex
 @misc{shi2026auditing,
-  title={Auditing Rank-Based Evaluation with Finite Reference Banks},
-  author={Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
-  year={2026},
-  note={Preprint; FiniteRank v0.3.0 code, protocols, and paper at https://github.com/xiaofengShi/finiterank}
+  title         = {Auditing Rank-Based Evaluation with Finite Reference Banks},
+  author        = {Shi, Xiaofeng and Kou, Qian and Zhou, Hua},
+  year          = {2026},
+  eprint        = {2612.21959},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.21959}
 }
 ```
 

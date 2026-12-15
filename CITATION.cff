@@ -7,6 +7,9 @@ license: MIT
 repository-code: "https://github.com/xiaofengShi/finiterank"
 url: "https://xiaofengshi.github.io/finiterank/"
 identifiers:
+  - type: other
+    value: "arXiv:2612.21959"
+    description: "arXiv preprint (cs.LG, submitted 2026-12-14)"
   - type: doi
     value: 10.5281/zenodo.23943524
     description: "Zenodo concept DOI covering all releases of the companion evidence archive"
@@ -34,4 +37,8 @@ preferred-citation:
       given-names: Hua
       affiliation: "Beijing Academy of Artificial Intelligence"
   year: 2026
-  url: "https://xiaofengshi.github.io/finiterank/"
+  month: 12
+  identifiers:
+    - type: other
+      value: "arXiv:2612.21959"
+  url: "https://arxiv.org/abs/2612.21959"

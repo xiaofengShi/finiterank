@@ -1,5 +1,7 @@
 # Reproducing Results and Using FiniteRank
 
+Companion reproduction guide for *Auditing Rank-Based Evaluation with Finite Reference Banks* ([arXiv:2612.21959](https://arxiv.org/abs/2612.21959) · [PDF](https://arxiv.org/pdf/2612.21959)).
+
 This guide covers:
 1. Standalone installation and zero-dependency core verification of `finiterank` (`v0.3.0`).
 2. Running the self-contained examples and unit tests directly from a fresh clone of this repository.
