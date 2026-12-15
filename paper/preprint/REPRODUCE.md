@@ -73,10 +73,15 @@ log_scores, sizes = sr.loo_scores(catalogs, tau=1.0)
 brier_exact, _ = sr.loo_brier_scores(catalogs, return_exact=True)
 
 # 3) Contiguous Proposition 6 stratification & exact rational three-valued verdict
-bins = sr.feasibility_hybrid_bins(sizes, alpha=0.05, two_sided=True)
-verdict = sr.classify_three_valued(b=0, e=0, m=512, alpha=0.05, two_sided=True)
+bins = sr.feasibility_hybrid_bins(sizes, cutoff=0.025, two_sided=True)
+rank = sr.stratified_rank(log_scores, sizes, uniform=0.37, feasibility_cutoff=0.025, two_sided=True)
+verdict = sr.classify_three_valued(rank, cutoff=0.025, two_sided=True)
 
-# 4) Pointwise PyOD split_rank calibration (randomized when n_cal is small)
+# 4) Pointwise PyOD split_rank calibration (self-contained toy arrays)
+rng = np.random.default_rng(0)
+X_train = rng.normal(size=(64, 3))
+X_cal = rng.normal(size=(32, 3))
+X_query = rng.normal(loc=3.0, size=(4, 3))
 cal_s = sr.ecod_single_point_scores(X_train, X_cal)
 qry_s = sr.ecod_single_point_scores(X_train, X_query)
 res = sr.split_rank(cal_s, qry_s, alpha=0.05, uniform=0.37)
