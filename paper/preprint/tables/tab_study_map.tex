@@ -1,50 +1,53 @@
 \section{Empirical study guide and compute resources}\label{app:guide}
 
-To aid navigation across all evaluations, \cref{tab:v15studymap} maps every empirical study to its scale, tail/boundary/$\tau$ convention, resampling unit, protocol status, and primary tables/figures (Panel~A), alongside compute worker specifications, memory footprint, and measured runtimes across generation, auditing, and offline replay (Panel~B).
+\Cref{tab:v15studymap} maps every empirical study to its scale, tail/boundary/$\tau$ convention, resampling unit, protocol status, and exact tables/figures in this manuscript, and \cref{tab:compute} summarizes compute workers, memory footprint, and measured wall times. Archived secondary sensitivity tables and full per-artifact SHA-256 receipt digests live in \texttt{EXTENDED\_AUDITS.md} and \texttt{artifact-index.json} (\cref{app:data}).
 
 \begin{table}[!htbp]
 \centering\scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\renewcommand{\arraystretch}{0.96}
-\caption{\textbf{Panel A (top):} Roadmap of all empirical studies, indexing tail rules, boundaries, $\tau$, resampling units, protocol status, and primary tables/figures. \textbf{Panel B (bottom):} Compute workers, memory, and execution time (host: dual-socket AMD EPYC 7742 64-Core CPUs, 1\,TiB RAM, NVIDIA A100-SXM4-40GB GPUs; offline replay runs on a single CPU workstation in $<$16\,GiB RAM). Device-cap GPU rows report the 40\,GiB A100 capacity where no peak was instrumented; historical CPU values are upper bounds; release audits report measured peaks.}
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{0.90}
+\caption{Roadmap of empirical studies, indexing tail rules, boundaries, $\tau$, resampling units, protocol status, and exact tables/figures.}
 \label{tab:v15studymap}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}@{}}
 \toprule
 Study & Scale / denominator & Tail / boundary / $\tau$ & Resampling unit & Protocol status & Tables / figures \\
 \midrule
-Synthetic sweep \& same-panel & 92k panels (512 \& 10k) & One-tail 5\% low; rand.; $\tau{=}1$ & Exact panels & Prespecified gate & \cref{fig:sweep,tab:null,fig:decomp,tab:power} \\
-Synthetic Brier, count shift \& Prop.\ 6 & 2k panels/cell ($2K{=}512$) + 1.5k stress & One-tail 5\% low; rand./incl.; $\tau{\in}\{0,1\}$ & Exact panels & Frozen diagnostic & \cref{tab:v23partition} \\
-Historical CA \& IT long windows & 705 CA + 715 IT d (512) & One-tail 5\% \& two-tail 2.5\%; strict; $\tau{\in}\{1,J\}$ & Days/runs/years & Frozen + refit & \cref{tab:long,tab:conditional,tab:indep,tab:twosided} \\
-CA clustered rule audit & 280 d (100/180; 1,675 tests) & One-tail 5\% \& two-tail 2.5\%; incl.; $\tau{\in}\{0,1\}$ & 14y / 13y / date & Exploratory + Prop.\ 6 & \cref{tab:v15core,fig:clustered,tab:clustered} \\
-IT 168d \& 196d holdouts & 168 d ($0.5^\circ$) \& 196 d (QT) & One-tail 5\% \& two-tail 2.5\%; incl.\ 3-val. & 18 paired weeks & Prespecified + Prop.\ 6 & \cref{fig:thm2pareto}(b), \cref{tab:v15core,tab:v13italy} \\
-CA 10k benchmark ETAS & 105 d (98+7), 980 tests & One-tail 5\% \& EqNPP two-tail; $\tau{\in}\{0,1,100,J\}$ & Paired counts/days & Frozen + $2{\times}2$ \& $U$-marg. & \cref{fig:cancel}, \cref{tab:v19benchmark,tab:decomp,tab:v18twotail} \\
-Thm.\ 2 clustered missing mass & 6 field + 16 synthetic banks & Leave-one-catalog-out singletons (zero-pad + nonempty) & 5k--10k paired draws & Theory + bootstrap & \cref{fig:thm2pareto}(a), \cref{tab:shape} \\
-SMASH 10k \& Open Neural STPP & 9 SMASH d + \StppDays{} STPP d (10{,}001-item) & One-tail 5\% \& EqNPP two-tail; $\tau{=}1,J$ & 27-day cluster boot. & Retrospective / MIT open & \cref{tab:v19benchmark,tab:smash10k} \\
+Synthetic sweep \& same-panel & 92k panels (512 \& 10k) & One-tail 5\% low; rand.; $\tau{=}1$ & Exact panels & Prespecified gate & \cref{fig:sweep,tab:null,tab:power} \\
+Synthetic Brier, count shift \& Prop.\ 6 & 2k panels/cell ($2K{=}512$) + 1.5k stress & One-tail 5\% low; rand./incl.; $\tau{\in}\{0,1\}$ & Exact panels & Frozen diagnostic & \cref{tab:v19briersynth,tab:v23partition} \\
+Long-window \& known-wrong ETAS & 705 CA / 715 IT d (6{,}570 / 5{,}794 tests) & One-tail 5\% \& two-tail 2.5\%; strict; $\tau{\in}\{1,J\}$ & Days/runs/years & Frozen + refit & \cref{tab:wrong,tab:conditional,tab:indep} \\
+CA 280d clustered rule audit & 280d QT (100/180; 1{,}675 tests) & One-tail 5\% \& two-tail 2.5\%; incl.; $\tau{\in}\{0,1\}$ & 14y / 13y / date & Exploratory + Prop.\ 6 & \cref{tab:v15core,tab:v15family} \\
+IT 168d \& 196d holdouts & 168d ($0.5^\circ$) \& 196d (QT) & One-tail 5\% \& two-tail 2.5\%; incl.\ 3-val. & 18 paired weeks & Prespecified + Prop.\ 6 & \cref{fig:thm2pareto}(b), \cref{tab:v15core,tab:v13italy,tab:v18baselines} \\
+CA 10k benchmark ETAS & 105d (98+7), 980 tests & One-tail 5\% \& EqNPP two-tail; $\tau{\in}\{0,1,100,J\}$ & Paired counts/days & Frozen + $2{\times}2$ \& $U$-marg. & \cref{tab:v19benchmark,tab:decomp,tab:v18twotail} \\
+Thm.\ 2 clustered missing mass & 6 field + 16 synthetic banks & Leave-one-catalog-out singletons (zero-pad + nonempty) & 5k--10k paired draws & Theory + bootstrap & \cref{fig:thm2pareto}(a), \cref{tab:shape,tab:v27zeropad} \\
+SMASH 10k \& Open Neural STPP & 9 SMASH d + \StppDays{} STPP d (10{,}001-item) & One-tail 5\% \& EqNPP two-tail; $\tau{=}1,J$ & 27-day cluster boot. & Retrospective / MIT open & \cref{tab:v19benchmark,tab:smash10k,tab:v23stppspec,fig:shape} \\
 Bayliss 5-year inlabru archive & 6 models $\times$ 3 windows & One-tail 5\% low (strict $<$); $\tau{=}1$ & Archive census & External archival replay & \cref{app:bayliss,tab:bayliss18} \\
-Other tests (PL/M) \& Digits KDE & 1k--2k/cell; 32k KDE panels & One-tail 5\% low; rand. & Exact panels & Scope / frozen demo & \cref{app:other,app:kde}, \cref{fig:kde,tab:kde} \\
-12-detector PyOD, two-bug \texttt{DIF} \& Wine & 6 datasets, 0--50\% mix, 1-row, batch sweep & One-tail 5\% upper; native / \texttt{split\_rank} / pointwise & 10--30 splits / 10 seeds & Cross-domain + ablation & \cref{tab:kde,tab:v24difablation} \\
-GPU-trained NPE \& exact-edge SBC & 4 \texttt{sbibm} tasks $\times$ 4 diag.\ + 3 edge rules & 5\% low (KDE/RFF) \& two-tail 5\% (TARP/SBC) & Exact trials + Talts & Neural + exact SBC & \cref{tab:v23deepnpespec,tab:v23-sbc-unified} \\
-PyOD 3.6.9 150-fit equal-batch \& $2\times$-dup.\ audit & 5 cohorts $\times$ 10 splits $\times$ 3 det.\ (4{,}450 norm.\ / 4{,}350 eq-batch anom.) & 5\% upper \texttt{split\_rank} \& pointwise & 10k split-cluster boot. & Frozen protocol & \cref{fig:mleco}(a), \cref{tab:pyod369,app:difrelease} \\
-5-seed multi-arch SBI (MDN+RQ-NSF, 160 fits) & 80 MDNs + 80 RQ-NSFs (840k evals incl.\ 5-seed neural null + \texttt{.npz}) & 5\% low (KDE/RFF) \& discrete $\chi^2_9/\chi^2_{27}$ & 5-seed $t_4$ + strat.\ boot. & Frozen multi-seed & \cref{fig:mleco}(b,c), \cref{tab:sbidecoupled,app:sbi} \\
+Other tests (PL/M), KDE \& PyOD 2.0.5 & 32k KDE; 12 PyOD det.\ / 6 datasets & One-tail 5\% low (KDE) \& upper (PyOD) & 10--30 splits & Scope + ablation & \cref{app:other,tab:kde,tab:v24difablation,tab:v23deepnpespec} \\
+PyOD 3.6.9 150-fit equal-batch \& $2\times$-dup. & 5 cohorts $\times$ 10 splits $\times$ 3 det.\ (4{,}450 norm.\ / 4{,}350 anom.) & 5\% upper \texttt{split\_rank} \& pointwise & 10k split-cluster boot. & Frozen protocol & \cref{fig:mleco}(a), \cref{tab:mlsummary,tab:pyod369} \\
+5-seed multi-arch SBI (MDN+RQ-NSF) & 80 MDNs + 80 RQ-NSFs (840k evals + \texttt{.npz}) & 5\% low (KDE/RFF) \& discrete $\chi^2_9/\chi^2_{27}$ & 5-seed $t_4$ + strat.\ boot. & Frozen multi-seed & \cref{fig:mleco}(b,c), \cref{tab:mlsummary,tab:sbidecoupled,tab:v23deepnpespec} \\
 \bottomrule
 \end{tabular}
-\par\medskip
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.90}
+\caption{Compute workers, memory footprint, and measured execution times (host: dual-socket AMD EPYC 7742 64-Core CPUs, 1\,TiB RAM, NVIDIA A100-SXM4-40GB GPUs; offline replay runs on a single CPU workstation in $<$16\,GiB RAM). Device-cap GPU rows report the 40\,GiB A100 capacity where no peak was instrumented; release audits report measured peaks.}
+\label{tab:compute}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
 \toprule
-Experiment or replay stage & Worker type \& parallelism & Memory: peak or device capacity & Measured wall / worker time \\
+Experiment or replay stage & Worker type \& parallelism & Memory (peak / cap.) & Measured wall / worker time \\
 \midrule
 Synthetic (92k+40k+32k KDE) & EPYC 7742 CPU, 48--128 procs & $<$16\,GiB & 1.29\,h + 18\,min + 17\,min \\
-Historical CA (705d) \& IT (715d) ETAS & EPYC 7742 CPU, 1 proc/day & $<$4\,GiB/worker & $\approx$140 + 36\,proc-h + 4\,min fit \\
-CA 10k ETAS (105d) \& 280d CA \& IT 168/196d & EPYC 7742 CPU, 32--96 procs & $<$64\,GiB & 256.3\,proc-h + 62 + 40\,min \\
+Long-window CA (705d) \& IT (715d) ETAS & EPYC 7742 CPU, 1 proc/day & $<$4\,GiB/worker & $\approx$140 + 36\,proc-h + 4\,min fit \\
+CA 10k ETAS (105d), 280d CA \& IT 168/196d & EPYC 7742 CPU, 32--96 procs & $<$64\,GiB & 256.3\,proc-h + 62 + 40\,min \\
 SMASH 10k paired (9 completed days) & NVIDIA A100-SXM4-40GB GPU & 40\,GiB device cap. & 111.4\,GPU-h (day 2793 timed out) \\
-Open MIT Neural STPP dual-grid ($0.5^\circ{+}0.1^\circ$) & NVIDIA A100-SXM4-40GB GPU & 40\,GiB device cap. & \StppWallTime{} (\StppSimTotalTime{} sim; $0.5^\circ$ only: 43.9\,s) \\
-Dual-grid STPP exact-ratio parity \& Thm.\ 2 zero-pad & NVIDIA A100-SXM4-40GB GPU & 40\,GiB device cap. & \StppParityWallTime{} (119.0M scores) \\
-12-detector PyOD + \texttt{DIF} ablations \& 5-arm interv. & EPYC 7742 (16w) + A100 GPU & $<$16\,GiB / 40\,GiB cap. & \PyodWallTime{} + 361.5 + 474.5 + 435.4 + \DifIntWallTime{} \\
-GPU-trained NPE + unified \& exact SBC & NVIDIA A100-SXM4-40GB GPU & 40\,GiB device cap. & \NpeWallTime{} + 351.4\,s + 340.4\,s \\
-PyOD 3.6.9 150-fit equal-batch \& $2\times$-dup.\ audit & EPYC 7742 CPU, 25 workers & 82.28\,MiB parent / 839.7\,MiB worker & 176.0\,s wall (3{,}704.5\,s CPU) \\
-5-seed multi-arch SBI (80 MDN + 80 RQ-NSF, 840k) & 2 A100-SXM4-40GB + EPYC 7742 & 1{,}680\,MiB peak RSS / 187.8\,MiB alloc., 280.0\,MiB res.\ VRAM/GPU & 1{,}558.3\,s MDN + 2{,}636.0\,s NSF+null \\
-Contiguous Prop.\ 6, API parity \& archival rescoring & EPYC 7742 CPU, 1--12 procs & $<$16\,GiB & $\approx$24\,min combined \\
-Offline stdlib index + smoke + full replay & EPYC 7742 CPU, 1--8 workers & $<$16\,GiB & $<$1\,min quick; $\approx$7\,min full \\
+Open MIT Neural STPP dual-grid ($0.5^\circ{+}0.1^\circ$) & NVIDIA A100-SXM4-40GB GPU & 40\,GiB device cap. & \StppWallTime{} (\StppSimTotalTime{} sim) \\
+Dual-grid STPP exact-ratio parity \& Thm.\ 2 & NVIDIA A100-SXM4-40GB GPU & 40\,GiB device cap. & \StppParityWallTime{} (119.0M scores) \\
+12-detector PyOD + \texttt{DIF} ablations & EPYC 7742 (16w) + A100 GPU & $<$16\,GiB / 40\,GiB cap. & \PyodWallTime{} + 361.5 + 474.5 + 435.4 + \DifIntWallTime{} \\
+PyOD 3.6.9 150-fit equal-batch \& $2\times$-dup. & EPYC 7742 CPU, 25 workers & 82.3\,MiB / 839.7\,MiB & 176.0\,s wall (3{,}704.5\,s CPU) \\
+5-seed multi-arch SBI (80 MDN + 80 RQ-NSF, 840k) & 2 A100-SXM4-40GB + EPYC 7742 & 1{,}680\,MiB RSS / 280\,MiB GPU & 1{,}558.3\,s MDN + 2{,}636.0\,s NSF \\
+Contiguous Prop.\ 6, API parity \& offline replay & EPYC 7742 CPU, 1--12 procs & $<$16\,GiB & $\approx$24\,min; $<$1\,min quick / $\approx$7\,min full \\
 \bottomrule
 \end{tabular}
 \end{table}

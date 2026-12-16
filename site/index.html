@@ -41,6 +41,7 @@
       <p class="authors">Xiaofeng Shi, Qian Kou, and Hua Zhou · Beijing Academy of Artificial Intelligence (BAAI) · <a href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a> (cs.LG, Dec 2026)</p>
       <div class="actions">
         <a class="btn primary" href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a>
+        <a class="btn" href="https://huggingface.co/papers/2612.21959">Hugging Face</a>
         <a class="btn" href="https://arxiv.org/pdf/2612.21959">Paper (PDF)</a>
         <a class="btn" href="#video">Video (6.1 min)</a>
         <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub (v0.3.0)</a>
@@ -120,7 +121,7 @@
 
     <section id="results">
       <h2>Main results</h2>
-      <p>Every rate below matches the accompanying signed preprint (<a href="media/manuscript.pdf">PDF, 57 pages</a>).</p>
+      <p>Every rate below matches the accompanying signed preprint (<a href="media/manuscript.pdf">PDF, 47 pages</a> · <a href="https://github.com/xiaofengShi/finiterank/blob/main/paper/preprint/EXTENDED_AUDITS.md">Extended Audits</a>).</p>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Benchmark / audit</th><th>Native / baseline failure</th><th>Repaired / stratified outcome</th></tr></thead>
@@ -163,12 +164,8 @@
         <figcaption>ML ecosystem transfer (Section 8): PyOD 3.6.9 six-context anomaly flip decomposition (composition swap, exact 2&times; query duplication, 50%-mixed halving, and zero-flip pointwise wrappers) alongside 5-seed MDN and RQ-NSF neural SBI LOO KDE calibration, dispersion attenuation, and discrete-null SBC.</figcaption>
       </figure>
       <figure>
-        <img src="media/figures/benchmark_cancellation.png" width="1650" height="827" loading="lazy" alt="10k California ETAS 5% lower-tail rejection decomposition by native removal subset across Native, Reuse, LOO log, LOO Brier, and Split.">
-        <figcaption>10k California ETAS 5% lower-tail rejection decomposition by native removal subset (850 without removal / 130 with removal) and historical multi-detector PyOD baseline comparison.</figcaption>
-      </figure>
-      <figure>
-        <img src="media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="Calibration and power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs per day.">
-        <figcaption>Calibration and known-wrong misspecification power on archived California (705 days) and Italy (715 days) ETAS banks at 512 catalogs/day, with 95% day-bootstrap intervals.</figcaption>
+        <img src="media/figures/shape_prediction.png" width="1650" height="735" loading="lazy" alt="Theorem 2 bank-only catalog-singleton missing-mass and invalidity predictions versus held-out measurements across synthetic and real forecast banks.">
+        <figcaption>Theorem 2 bank-only catalog-singleton diagnostics (Appendix E): predicted versus held-out missing mass and invalidity across synthetic, ETAS, SMASH, and fine-grid neural STPP banks without extra simulations.</figcaption>
       </figure>
       <h3>Scope and caveats</h3>
       <p>Exact calibration requires exchangeability under a correct model; Theorem 1 assumes independent placement and bounded concentration, Theorem 2(i) requires exchangeability, and real-day rates are descriptive. Post-hoc audits (masked ETAS power loss, Italy equal-realized-null curve, normalized STPP refit) are explicitly labeled post hoc alongside the prespecified &minus;2.64 pp Italian contrast miss. All findings audit statistical evaluation tests rather than ranking forecasting models.</p>

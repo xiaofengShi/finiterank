@@ -5,6 +5,7 @@ Auditing rank-based evaluation with finite reference banks: calibrated finite-sa
 **English** · [简体中文](README.zh.md)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.21959-b31b1b)](https://arxiv.org/abs/2612.21959)
+[![Hugging Face Papers](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Paper-ffd21e)](https://huggingface.co/papers/2612.21959)
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![Paper license: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey)](LICENSE-paper)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
@@ -12,6 +13,7 @@ Auditing rank-based evaluation with finite reference banks: calibrated finite-sa
 [![Zenodo concept DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.23943524-blue)](https://doi.org/10.5281/zenodo.23943524)
 
 **[arXiv:2612.21959](https://arxiv.org/abs/2612.21959)** ·
+**[Hugging Face](https://huggingface.co/papers/2612.21959)** ·
 **[Paper (PDF)](https://arxiv.org/pdf/2612.21959)** ·
 **[Homepage](https://xiaofengshi.github.io/finiterank/)** ·
 **[Video Summary (6.1 min)](#video-summary)** ·
@@ -106,7 +108,7 @@ When spatial support is sparse—or when a reference bank both defines a score a
 
 ## Key results
 
-All rates below match [`paper/preprint/manuscript.pdf`](paper/preprint/manuscript.pdf) (57 pages: 9-page main text, 11 figures, 36 tables).
+All rates below match [`paper/preprint/manuscript.pdf`](paper/preprint/manuscript.pdf) (47 pages: 9-page main text, References pp. 10–12, Appendices A–G pp. 13–47; 6 figures, 30 numbered tables across 28 table files, with 8 archived secondary tables in [`EXTENDED_AUDITS.md`](paper/preprint/EXTENDED_AUDITS.md)).
 
 | Benchmark / audit | Native / baseline failure | Repaired / stratified outcome |
 |---|---|---|
@@ -131,7 +133,7 @@ All rates below match [`paper/preprint/manuscript.pdf`](paper/preprint/manuscrip
 | `examples/` | [Three fast self-contained runnable demos](examples/README.md) (`spatial_rank_demo.py`, `budget_sweep_demo.py`, `anomaly_cutoff_demo.py`) |
 | `tests/` | Unit tests (77 active checks + 3 optional native pyCSEP checks) covering pure-stdlib `-S` isolation, exact-rational boundaries, LOO/Brier/Mondrian/feasibility-hybrid ranks, singleton diagnostics, pointwise ECOD/COPOD batch invariance, and `split_rank` |
 | `data/attributed/` | Verbatim UCI Statlog Landsat & Shuttle archives plus third-party attribution notices (`ISIDE.md`, `LANDSAT.md`, `SHUTTLE.md`) |
-| `paper/` | [Signed preprint (`paper/preprint/`: 57-page PDF, LaTeX sources, 11 figures, 36 tables, `claims.csv`, `PROVENANCE.md`, `REPRODUCE.md`) and bilingual 1080p walkthrough videos (`paper/video/`)](paper/README.md) |
+| `paper/` | [Signed preprint (`paper/preprint/`: 47-page PDF, LaTeX sources, 6 figures, 30 numbered tables, `EXTENDED_AUDITS.md`, `claims.csv`, `PROVENANCE.md`, `REPRODUCE.md`) and bilingual 1080p walkthrough videos (`paper/video/`)](paper/README.md) |
 | `docs/` | [Reproduction guide](docs/reproducing.md) covering local demos vs. unified offline verification (`verify_submission.py`) and full Zenodo archive replay |
 | `site/` | Bilingual GitHub Pages homepage source (`sh site/build.sh` builds `_site/`) |
 | `.github/workflows/` | Automated tests + example smoke tests (`tests.yml`) and GitHub Pages deployment (`pages.yml`) |

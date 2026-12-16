@@ -1,7 +1,7 @@
 \begin{table}[!htbp]
 \centering\scriptsize
 \setlength{\tabcolsep}{1.8pt}
-\renewcommand{\arraystretch}{0.94}
+\renewcommand{\arraystretch}{0.88}
 \caption{Five-seed multi-architecture neural SBI audit across 80 Conditional MDNs and 80 Conditional RQ-NSFs (160 models, 4 \texttt{sbibm} tasks $\times$ 3 budgets $\times$ 5 independent seeds $=$ 840{,}000 paired evaluations incl.\ 60k-trial 5-seed matched neural nulls per family; SHA-256 archived per-trial \texttt{.npz}). \textbf{Panel A:} Pooled 5\% LOO KDE rejection (\%) and paired contrasts (pp; 5-seed Student-$t_4$ 95\% CIs across replicates; 60-stratum paired bootstrap 95\% CIs conditional on fixed fits; MDN own minus null exact $-1.125$\,pp). \textbf{Panel B:} Posterior dispersion diagnostics (\texttt{cal\_full\_own} vs.\ matched neural null): validation NLL, standardized squared-error ratio $\bar z^2_{\mathrm{t}}/\bar z^2_{\mathrm{n}}$, coordinate-0 SBC rank-variance ratio $\rho_{\mathrm{var}}$, and decile edge-mass ratio ($<1$ consistent with $\cap$-shaped over-dispersion; architecture, optimizer, and step budgets co-vary across families). \textbf{Panel C:} Strict-rank Population Talts SBC (60k trials/arm; asymptotic $\chi^2_{27}$ stratified sum across budgets; exact float32 ties: 25/420k MDN, 19/420k RQ-NSF). \textbf{Panel D:} Per-task 5-seed paired contrasts (15k trials/task, pp; 15-stratum paired bootstrap 95\% CIs for shift$\times$budget interaction).}
 \label{tab:sbidecoupled}
 \textbf{Panel A: Five-seed LOO KDE arm rates (\%) and paired contrasts (pp) for MDN vs.\ Conditional RQ-NSF (60k trials/arm).}\\

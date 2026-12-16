@@ -2,7 +2,7 @@
 
 This archive supports two distinct, explicitly separated workflows:
 1. **Archive-native offline verification (`< 10 s`, zero external dependencies beyond Python 3 + NumPy)**: verifies standalone `spatial_rank` exact-arithmetic tests, bundled SHA-256 receipts, and independent from-scratch recomputation of SBI and PyOD 3.6.9 statistics directly from archived per-trial `.npz` arrays and split records inside an extracted verification archive.
-2. **Full regeneration from source (CPU/GPU)**: retrains neural models, replays raw earthquake catalogs with pyCSEP, and regenerates all eleven manuscript figures.
+2. **Full regeneration from source (CPU/GPU)**: retrains neural models, replays raw earthquake catalogs with pyCSEP, and regenerates all 6 active manuscript figures (4 main + 2 appendix; 5 archived duplicate figures in `EXTENDED_AUDITS.md`).
 
 ---
 
@@ -20,7 +20,7 @@ python3 -S scripts/verify_submission.py --stdlib-only
 
 What `verify_submission.py` independently checks:
 1. **Standalone `src/spatial_rank.py` exactness tiers**: exact rational (`fractions.Fraction`) and integer-count rank decisions (`p_exact`, `exact_ratio_loo_scores`, three-valued rules, tie invariance, exact-complement checks, and contiguous Proposition 6 stratification).
-2. **SHA-256 receipt integrity**: verifies the delivered digests of bundled JSON and `.npz` audit records directly against `tables/tab_receipts.tex` (archive-native paths without pre-anonymization build artifacts).
+2. **SHA-256 receipt integrity**: verifies the delivered digests of bundled JSON and `.npz` audit records directly against `artifact-index.json` (human-readable digest ledger archived in `EXTENDED_AUDITS.md`) (archive-native paths without pre-anonymization build artifacts).
 3. **Independent from-scratch trial recomputation**: loads per-trial binary/rank `.npz` archives (`sbi_multiseed_trials.npz`, `sbi_multiarch_trials.npz`) and 150-fit split records (`pyod_369_controls_v33.json`) to recompute pooled LOO KDE rates, 5-seed Student-$t_4$ means, discrete-null stratified $\chi^2_{27}$ Talts SBC statistics, exact float32 tie counts (25/420k MDN, 19/420k RQ-NSF), and PyOD 3.6.9 composition / exact $2\times$-duplication / pointwise flip counts directly from raw arrays.
 4. **Submission hygiene**: verifies zero `PROVENANCE.md` or identity leaks in the extracted archive.
 
@@ -170,17 +170,17 @@ cp results/runs/manuscript_audits_v29_20261212/smash.json "$DEST/"
 - Verified receipt (`results/runs/manuscript_audits_v33_20261213/selection_power_v33.json`):
   `sha256=c4c7cbd15fe0743c8847ce4badc89ce9ccb16a9e1f95f836abf334016996e972` (verified inside extracted anonymous archive by `scripts/verify_submission.py`).
 
-## 4. Rebuild All 11 Figures & Compile Manuscript PDF
+## 4. Rebuild Manuscript Figures & Compile Manuscript PDF
 
 ```bash
-# Rebuild all 11 manuscript figures and verify Matplotlib 3.10.0 byte hashes:
+# Rebuild all 6 active manuscript figures (plus 5 archived duplicate figures) and verify Matplotlib 3.10.0 byte hashes:
 python3 scripts/build_figures.py --verify-figure-hashes
 
 # Rebuild Figure 4 directly from PyOD 3.6.9 & Multi-Architecture SBI receipts:
 .venv/bin/python scripts/build_v33_figure4.py --out-dir /tmp/v33_figs
 
-# Compile double-blind manuscript PDF:
-SOURCE_DATE_EPOCH=1797037200 tectonic manuscript.tex
+# Compile signed preprint manuscript PDF:
+SOURCE_DATE_EPOCH=1797379200 tectonic manuscript.tex
 ```
 
 ## 5. Redistribution Scope & Third-Party Boundaries

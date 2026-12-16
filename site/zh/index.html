@@ -41,6 +41,7 @@
       <p class="authors">Xiaofeng Shi · Qian Kou · Hua Zhou · 北京智源人工智能研究院（BAAI）· <a href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a>（cs.LG，2026 年 12 月）</p>
       <div class="actions">
         <a class="btn primary" href="https://arxiv.org/abs/2612.21959">arXiv:2612.21959</a>
+        <a class="btn" href="https://huggingface.co/papers/2612.21959">Hugging Face</a>
         <a class="btn" href="https://arxiv.org/pdf/2612.21959">阅读论文（PDF）</a>
         <a class="btn" href="#video">导览视频（6.1 分钟）</a>
         <a class="btn" href="https://github.com/xiaofengShi/finiterank">GitHub 代码</a>
@@ -120,7 +121,7 @@
 
     <section id="results">
       <h2>主要结果</h2>
-      <p>以下所有数值均与随附署名预印本（<a href="../media/manuscript.pdf">英文 PDF，57 页</a>）严格一致。</p>
+      <p>以下所有数值均与随附署名预印本（<a href="../media/manuscript.pdf">英文 PDF，47 页</a> · <a href="https://github.com/xiaofengShi/finiterank/blob/main/paper/preprint/EXTENDED_AUDITS.md">扩展归档审计</a>）严格一致。</p>
       <div class="table-scroll">
         <table>
           <thead><tr><th>基准 / 审计场景</th><th>原始 / 基线表现</th><th>修复 / 分层结果</th></tr></thead>
@@ -163,12 +164,8 @@
         <figcaption>机器学习生态迁移（第 8 节）：PyOD 3.6.9 六上下文异常翻转拆解（组成替换、精确 2&times; 查询复制、50% 混合减半与零翻转逐点包装）以及 5-seed MDN 与 RQ-NSF 神经 SBI LOO KDE 校准、方差收缩缓解与离散零假设 SBC。图中文字为英文。</figcaption>
       </figure>
       <figure>
-        <img src="../media/figures/benchmark_cancellation.png" width="1650" height="827" loading="lazy" alt="10k 加州 ETAS 按删除子集拆解的 5% 下尾拒绝率与历史 PyOD 多检测器基线对比。">
-        <figcaption>10k 加州 ETAS 5% 下尾拒绝率按原始删除子集拆解（850 无删除 / 130 有删除）与历史多检测器 PyOD 基线对照。图中文字为英文。</figcaption>
-      </figure>
-      <figure>
-        <img src="../media/figures/real_forecast_evidence.png" width="1650" height="1205" loading="lazy" alt="加州 705 天与意大利 715 天历史 ETAS 目录库（512 目录/天）上的校准与功效。">
-        <figcaption>加州（705 天）与意大利（715 天）历史 ETAS 目录库（512 目录/天）上的校准与已知错配功效，校准面板含 95% 日自助区间。图中文字为英文。</figcaption>
+        <img src="../media/figures/shape_prediction.png" width="1650" height="735" loading="lazy" alt="Theorem 2 仅基于参考库的目录孤例缺失质量与无效率预测对照。">
+        <figcaption>Theorem 2 仅基于参考库的目录孤例诊断（附录 E）：无需额外仿真，即可在合成、ETAS、SMASH 与细网格神经 STPP 上准确预测留出缺失质量与无效率。图中文字为英文。</figcaption>
       </figure>
       <h3>适用边界</h3>
       <p>精确校准在正确模型满足可交换性时成立；Theorem 1 假设条件独立落点与有界集中，Theorem 2(i) 需要可交换性，真实地震日结果保持回溯描述性质。事后审计（掩码 ETAS 功效损失、意大利等零假设曲线与归一化 STPP 重拟合）均显式标注 post hoc，并与预注册 &minus;2.64 pp 未达目标并列报告。本文仅评估统计检验程序，不对预报模型作优劣排名。</p>

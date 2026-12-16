@@ -9,7 +9,10 @@ url: "https://xiaofengshi.github.io/finiterank/"
 identifiers:
   - type: other
     value: "arXiv:2612.21959"
-    description: "arXiv preprint (cs.LG, submitted 2026-12-14)"
+    description: "arXiv preprint (cs.LG, 47 pages streamlined Dec 2026)"
+  - type: url
+    value: "https://huggingface.co/papers/2612.21959"
+    description: "Hugging Face Papers page"
   - type: doi
     value: 10.5281/zenodo.23943524
     description: "Zenodo concept DOI covering all releases of the companion evidence archive"
