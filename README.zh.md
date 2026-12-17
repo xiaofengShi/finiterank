@@ -6,6 +6,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.21959-b31b1b)](https://arxiv.org/abs/2612.21959)
 [![Hugging Face Papers](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Paper-ffd21e)](https://huggingface.co/papers/2612.21959)
+[![中文深读图谱](https://img.shields.io/badge/Deep%20Reading-%E4%B8%AD%E6%96%87%E6%B7%B1%E8%AF%BB%E5%9B%BE%E8%B0%B1-2563eb)](https://xiaofengshi.github.io/paper-reading-skill/finiterank-deep-read.html)
 [![代码许可：MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![论文许可：CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey)](LICENSE-paper)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
@@ -16,6 +17,7 @@
 **[Hugging Face](https://huggingface.co/papers/2612.21959)** ·
 **[论文（PDF）](https://arxiv.org/pdf/2612.21959)** ·
 **[项目主页](https://xiaofengshi.github.io/finiterank/zh/)** ·
+**[中文深读图谱](https://xiaofengshi.github.io/paper-reading-skill/finiterank-deep-read.html)** ·
 **[视频简介（6.1 分钟）](#视频简介)** ·
 **[运行示例](examples/README.md)** ·
 **[复现指南（英文）](docs/reproducing.md)** ·
