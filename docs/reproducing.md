@@ -47,7 +47,7 @@ Inside the extracted companion verification archive:
    python3 scripts/verify_submission.py                  # full stdlib + NumPy recomputation from .npz & JSON receipts
    python3 -S scripts/verify_submission.py --stdlib-only # zero-third-party rational/integer tests + SHA-256 digests
    ```
-   Independently verifies standalone `spatial_rank` exact-arithmetic tests, every bundled receipt SHA-256 digest in `tables/tab_receipts.tex`, and from-scratch recomputation of 5-seed MDN & RQ-NSF SBI metrics (160 models / 840,000 paired evals, discrete-null $\chi^2_{27}$ SBC, exact float32 tie counts) and PyOD 3.6.9 6-context flip counts directly from archived `.npz` arrays and split records.
+   Independently verifies standalone `spatial_rank` exact-arithmetic tests, every bundled receipt SHA-256 digest in `artifact-index.json` (archived verbatim in `paper/preprint/EXTENDED_AUDITS.md`), and from-scratch recomputation of 5-seed MDN & RQ-NSF SBI metrics (160 models / 840,000 paired evals, discrete-null $\chi^2_{27}$ SBC, exact float32 tie counts) and PyOD 3.6.9 6-context flip counts directly from archived `.npz` arrays and split records.
 
 2. **Ten-day raw-catalog pyCSEP smoke check & historical index check** (lockfiles in `paper/preprint/requirements-{quick,replay,transfer,test}.txt`):
    ```bash

@@ -23,6 +23,8 @@ Auditing rank-based evaluation with finite reference banks: calibrated finite-sa
 
 *Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi, Qian Kou, and Hua Zhou, Beijing Academy of Artificial Intelligence (BAAI). [arXiv:2612.21959](https://arxiv.org/abs/2612.21959) (`cs.LG`, Dec 2026) · [PDF](https://arxiv.org/pdf/2612.21959).
 
+> **Naming note:** The zero-dependency `spatial_rank` core module referenced in the paper is packaged here as `finiterank.spatial_rank` and re-exported at the top level (`import finiterank as fr`).
+
 ## Video summary
 
 [![Silent preview of the FiniteRank v0.3.0 video summary; click to open the full video with sound](paper/video/teaser_en.gif)](paper/video/finiterank_summary.mp4)

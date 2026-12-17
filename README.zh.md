@@ -23,6 +23,8 @@
 
 *Auditing Rank-Based Evaluation with Finite Reference Banks.* Xiaofeng Shi、Qian Kou、Hua Zhou，北京智源人工智能研究院（BAAI）。[arXiv:2612.21959](https://arxiv.org/abs/2612.21959)（`cs.LG`，2026 年 12 月）· [PDF](https://arxiv.org/pdf/2612.21959)。
 
+> **命名说明：** 论文中提到的零依赖核心模块 `spatial_rank` 在本包中以 `finiterank.spatial_rank` 提供，并已全部重导出至顶层（`import finiterank as fr`）。
+
 ## 视频简介
 
 [![FiniteRank v0.3.0 论文视频简介无声预览，点击打开带解说的完整视频](paper/video/teaser_zh.gif)](paper/video/finiterank_summary_zh.mp4)
